@@ -54,7 +54,7 @@ Names that begin `cli` are the command line's; the others are the table's.
 | `cliUnknown` | unknown option {part} | 不明なオプションです: {part} |
 | `cliNeeds` | {part} needs a value | {part} には値が必要です |
 | `cliTryHelp` | Try `domino --help`. | `domino --help` をご覧ください。 |
-| `cliLangBad` | --lang takes en or ja | --lang は en か ja です |
+| `cliLangBad` | --lang takes en, ja or fr | --lang は en、ja、fr のどれかです |
 | `cliNoCommand` | say what to do: deal, play, check or replay | コマンドを指定してください: deal, play, check, replay |
 | `cliCommandBad` | “{part}” is not a command: deal, play, check or replay | 「{part}」はコマンドではありません: deal, play, check, replay |
 | `cliSetBad` | --set takes 9, 12 or 15 | --set は 9、12、15 のいずれかです |
@@ -103,7 +103,7 @@ Options:
       --save                 play: print the saved game on the last line
       --stdin                check, replay: read the saved game from standard input
   -j, --json                 print JSON (format 1) for deal, play and check
-      --lang <en|ja>         English or Japanese (default: your system's)
+      --lang <en|ja|fr>      English, Japanese or French (default: your system's)
   -h, --help                 this help
   -v, --version              the version
 
@@ -137,7 +137,7 @@ and in Japanese:
       --save                 play: 最後の行に保存したゲームを表示
       --stdin                check, replay: 保存したゲームを標準入力から読む
   -j, --json                 deal, play, check の結果をJSON（形式1）で表示
-      --lang <en|ja>         英語または日本語（指定なしはシステムの言語）
+      --lang <en|ja|fr>      英語、日本語、フランス語（指定なしはシステムの言語）
   -h, --help                 このヘルプ
   -v, --version              バージョン
 

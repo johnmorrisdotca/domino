@@ -886,7 +886,7 @@ exactly as it did. Please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 
 ## Changes
 
-See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.2.0, puts the table's words and the command line in French.
+See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.2.1, corrects the French pip count.
 
 ## Licence
 

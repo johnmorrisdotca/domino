@@ -6,6 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-06
+
+### Fixed
+
+- French wording from the French review: the pip count reads "Points : n", right at 0 and 1 (it read "0 points" and "1 points").
+
 ## [1.2.0] - 2026-12-06
 
 ### Added

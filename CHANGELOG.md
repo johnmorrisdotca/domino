@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-06
+
 ### Added
 
 - The words of a table and the command line in French: `DOMINO_STRINGS.fr`, `trainStatus(game, "fr")` and the rest, `--lang fr` or a French system. Listed beside the English in `docs/strings-fr.md`.

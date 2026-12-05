@@ -22,4 +22,4 @@ const result = runCli(["deal","--set","9","--players","2","--seed","42","--json"
 console.log(result.code,JSON.parse(result.out).seed,result.err);
 ```
 
-`runCli` receives arguments and optional surroundings; it returns output, error and status without touching process streams. Exit code 0 means success, 1 a refused game/action and 2 invalid command usage. Language follows an explicit flag, then language environment variables, then the system locale; Japanese tags select Japanese and other tags English. Supply locale or environment explicitly for stable automation.
+`runCli` receives arguments and optional surroundings; it returns output, error and status without touching process streams. Exit code 0 means success, 1 a refused game/action and 2 invalid command usage. Language follows an explicit flag, then language environment variables, then the system locale; Japanese tags select Japanese, French tags French, and other tags English. Supply locale or environment explicitly for stable automation.

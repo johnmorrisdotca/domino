@@ -1,7 +1,9 @@
+import { FR } from "./strings-fr.data.ts";
+
 /**
- * Every word Domino says to a person, in English and Japanese: what a table
+ * Every word Domino says to a person, in English, Japanese and French: what a table
  * says (whose turn it is, what was laid, how the round ended) and what the
- * command line says. One table, so the two languages are kept side by side
+ * command line says. One table, so the languages are kept side by side
  * and a test can hold them together. `{n}`, `{who}` and the other braces are
  * filled in with `dominoSay`; a table of your own must keep them.
  */
@@ -16,7 +18,7 @@
  * console.log(value);
  * ```
  */
-export type Language = "en" | "ja";
+export type Language = "en" | "ja" | "fr";
 
 /** The names of the strings. Each is one line or one block of text.
  *
@@ -183,7 +185,7 @@ Options:
       --save                 play: print the saved game on the last line
       --stdin                check, replay: read the saved game from standard input
   -j, --json                 print JSON (format 1) for deal, play and check
-      --lang <en|ja>         English or Japanese (default: your system's)
+      --lang <en|ja|fr>      English, Japanese or French (default: your system's)
   -h, --help                 this help
   -v, --version              the version
 
@@ -193,7 +195,7 @@ rules refuse), 2 the command was wrong.
     cliUnknown: "unknown option {part}",
     cliNeeds: "{part} needs a value",
     cliTryHelp: "Try `domino --help`.",
-    cliLangBad: "--lang takes en or ja",
+    cliLangBad: "--lang takes en, ja or fr",
     cliNoCommand: "say what to do: deal, play, check or replay",
     cliCommandBad: "“{part}” is not a command: deal, play, check or replay",
     cliSetBad: "--set takes 9, 12 or 15",
@@ -281,7 +283,7 @@ rules refuse), 2 the command was wrong.
       --save                 play: 最後の行に保存したゲームを表示
       --stdin                check, replay: 保存したゲームを標準入力から読む
   -j, --json                 deal, play, check の結果をJSON（形式1）で表示
-      --lang <en|ja>         英語または日本語（指定なしはシステムの言語）
+      --lang <en|ja|fr>      英語、日本語、フランス語（指定なしはシステムの言語）
   -h, --help                 このヘルプ
   -v, --version              バージョン
 
@@ -291,7 +293,7 @@ rules refuse), 2 the command was wrong.
     cliUnknown: "不明なオプションです: {part}",
     cliNeeds: "{part} には値が必要です",
     cliTryHelp: "`domino --help` をご覧ください。",
-    cliLangBad: "--lang は en か ja です",
+    cliLangBad: "--lang は en、ja、fr のどれかです",
     cliNoCommand: "コマンドを指定してください: deal, play, check, replay",
     cliCommandBad: "「{part}」はコマンドではありません: deal, play, check, replay",
     cliSetBad: "--set は 9、12、15 のいずれかです",
@@ -312,6 +314,7 @@ rules refuse), 2 the command was wrong.
     cliPhaseRoundOver: "第{n}ラウンド（全{total}）が終わりました。次のラウンドを配ります。",
     cliPhaseFinished: "ゲームは終了しています。",
   },
+  fr: FR,
 };
 
 /** A string with its braces filled in from `values`; a brace with no value is left as it is.
@@ -330,10 +333,10 @@ export function dominoSay(text: string, values: Readonly<Record<string, string |
   return text.replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole));
 }
 
-/** The language a person asked for, by `en` or `ja` or a tag that begins with one: English for anything else.
+/** The language a person asked for, by `en`, `ja` or `fr` or a tag that begins with one: English for anything else.
  *
  * @param tag - A language tag, or undefined to select English.
- * @returns The language a person asked for, by `en` or `ja` or a tag that begins with one: English for anything else.
+ * @returns The language a person asked for, by `en`, `ja` or `fr` or a tag that begins with one: English for anything else.
  * @example
  * ```ts
  * import { dominoLanguage } from "@johnmorrisdotca/domino";
@@ -342,5 +345,6 @@ export function dominoSay(text: string, values: Readonly<Record<string, string |
  * ```
  */
 export function dominoLanguage(tag: string | undefined): Language {
-  return (tag ?? "en").toLowerCase().startsWith("ja") ? "ja" : "en";
+  const lower = (tag ?? "en").toLowerCase();
+  return lower.startsWith("ja") ? "ja" : lower.startsWith("fr") ? "fr" : "en";
 }

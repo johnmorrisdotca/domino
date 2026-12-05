@@ -20,7 +20,8 @@ src/
 ├── cli.ts          the command line, as a pure function
 ├── random.ts       seeded randomness, the one thing every deal is made from
 ├── sounds.ts       the recordings of the tile sounds, as base64 (written by scripts/sounds.mjs)
-├── strings.ts      every word Domino says, in English and Japanese
+├── strings.ts      every word Domino says, in English, Japanese and French
+├── strings-fr.data.ts  the French table
 ├── tile-sounds.ts  the tile sounds: a player that fetches the recordings on the first sound
 ├── version.ts      the package's version
 ├── words.ts        what a table says: who is who, what just happened, whose turn it is

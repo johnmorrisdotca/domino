@@ -3,7 +3,7 @@
 <h1 align="center">Domino <sub>ドミノ</sub> — Dominoes and Mexican Train</h1>
 
 <p align="center"><strong>Dominoes and Mexican Train for JavaScript and TypeScript.</strong><br>
-Double-nine, double-twelve and double-fifteen sets; the full rules of Mexican Train for two to eight players; a computer player; seeded deals that replay exactly; and a saved game small enough to keep in a column; the words of the table in English and Japanese; tile sounds; and a command line. No dependencies.</p>
+Double-nine, double-twelve and double-fifteen sets; the full rules of Mexican Train for two to eight players; a computer player; seeded deals that replay exactly; and a saved game small enough to keep in a column; the words of the table in English, Japanese and French; tile sounds; and a command line. No dependencies.</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/domino/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/domino/actions/workflows/ci.yml/badge.svg"></a>
@@ -11,7 +11,7 @@ Double-nine, double-twelve and double-fifteen sets; the full rules of Mexican Tr
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/domino/docs/api/main/index.html"><img alt="9.9 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-9.9%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/domino/docs/api/main/index.html"><img alt="11.4 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-11.4%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/domino#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -68,7 +68,7 @@ npx @johnmorrisdotca/domino play --seed 2026 --players 3 --set 9 --length short
 - **Anyone writing a domino game of their own**, who wants the set, the tiles
   and their ends as plain numbers and pure functions to build on.
 - **People who want to look at a game**: the command line deals a seed, plays
-  one out and reads a kept game back, in English or Japanese.
+  one out and reads a kept game back, in English, Japanese or French.
 
 ## Features
 
@@ -81,7 +81,7 @@ npx @johnmorrisdotca/domino play --seed 2026 --players 3 --set 9 --length short
   hands on every machine, and a game is only its table, its seed and its moves.
 - **Saved games as text**, read back through the rules, so a changed save is
   refused.
-- **The words of a table** in English and Japanese: whose turn it is, what was
+- **The words of a table** in English, Japanese and French: whose turn it is, what was
   laid, how a round ended. See [Languages](#languages).
 - **Tile sounds**, optional: tiles laid, drawn and shuffled, and a knock for a
   pass. See [Sounds](#sounds).
@@ -579,7 +579,7 @@ Options:
       --save                 play: print the saved game on the last line
       --stdin                check, replay: read the saved game from standard input
   -j, --json                 print JSON (format 1) for deal, play and check
-      --lang <en|ja>         English or Japanese (default: your system's)
+      --lang <en|ja|fr>      English, Japanese or French (default: your system's)
   -h, --help                 this help
   -v, --version              the version
 
@@ -680,7 +680,7 @@ The [API reference](https://johnmorrisdotca.github.io/domino/api.html) (also kep
 | `tileOf`, `endsOf`, `isDouble`, `pipsOf`, `fits`, `laidAgainst`, `laidEnds`, `tileOfLaid`, `everyTile`, `tileWords` | Tiles as numbers: making, reading and laying them |
 | `TRAIN_SETS`, `TRAIN_SET_NAMES`, `trainSetName`, `handSizeFor`, `roundsFor`, `TRAIN_DEFAULT_OPTIONS`, `TRAIN_LENGTHS`, `TRAIN_DOUBLES`, `TRAIN_MEXICAN`, `TRAIN_PHASES`, `TRAIN_PIP_BASE`, `TRAIN_NAME_MOST` | The vocabulary and the limits |
 | `seededRandom(seed)`, `shuffled(items, random)` | The seeded stream every deal is made from |
-| `DOMINO_STRINGS`, `dominoSay`, `dominoLanguage` | The words of a table, English and Japanese |
+| `DOMINO_STRINGS`, `dominoSay`, `dominoLanguage` | The words of a table, English, Japanese and French |
 | `trainStatus`, `trainNews`, `trainSeatName`, `trainName`, `trainSetLabel` | What is going on, what just happened, and who is who, in words |
 | `runCli`, `cliLanguage`, `CLI_MOVES_MOST` | The command line as a pure function |
 | `createTileSounds`, `TILE_SOUND_KINDS`, `soundTimes`, `MOST_SOUNDS_AT_ONCE` (`/tile-sounds`) | The tile sounds |
@@ -732,7 +732,7 @@ and [`demo/domino.css`](./demo/domino.css), over the family's shared stylesheet.
 
 Domino draws nothing, so what it can do for a table's accessibility is give a page the words and keep its own behaviour out of the way. What a table built on it does is the page's to say, and the demo's table is the worked example.
 
-- **Sentences for a screen reader.** `trainStatus` (whose turn it is, and what is wanted of you), `trainNews` (what was just laid, drawn or passed) and `trainSeatName` (who is who) are plain sentences in English or Japanese, made for an `aria-live` region: the demo puts the status in a `role="status"` element, so a move is spoken without moving focus.
+- **Sentences for a screen reader.** `trainStatus` (whose turn it is, and what is wanted of you), `trainNews` (what was just laid, drawn or passed) and `trainSeatName` (who is who) are plain sentences in English, Japanese or French, made for an `aria-live` region: the demo puts the status in a `role="status"` element, so a move is spoken without moving focus.
 - **A tile can be said.** `tileWords` gives a tile as words that read aloud (`12–9`), and the demo labels every tile in the hand with it, as a real `button` that is disabled when it cannot be laid.
 - **The keyboard.** In the demo every tile and every action is a native button, so Tab, Enter and Space play a whole game; a tile that may go on more than one train asks which, with a button for each train. Nothing in the package needs a pointer.
 - **No colour carries a meaning alone.** The package returns data and words, never colours. In the demo a train's marker is also said in words (open or closed), and the tile that may be laid is also the only one that is not disabled.
@@ -753,9 +753,9 @@ WebKit, Safari's engine, at phone size with touch.
 
 ## Languages
 
-The words of a table are English and Japanese: `DOMINO_STRINGS.en` and
-`DOMINO_STRINGS.ja`, one table, so the two are kept side by side. Five functions
-say what the rules have already decided, in either language:
+The words of a table are English, Japanese and French: `DOMINO_STRINGS.en`,
+`DOMINO_STRINGS.ja` and `DOMINO_STRINGS.fr`, one table, so they are kept side by
+side. Five functions say what the rules have already decided, in any of them:
 
 ```ts no-check
 import { trainNews, trainSeatName, trainStatus } from "@johnmorrisdotca/domino";
@@ -766,11 +766,13 @@ trainSeatName(game, 1, "en", 0);   // "Computer 2"
 ```
 
 `dominoSay` fills in the braces (`{who}`, `{tile}`) of any string, and
-`dominoLanguage` reads a tag such as `ja_JP.UTF-8`. **Japanese: included; not yet
+`dominoLanguage` reads a tag such as `ja_JP.UTF-8` or `fr-CA`. **Japanese: included; not yet
 reviewed by a native reader. Corrections welcome.** Every Japanese string is
 listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md), and there
 is an [issue template](https://github.com/johnmorrisdotca/domino/issues/new?template=fix-a-translation.md)
-for fixing one. Any other language is a table of your own with the same names.
+for fixing one. The French, in Canadian French where the wording differs, is
+listed the same way in [docs/strings-fr.md](./docs/strings-fr.md). Any other
+language is a table of your own with the same names.
 
 ## Roadmap
 
@@ -884,7 +886,7 @@ exactly as it did. Please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 
 ## Changes
 
-See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.1.4, changes nothing a player sees.
+See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.2.0, puts the table's words and the command line in French.
 
 ## Licence
 

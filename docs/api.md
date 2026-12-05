@@ -34,7 +34,7 @@ The most moves a played game may take before the command line gives up, far abov
 cliLanguage(flag: string | undefined, env?: Record<string, string | undefined>, locale?: string): Language
 ```
 
-The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, English for anything else.
+The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, French for `fr…`, English for anything else.
 
 <a id="main-CliResult"></a>
 
@@ -104,7 +104,7 @@ Every string, in both languages. The Japanese has not yet been read by a native 
 dominoLanguage(tag: string | undefined): Language
 ```
 
-The language a person asked for, by `en` or `ja` or a tag that begins with one: English for anything else.
+The language a person asked for, by `en`, `ja` or `fr` or a tag that begins with one: English for anything else.
 
 <a id="main-dominoSay"></a>
 
@@ -251,7 +251,7 @@ A laid tile's two ends in the order it lies: the one touching the train, then th
 ### type `Language`
 
 ```ts
-type Language = "en" | "ja";
+type Language = "en" | "ja" | "fr";
 ```
 
 The languages Domino speaks.

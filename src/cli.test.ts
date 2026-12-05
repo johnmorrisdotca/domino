@@ -19,6 +19,8 @@ describe("the command line", () => {
     expect(runCli(["--version"])).toEqual({ code: 0, out: `${VERSION}\n`, err: "" });
     expect(runCli(["-h"]).out).toBe(DOMINO_STRINGS.en.cliUsage);
     expect(runCli(["--help", "--lang", "ja"]).out).toBe(DOMINO_STRINGS.ja.cliUsage);
+    expect(runCli(["--help", "--lang", "fr"]).out).toBe(DOMINO_STRINGS.fr.cliUsage);
+    expect(runCli(["--help"], { env: { LANG: "fr_CA.UTF-8" } }).out).toBe(DOMINO_STRINGS.fr.cliUsage);
     expect(runCli(["--help"], { env: { LANG: "ja_JP.UTF-8" } }).out).toBe(DOMINO_STRINGS.ja.cliUsage);
     expect(runCli(["--help", "--lang", "en"], { env: { LANG: "ja_JP.UTF-8" } }).out).toBe(DOMINO_STRINGS.en.cliUsage);
     expect(runCli(["--help"], { env: { LC_ALL: "en_US.UTF-8", LANG: "ja_JP.UTF-8" } }).out).toBe(
@@ -183,7 +185,7 @@ Boneyard: 24 tiles
     expect(tried(["deal", "--length", "long"]).err).toContain("--length takes one of: full, short");
     expect(tried(["deal", "--doubles", "two"]).err).toContain("--doubles takes one of: one, chain");
     expect(tried(["deal", "--mexican", "never"]).err).toContain("--mexican takes one of: any, own-first");
-    expect(tried(["deal", "--lang", "fr"]).err).toContain("--lang takes en or ja");
+    expect(tried(["deal", "--lang", "de"]).err).toContain("--lang takes en, ja or fr");
     expect(tried(["check"]).err).toContain("there is no saved game to read");
     expect(tried(["check", "--stdin"]).code).toBe(2);
     expect(tried(["deal", "--bogus", "--lang", "ja"]).err).toContain("不明なオプションです: --bogus");

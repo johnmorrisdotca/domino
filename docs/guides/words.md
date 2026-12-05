@@ -19,4 +19,4 @@ console.log(trainName(game,mexicanOf(game),"en",0));
 
 ## Add host words deliberately
 
-`DOMINO_STRINGS` supplies English and Japanese templates. `dominoSay` interpolates braces and leaves a missing value untouched. Keep template keys consistent in another language rather than concatenating a sentence around numbers. The generated [Japanese string list](../strings-ja.md) pairs existing wording with English. The native demo's Docs link follows its selected language; API identifiers remain unchanged in both references.
+`DOMINO_STRINGS` supplies English, Japanese and French templates. `dominoSay` interpolates braces and leaves a missing value untouched. Keep template keys consistent in another language rather than concatenating a sentence around numbers. The generated [Japanese](../strings-ja.md) and [French](../strings-fr.md) string lists pair existing wording with English. The native demo's Docs link follows its selected language; API identifiers remain unchanged in both references.

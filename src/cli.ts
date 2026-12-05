@@ -72,12 +72,12 @@ export type CliResult = {
  */
 export const CLI_MOVES_MOST = 100_000;
 
-/** The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, English for anything else.
+/** The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, French for `fr…`, English for anything else.
  *
  * @param flag - The explicit CLI language flag, if supplied.
  * @param env - Language environment values, including LC_ALL, LC_MESSAGES and LANG.
  * @param locale - The system locale used when no environment language is supplied.
- * @returns The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, English for anything else.
+ * @returns The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, French for `fr…`, English for anything else.
  * @example
  * ```ts
  * import { cliLanguage } from "@johnmorrisdotca/domino";
@@ -196,7 +196,7 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
   const wrong = (message: string): CliResult => ({ code: 2, out: "", err: `domino: ${message}\n${t.cliTryHelp}\n` });
   const failed = (message: string): CliResult => ({ code: 1, out: "", err: `domino: ${message}\n` });
   if (asked.wrong !== null) return wrong(dominoSay(t[asked.wrong.message], { part: asked.wrong.part }));
-  if (lang !== undefined && lang !== "en" && lang !== "ja") return wrong(t.cliLangBad);
+  if (lang !== undefined && lang !== "en" && lang !== "ja" && lang !== "fr") return wrong(t.cliLangBad);
   if (asked.flags.has("help")) return { code: 0, out: t.cliUsage, err: "" };
   if (asked.flags.has("version")) return { code: 0, out: `${VERSION}\n`, err: "" };
   const command = asked.words[0];

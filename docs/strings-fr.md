@@ -31,7 +31,7 @@ Names that begin `cli` are the command line's; the others are the table's.
 | `needs` | Next: {n} | Suivant : {n} |
 | `hub` | Hub | Centre |
 | `total` | Total | Total |
-| `pips` | {n} pips | {n} points |
+| `pips` | {n} pips | Points : {n} |
 | `layHere` | Lay here | Poser ici |
 | `draw` | Draw a tile | Piocher un domino |
 | `pass` | Pass | Passer |

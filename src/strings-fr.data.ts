@@ -25,7 +25,7 @@ export const FR: DominoStrings = {
   needs: "Suivant\u00a0: {n}",
   hub: "Centre",
   total: "Total",
-  pips: "{n} points",
+  pips: "Points\u00a0: {n}",
   layHere: "Poser ici",
   draw: "Piocher un domino",
   pass: "Passer",

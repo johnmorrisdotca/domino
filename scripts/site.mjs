@@ -31,6 +31,7 @@ ${body}
       ${familyFooter({ id })}
     </main>
     <script>${FAMILY_SCRIPT}</script>
+    <script type="module" src="kazoku-parts.js"></script>
     ${scripts}
   </body>
 </html>

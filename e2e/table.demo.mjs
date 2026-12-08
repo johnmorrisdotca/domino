@@ -310,21 +310,29 @@ test("the cloth patches in the header change the felt of the table", async ({ pa
   await open(page);
   const felt = () => page.locator(".table").evaluate((el) => getComputedStyle(el).backgroundImage);
   const green = await felt();
-  await tap(page, 'button[data-cloth="black"]');
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('header kazoku-menu.fam-menu [data-cloth="black"]').click();
+  await page.keyboard.press("Escape");
   expect(await felt()).not.toBe(green);
-  await tap(page, 'button[data-cloth="green"]');
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('header kazoku-menu.fam-menu [data-cloth="green"]').click();
+  await page.keyboard.press("Escape");
   expect(await felt()).toBe(green);
 });
 
 test("in Japanese the page and the table speak Japanese, and the unreviewed note shows", async ({ page }) => {
   const errors = await open(page, "?lang=en&seed=11");
-  await tap(page, 'button[data-lang="ja"]');
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+  await page.keyboard.press("Escape");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator('[data-testid="deal"]')).toHaveText("配り直す");
   await expect(rows(page).first().locator(".train-head b")).toContainText("あなた");
   await expect(page.locator("#unreviewed")).toBeVisible();
   await sound(page, errors);
-  await tap(page, 'button[data-lang="en"]');
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="en"]').click();
+  await page.keyboard.press("Escape");
   await expect(rows(page).first().locator(".train-head b")).toContainText("You");
   await expect(page.locator("#unreviewed")).toBeHidden();
 });
@@ -409,7 +417,9 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   );
   expect(untitled).toEqual([]);
   const english = await lines.first().textContent();
-  await page.locator('[data-lang="ja"]').click();
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+  await page.keyboard.press("Escape");
   await expect(lines.first()).not.toHaveText(english);
   // The choice is kept, and turning it off hides every line again.
   await page.reload();

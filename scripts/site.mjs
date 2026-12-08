@@ -2,9 +2,14 @@
 // from the family's shared header and footer (scripts/family-template.mjs, which every package shares unchanged)
 // and this package's own body, the two stylesheets, and the compiled library.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-
+import {
+  FAMILY_SCRIPT,
+  familyFooter,
+  familyHead,
+  familyHeader,
+  familyUnreviewed,
+} from "@johnmorrisdotca/kazoku-ui/family-template";
 import { apiBody } from "./api.mjs";
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "./family-template.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "domino";
@@ -33,7 +38,7 @@ ${body}
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
-for (const file of ["family.css", "domino.css", "page.js"]) cpSync(`demo/${file}`, `site/${file}`);
+for (const file of ["domino.css", "page.js"]) cpSync(`demo/${file}`, `site/${file}`);
 cpSync("dist", "site/dist", { recursive: true });
 
 writeFileSync(

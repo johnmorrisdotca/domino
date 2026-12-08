@@ -386,7 +386,9 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   await expect(lines.first()).toBeHidden();
   const surface = page.locator('[data-testid="table"]').first();
   const before = await surface.boundingBox();
-  await page.locator("[data-help-switch]").click();
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator("header kazoku-menu.fam-menu [data-help-switch]").click();
+  await page.keyboard.press("Escape");
   await expect(page.locator("html")).toHaveAttribute("data-help", "on");
   for (const row of await rows.all()) {
     // A row in a tab that is not showing has its line, and shows it when the tab opens.
@@ -424,7 +426,9 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   // The choice is kept, and turning it off hides every line again.
   await page.reload();
   await expect(page.locator("[data-help-switch]")).toHaveAttribute("aria-pressed", "true");
-  await page.locator("[data-help-switch]").click();
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator("header kazoku-menu.fam-menu [data-help-switch]").click();
+  await page.keyboard.press("Escape");
   await expect(lines.first()).toBeHidden();
   expect(errors).toEqual([]);
 });

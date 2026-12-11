@@ -1,4 +1,50 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": ["./scripts/biome-family.json"]
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "files": {
+    "includes": [
+      "**",
+      "!docs",
+      "!**/*.data.ts",
+      "!e2e/docs-site.demo.mjs",
+      "!scripts/readme-lint.mjs",
+      "!scripts/readme-pictures-lib.mjs",
+      "!scripts/release-notes.mjs",
+      "!src/api.test.js",
+      "!src/docs-site.test.js",
+      "!src/family.test.js",
+      "!src/readme.test.js"
+    ]
+  },
+  "formatter": { "indentWidth": 2, "lineWidth": 120 },
+  "linter": {
+    "rules": {
+      "complexity": { "noImportantStyles": "off" },
+      "correctness": { "noUnusedImports": "error" },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "useExhaustiveSwitchCases": "error"
+      },
+      "style": {
+        "noDescendingSpecificity": "off",
+        "noNonNullAssertion": "off",
+        "noParameterAssign": "error",
+        "noUselessElse": "error",
+        "useConst": "error",
+        "useExportType": "error",
+        "useImportType": "error",
+        "useNodejsImportProtocol": "error",
+        "useSingleVarDeclarator": "error",
+        "useTemplate": "error"
+      },
+      "suspicious": { "noShadowRestrictedNames": "error" }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["demo/page.js"],
+      "javascript": { "globals": ["familyLanguage"] }
+    }
+  ]
 }

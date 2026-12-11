@@ -98,10 +98,11 @@ version, or Node, Deno or Bun and version).
 ### Commands and rules
 
 ```sh
-pnpm check          # lint, types and tests: the same as CI
+pnpm check          # Biome lint, strict types, build, coverage, package and size checks
+pnpm test:coverage  # Vitest with the V8 coverage floor
 pnpm test:cli       # the command line, run as a child process
 pnpm test:package   # npm pack, install the tarball, import every entry, run the command
-pnpm test:demo      # the demo in real browsers: builds it, then taps it
+DOMINO_TEST_PORT=8501 pnpm test:demo  # Playwright screenshots, axe and browser interactions
 pnpm site           # builds the demo into ./site
 ```
 
@@ -132,4 +133,6 @@ pnpm site           # builds the demo into ./site
   and at a desktop's by mouse. After every flow they check that nothing is wider
   than the screen, nothing to tap is under 44px, and the page complained of
   nothing. The first time, `pnpm exec playwright install chromium webkit`
-  fetches the browsers.
+  fetches the browsers. Update screenshot baselines in the `linux/amd64` image used by
+  the CI demo job. Biome extends the published Kazoku UI preset and leaves
+  formatting off.

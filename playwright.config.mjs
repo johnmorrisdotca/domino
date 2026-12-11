@@ -1,5 +1,12 @@
 // The demo's own tests: a real browser, real taps. `pnpm test:demo` builds the demo and runs them.
+import process from "node:process";
+
 import { defineConfig, devices } from "@playwright/test";
+
+const port = Number(process.env.DOMINO_TEST_PORT ?? 8501);
+if (!Number.isInteger(port) || port < 8500 || port > 8524) {
+  throw new Error("DOMINO_TEST_PORT must be an integer from 8500 to 8524.");
+}
 
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
 
@@ -9,7 +16,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: true,
   reporter: "list",
-  use: { reducedMotion: "reduce", locale: "en-US" },
+  use: { baseURL: `http://domino.test:${port}`, reducedMotion: "reduce", locale: "en-US" },
   projects: [
     { name: "chromium-phone", use: { ...devices["Desktop Chrome"], ...phone } },
     { name: "chromium-desk", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },

@@ -14,7 +14,6 @@ import {
   openEnd,
   playTrain,
   startTrain,
-  tileWords,
   trainMoves,
   trainName,
   trainNews,
@@ -46,6 +45,7 @@ const PAGE = {
     pageMexican: "Mexican Train",
     pageDeal: "Deal again",
     pageSound: "Sound",
+    pageTable: "Table",
     pageYourHand: "Your hand",
     pageScores: "Scores",
     pageRulesTitle: "How it plays",
@@ -86,6 +86,7 @@ const PAGE = {
     pageMexican: "メキシカントレイン",
     pageDeal: "配り直す",
     pageSound: "音",
+    pageTable: "テーブル",
     pageYourHand: "あなたの手牌",
     pageScores: "得点",
     pageRulesTitle: "遊び方",
@@ -204,7 +205,7 @@ function tile(a, b, { button = false, laid = false } = {}) {
   const divide = document.createElement("i");
   const right = document.createElement("b");
   right.textContent = String(b);
-  el.append(left, divide, right);
+  el.append(left, " ", divide, " ", right);
   return el;
 }
 
@@ -292,7 +293,6 @@ function render() {
       const playable = legal.some((one) => one.tile === domino);
       button.disabled = !playable;
       button.dataset.playable = String(playable);
-      button.setAttribute("aria-label", tileWords(domino));
       if (chosen === domino) button.setAttribute("aria-pressed", "true");
       button.addEventListener("click", () => tapTile(domino));
       return button;

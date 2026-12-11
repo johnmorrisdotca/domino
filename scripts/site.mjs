@@ -1,7 +1,7 @@
-// Builds the static demo for GitHub Pages into ./site: the table's page and the API reference, each put together
-// from the family's shared header and footer (scripts/family-template.mjs, which every package shares unchanged)
-// and this package's own body, the two stylesheets, and the compiled library.
+// Builds the static demo for GitHub Pages from Kazoku UI's shared header, footer and stylesheet,
+// plus Domino's page, styles and compiled library.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
   FAMILY_SCRIPT,
   familyFooter,
@@ -41,6 +41,10 @@ rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 for (const file of ["domino.css", "page.js"]) cpSync(`demo/${file}`, `site/${file}`);
 cpSync("dist", "site/dist", { recursive: true });
+writeFileSync(
+  "site/family.css",
+  `${readFileSync(familyCssPath(), "utf8").trimEnd()}\n\n${readFileSync("demo/family-contrast.css", "utf8")}`,
+);
 
 writeFileSync(
   "site/index.html",

@@ -21,7 +21,7 @@ it("keeps TypeScript checks on and documents expected errors", () => {
     .filter((path) => path.endsWith(".ts"))
     .flatMap((path) => {
       const source = readFileSync(`src/${path}`, "utf8");
-      return [...source.matchAll(/^[ \t]*(?:\/\/|\/\*|\*)[ \t]*@ts-(nocheck|expect-error)\b([^\r\n]*)/gm)]
+      return [...source.matchAll(/^[ \t]*(?:\/\/\/?|\/\*\*?|\*)[ \t]*@ts-(nocheck|expect-error)\b([^\r\n]*)/gm)]
         .filter(([, kind, rest]) => kind === "nocheck" || rest.replace(/^\s*:\s*|\*\/\s*$/g, "").trim().length < 3)
         .map(([directive]) => `${path}: ${directive.trim()}`);
     });

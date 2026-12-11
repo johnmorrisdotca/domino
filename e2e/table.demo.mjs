@@ -1,40 +1,16 @@
 // The demo, driven as a person drives it: taps on a real page. Each flow ends by checking that the page fits the
 // screen and nothing was complained of. `pnpm test:demo` builds the demo and runs these.
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
 import { expect, test } from "@playwright/test";
 
-const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
-const TYPES = {
-  ".html": "text/html",
-  ".js": "text/javascript",
-  ".css": "text/css",
-  ".json": "application/json",
-  ".svg": "image/svg+xml",
-};
+import { serveSite } from "./site.mjs";
 
 /** Open the demo (or another page of it), the computers moving at once, and collect anything the page complains of. */
 async function open(page, address = "?lang=en") {
-  if (!existsSync(join(site, "index.html")))
-    throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
-  const errors = [];
-  page.on("pageerror", (error) => errors.push(String(error)));
-  page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
-  await page.route("http://domino.test/**", (route) => {
-    const { pathname } = new URL(route.request().url());
-    const file = join(site, pathname === "/" ? "index.html" : pathname);
-    if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
-    return route.fulfill({
-      body: readFileSync(file),
-      contentType: TYPES[file.slice(file.lastIndexOf("."))] ?? "application/octet-stream",
-    });
-  });
+  const errors = await serveSite(page, test.info().project.use.baseURL);
   await page.addInitScript(() => {
     window.dominoDelay = 30;
   });
-  await page.goto(`http://domino.test/${address}`);
+  await page.goto(`/${address}`);
   if (!address.startsWith("api")) await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   else await expect(page.locator("h1")).toBeVisible();
   return errors;
@@ -102,6 +78,7 @@ test("the set and the number of players change the table and the hands", async (
 
 test("a seeded deal is the same deal every time", async ({ page }) => {
   await open(page, "?lang=en&seed=2026");
+  await expect(hand(page).locator('[data-ends="2-0"]')).toHaveAccessibleName("2 0");
   const first = await hand(page).evaluateAll((all) => all.map((el) => el.dataset.ends));
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
@@ -244,10 +221,10 @@ test("Sound is off until pressed, then a tile laid makes a sound, and pressing a
       sampleRate = 44100;
       destination = {};
       createGain() {
-        return { gain: { value: 1 }, connect() {} };
+        return { gain: { value: 1 }, connect: () => undefined };
       }
       createBiquadFilter() {
-        return { frequency: { value: 0 }, Q: { value: 0 }, connect() {} };
+        return { frequency: { value: 0 }, Q: { value: 0 }, connect: () => undefined };
       }
       createBuffer(_channels, length) {
         return { getChannelData: () => new Float32Array(length) };
@@ -255,7 +232,7 @@ test("Sound is off until pressed, then a tile laid makes a sound, and pressing a
       createBufferSource() {
         return {
           playbackRate: { value: 1 },
-          connect() {},
+          connect: () => undefined,
           start() {
             window.__started += 1;
           },

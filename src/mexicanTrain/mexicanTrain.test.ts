@@ -1,17 +1,20 @@
 import { describe, expect, it } from "vitest";
 
-import { endsOf, everyTile, isDouble, laidEnds, pipsOf, tileOf } from "./dominoes.ts";
-import { handSizeFor, roundsFor, TRAIN_DEFAULT_OPTIONS } from "./mexicanTrain.constants.ts";
+import { endsOf, everyTile, isDouble, laidAgainst, laidEnds, pipsOf, tileOf, tileOfLaid } from "./dominoes.ts";
+import { handSizeFor, roundsFor, TRAIN_DEFAULT_OPTIONS, trainSetName } from "./mexicanTrain.constants.ts";
 import {
   legalPlays,
   mexicanOf,
   movesOf,
   openEnd,
+  peopleAt,
   playTrain,
   replayTrain,
   startTrain,
   TRAIN_PHASES,
+  trainAgain,
   trainMoves,
+  trainPlayerName,
   trainTotals,
 } from "./mexicanTrain.ts";
 import type { TrainGame, TrainMove, TrainOptions } from "./mexicanTrain.types.ts";
@@ -52,6 +55,10 @@ describe("the set and the deal", () => {
     expect(endsOf(tileOf(12, 5))).toEqual([5, 12]);
     expect(isDouble(tileOf(4, 4))).toBe(true);
     expect(pipsOf(tileOf(15, 14))).toBe(29);
+    const tile = tileOf(4, 6);
+    const laid = laidAgainst(tile, 6);
+    expect(laidEnds(laid)).toEqual([6, 4]);
+    expect(tileOfLaid(laid)).toBe(tile);
   });
 
   it("puts the set's highest double in the hub, and deals the rest: fifteen each to four on double-twelve", () => {
@@ -83,6 +90,21 @@ describe("the set and the deal", () => {
     expect(startTrain(12, ["Solo"])).toBeNull();
     expect(startTrain(12, new Array(9).fill(""))).toBeNull();
     expect(startTrain(10, TWO)).toBeNull();
+    expect(trainSetName(9)).toBe("Double-nine");
+    expect(trainSetName(10)).toBeNull();
+  });
+
+  it("deals again at the same table, keeping the house rules and human seats", () => {
+    const options: TrainOptions = { length: "short", doubles: "chain", mexican: "ownFirst" };
+    const game = startTrain(9, ["  Ann   Lee ", "", " "], 7, options, [false, true, false])!;
+    const played = playTrain(game, trainMoves(game)[0])!;
+    const again = trainAgain(played, 11);
+
+    expect(again).toEqual(startTrain(9, ["Ann Lee", "", ""], 11, options, [false, true, false]));
+    expect(again.hands).not.toEqual(game.hands);
+    expect(movesOf(again)).toEqual([]);
+    expect(peopleAt(again)).toEqual([0, 2]);
+    expect([0, 1, 2].map((seat) => trainPlayerName(again, seat))).toEqual(["Ann Lee", "Computer 2", "Player 3"]);
   });
 });
 
@@ -272,6 +294,49 @@ describe("the end of a round, and of the game", () => {
 });
 
 describe("keeping a game", () => {
+  const saved = {
+    v: 1,
+    set: 9,
+    seed: 11,
+    options: { length: "short", doubles: "chain", mexican: "ownFirst" },
+    players: ["Ann", "美咲"],
+    computers: [false, true],
+    moves: "",
+  };
+
+  it("reads an untouched saved deal with its original names, seats and house rules", () => {
+    const game = startTrain(9, saved.players, saved.seed, { length: "short", doubles: "chain", mexican: "ownFirst" }, saved.computers)!;
+    expect(decodeTrain(JSON.stringify(saved))).toEqual(game);
+    expect(JSON.parse(encodeTrain(game))).toEqual(saved);
+  });
+
+  it.each([
+    { v: 2 },
+    { set: "9" },
+    { set: 10, moves: "p9.0" },
+    { seed: "11" },
+    { seed: 11.5 },
+    { options: "short" },
+    { options: null },
+    { options: { ...saved.options, length: "long" } },
+    { options: { ...saved.options, doubles: "skip" } },
+    { options: { ...saved.options, mexican: "closed" } },
+    { players: "Ann,美咲" },
+    { players: ["Ann", 2] },
+    { computers: false },
+    { computers: [false, 1] },
+    { computers: [false] },
+    { moves: [] },
+    { moves: "p9:0" },
+    { moves: "p9.99" },
+  ])("refuses an unsupported saved field: %j", (changed) => {
+    expect(decodeTrain(JSON.stringify({ ...saved, ...changed }))).toBeNull();
+  });
+
+  it.each(["null", "42", '["Ann","美咲"]'])("refuses JSON without a saved table: %s", (text) => {
+    expect(decodeTrain(text)).toBeNull();
+  });
+
   it("reads a kept game back exactly, and refuses one it cannot play out", () => {
     let game = startTrain(9, ["Ann", "Ben", "Cy"], 11, { length: "short", doubles: "chain", mexican: "ownFirst" }, [
       false,

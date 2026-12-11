@@ -6,6 +6,14 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Adopt the published family Biome preset, enforce Vitest coverage, and check the packed package in `pnpm check`. Add Playwright screenshots and axe checks to the browser suite and apply pnpm's dependency age and install-script policies.
+
+### Fixed
+
+- Improve text contrast in the table and docs. Give setup controls native groups and name hand tiles from both visible values. テーブルとドキュメントの文字のコントラストを改善し、設定項目をグループ化して、手牌の両端の数字を読み上げるようにしました。
+
 ## [1.2.1] - 2026-12-06
 
 ### Fixed

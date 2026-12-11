@@ -1,0 +1,4 @@
+/* Keep muted text readable on the family's light page. */
+:root {
+  --muted: #656962;
+}

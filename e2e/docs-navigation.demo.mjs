@@ -1,27 +1,11 @@
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
 
-const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
-async function serve(page) {
-  const errors = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  await page.route("http://domino.test/**", (route) => {
-    const { pathname } = new URL(route.request().url());
-    const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
-    if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
-    return route.fulfill({
-      body: readFileSync(file),
-      contentType: file.endsWith(".js") ? "text/javascript" : file.endsWith(".css") ? "text/css" : "text/html",
-    });
-  });
-  return errors;
-}
+import { serveSite } from "./site.mjs";
+
 for (const path of ["/"]) {
-  test(`Docs follows the selected language on ${path}`, async ({ page }) => {
-    const errors = await serve(page);
-    await page.goto(`http://domino.test${path}?lang=ja&seed=42`);
+  test(`Docs follows the selected language on ${path}`, async ({ baseURL, page }) => {
+    const errors = await serveSite(page, baseURL);
+    await page.goto(`${path}?lang=ja&seed=42`);
     const docs = page.locator('[data-say="pageDocs"]');
     await expect(docs).toHaveText("ドキュメント");
     await expect(docs).toHaveAttribute("href", "docs/ja/index.html");
@@ -33,14 +17,14 @@ for (const path of ["/"]) {
     await page.locator('kazoku-language-picker button[data-v="ja"]').click();
     await page.keyboard.press("Escape");
     await docs.click();
-    await expect(page).toHaveURL("http://domino.test/docs/ja/index.html");
+    await expect(page).toHaveURL("/docs/ja/index.html");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     expect(errors).toEqual([]);
   });
 }
-test("API anchors lead through a reference and back to the native table", async ({ page }) => {
-  const errors = await serve(page);
-  await page.goto("http://domino.test/api.html");
+test("API anchors lead through a reference and back to the native table", async ({ baseURL, page }) => {
+  const errors = await serveSite(page, baseURL);
+  await page.goto("/api.html");
   await expect(page.locator("h1")).toHaveText("Domino API: every export");
   expect(await page.locator("article[id]").count()).toBeGreaterThan(70);
   await page.locator("#main-startTrain h3 a").click();

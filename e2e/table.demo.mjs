@@ -78,7 +78,7 @@ test("the set and the number of players change the table and the hands", async (
 
 test("a seeded deal is the same deal every time", async ({ page }) => {
   await open(page, "?lang=en&seed=2026");
-  await expect(hand(page).locator('[data-ends="2-0"]')).toHaveAccessibleName("2 0");
+  await expect(page.getByTestId("hand").locator('[data-ends="2-0"]')).toHaveAccessibleName("2 0");
   const first = await hand(page).evaluateAll((all) => all.map((el) => el.dataset.ends));
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");

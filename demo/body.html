@@ -62,10 +62,11 @@
         <div class="moves" id="moves" data-testid="moves"></div>
       </section>
       __UNREVIEWED__
-      <section aria-labelledby="scores-title">
+      <div>
         <h2 id="scores-title" data-say="pageScores">Scores</h2>
-        <div class="fam-table-box"><table id="scores" data-testid="scores"></table></div>
-      </section>
+        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need focus to scroll the scores on a narrow screen. -->
+        <section class="fam-table-box" aria-labelledby="scores-title" tabindex="0"><table id="scores" data-testid="scores"></table></section>
+      </div>
       <section class="more" aria-labelledby="using-title">
         <h2 id="using-title" data-say="usingTitle">Using it</h2>
         <p data-say="usingText"></p>

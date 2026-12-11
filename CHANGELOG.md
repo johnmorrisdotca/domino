@@ -12,7 +12,7 @@ All notable changes to this project are written here. The format follows
 
 ### Fixed
 
-- Improve text contrast in the table and docs. Give setup controls native groups and name hand tiles from both visible values. テーブルとドキュメントの文字のコントラストを改善し、設定項目をグループ化して、手牌の両端の数字を読み上げるようにしました。
+- Improve text contrast in the table and docs. Give setup controls native groups, name hand tiles from both visible values and make the scrollable scores keyboard-accessible. テーブルとドキュメントの文字のコントラストを改善し、設定項目をグループ化しました。手牌の両端の数字を読み上げ、得点表をキーボードでスクロールできます。
 
 ## [1.2.1] - 2026-12-06
 

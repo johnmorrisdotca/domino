@@ -38,7 +38,7 @@ Double-nine, double-twelve and double-fifteen sets; the full rules of Mexican Tr
 
 Domino is the rules of dominoes as plain functions over plain data: the set, the tiles and what fits, a table of two to eight laying trains out from a hub double, a computer to fill any empty seat, and a game that is only its seed and its moves, so it replays exactly on any machine and is kept as a line of text. It has no screen of its own, because every site draws its own table; it gives the rules, the words and the sounds. [The demo](https://johnmorrisdotca.github.io/domino/) is a table built on it with nothing to install.
 
-## In 30 seconds
+## In 30 seconds / 30秒で始める
 
 ```sh
 npm install @johnmorrisdotca/domino
@@ -61,7 +61,7 @@ Or from a terminal, with nothing to install:
 npx @johnmorrisdotca/domino play --seed 2026 --players 3 --set 9 --length short
 ```
 
-## Who it is for
+## Who it is for / こんな方に
 
 - **Game sites and apps** that want a domino table with the rules already right,
   a computer for any empty seat, and games that can be saved and resumed.
@@ -70,7 +70,7 @@ npx @johnmorrisdotca/domino play --seed 2026 --players 3 --set 9 --length short
 - **People who want to look at a game**: the command line deals a seed, plays
   one out and reads a kept game back, in English, Japanese or French.
 
-## Features
+## Features / 機能
 
 - **The full rules of Mexican Train**, for two to eight players on a
   double-nine, double-twelve or double-fifteen set, with the house rules as
@@ -90,7 +90,7 @@ npx @johnmorrisdotca/domino play --seed 2026 --players 3 --set 9 --length short
 - **No dependencies, and no drawing.** Plain functions over plain data.
 
 
-### What's in it
+### What's in it / デモで見る機能
 
 Each picture is the real demo, a table drawn from the package's functions and taken from [the demo](https://johnmorrisdotca.github.io/domino/) with `pnpm screenshots:readme`, in light and dark.
 
@@ -139,7 +139,7 @@ Each picture is the real demo, a table drawn from the package's functions and ta
 </tr>
 </table>
 
-## Use it in your project
+## Use it in your project / プロジェクトで使う
 
 Domino has no screen of its own: it is plain functions over plain data, so
 every framework uses it the same way. Keep the game in your state, show it
@@ -148,7 +148,7 @@ however you like, and pass each move through `playTrain`. The table in the
 [`demo/page.js`](./demo/page.js), a page of plain DOM that does exactly that,
 and the demo's *Using it* panel shows the code for the game on the table.
 
-### Install under another name
+### Install under another name / 別の名前でインストール
 
 ```sh
 npm install dominoes@npm:@johnmorrisdotca/domino
@@ -159,7 +159,7 @@ import { everyTile } from "dominoes";
 console.log(everyTile(9).length);
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/domino
@@ -169,7 +169,7 @@ npm install @johnmorrisdotca/domino
 
 It is ES modules only, with its types included, and needs Node 22 or later outside a browser. A page with no bundler can import it from a CDN (`@1` is the major version): see the first example under [Examples](#examples).
 
-### 1. The API alone
+### 1. The API alone / 1. API だけを使う
 
 ```ts
 import { computerMove, decodeTrain, encodeTrain, legalPlays, mexicanOf, playTrain, startTrain, trainStatus } from "@johnmorrisdotca/domino";
@@ -185,7 +185,7 @@ decodeTrain(kept);                        // the same game, played again through
 mexicanOf(game);                          // 3: the Mexican Train is numbered after the seats
 ```
 
-### 2. A plain page
+### 2. A plain page / 2. シンプルなページ
 
 ```html
 <script type="module">
@@ -200,21 +200,21 @@ No bundler is needed: `dist/index.js` is an ES module that imports nothing
 outside the package, so a `<script type="module">` reads it as it is, from
 wherever you serve it.
 
-### 3. On a server
+### 3. On a server / 3. サーバーで使う
 
 A game is its table, its seed and its moves, so a server keeps one short text
 per game and plays it again through the rules whenever it needs the state.
 `decodeTrain` trusts nothing it reads: a changed or invented save comes back
 `null`, so a client can send moves and the server can check every one.
 
-### 4. From a terminal
+### 4. From a terminal / 4. ターミナルから使う
 
 See [The command line](#the-command-line).
 See [The command line](#the-command-line). There is no React, Vue, Svelte or Angular component, on purpose: a table is a
 screen, and every site draws its own. Domino gives it the rules, the words and
 the sounds, and [In a framework](#in-a-framework) holds a game in each one's state.
 
-### In a framework
+### In a framework / フレームワークで使う
 
 Domino has no component of its own, on purpose: a table is a screen, and every site draws its own. What every framework needs is the same, a game held in state and one function that applies a move, and each is a few lines. `playTrain` returns `null` for a move the rules refuse, so a handler can ignore it.
 
@@ -297,11 +297,11 @@ export class TableComponent {
 }
 ```
 
-## Examples
+## Examples / 使用例
 
 Each example is a whole recipe: copy it and it works. They are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print.
 
-### A table in a page, with no bundler
+### A table in a page, with no bundler / バンドラーなしでページに卓を作る
 
 Save this as a file, serve it, and open it: a double-nine table for three with two computers, your hand as buttons, and the computers answering after each of your moves. The module comes from a CDN, and `@1` is the major version.
 
@@ -333,7 +333,7 @@ Save this as a file, serve it, and open it: a double-nine table for three with t
 </script>
 ```
 
-### Deal a seed and read the hands
+### Deal a seed and read the hands / シードから配って手牌を読む
 
 The same seed and table deal the same hands on every machine, so a seed is a deal you can name. `endsOf` gives a tile's two ends, and `tileWords` says one.
 
@@ -350,7 +350,7 @@ console.log(game.engine, game.hands.map((hand) => hand.length), game.boneyard.le
 12 [ 15, 15, 15, 15 ] 30
 ```
 
-### Let the computers play a whole game
+### Let the computers play a whole game / コンピューターだけで最後まで遊ぶ
 
 `computerMove` is a move for whoever is to play, in any phase, so a game with only computers at the table is a loop. This is the game the command line plays for the same seed: 277 moves, and Computer 3 wins with 57 pips.
 
@@ -372,7 +372,7 @@ console.log("pips by seat:", trainTotals(game), "winner: seat", game.winners[0])
 pips by seat: [ 88, 117, 57 ] winner: seat 2
 ```
 
-### House rules
+### House rules / 追加ルール
 
 Three options change the game, and all three are set when the game starts: how many rounds (`length`), what a double does (`doubles`) and when the Mexican Train may be started (`mexican`). A table the rules do not allow is `null`.
 
@@ -391,7 +391,7 @@ console.log(startTrain(12, ["Only one at the table"]));              // a table 
 null
 ```
 
-### Keep a game and read it back
+### Keep a game and read it back / ゲームを保存して読み込む
 
 A game is its table, its seed and its moves, so the saved text is short, and what is read back is made again by playing every move through the rules. A changed save is `null`.
 
@@ -413,7 +413,7 @@ console.log(decodeTrain(kept.replace('"seed":2026', '"seed":2027')));   // a cha
 null
 ```
 
-### A server that checks every move
+### A server that checks every move / すべての手を検証するサーバー
 
 The client sends a move and the server holds the saved text. `decodeTrain` trusts nothing it reads, and `playTrain` refuses a move the rules do not allow, so the server never has to believe the client.
 
@@ -442,7 +442,7 @@ null
 null
 ```
 
-### The words of a table, in two languages
+### The words of a table, in two languages / 2言語での卓の案内
 
 The package says what the rules have already decided, in a sentence a page can put in an `aria-live` region: whose turn it is, what was just laid, who is who.
 
@@ -462,7 +462,7 @@ You laid 9–7 on Your train.
 Computer 2 | コンピューター2
 ```
 
-### The command line, and the same thing from code
+### The command line, and the same thing from code / コマンドラインとコードからの呼び出し
 
 `domino check` reads a saved game back through the rules and says where it stands, and `domino replay` says every move in words. `runCli` is the whole command line as a pure function, so the same text comes back from a test or a server.
 
@@ -492,7 +492,7 @@ console.log(runCli(["check", "{}"]));   // exit code 1: what was asked for could
 }
 ```
 
-### Tile sounds that wait for a tap
+### Tile sounds that wait for a tap / タップしてから鳴る牌の音
 
 A browser lets a page make sound only after somebody has touched it, and a muted table never downloads the recordings. The player is silent until asked, and nothing throws where there is no audio.
 
@@ -531,7 +531,7 @@ the fewest pips over the whole game wins.
 A tile is a number, `a × 16 + b` with `a ≤ b` (`TRAIN_PIP_BASE`), so a hand is
 an array of numbers and a game is plain data that can be stored or sent as it is.
 
-## Saved games
+## Saved games / ゲームの保存
 
 A kept game is JSON: the version, the set, the options, the seed, the names,
 which seats are computers, and the moves. A move is a few characters:
@@ -549,7 +549,7 @@ or nothing at all. Every game in `src/mexicanTrain/train.fixture.json` was kept 
 people on itsutsu.com before the move to this package, and is dealt and played
 again exactly by the tests.
 
-## The command line
+## The command line / コマンドライン
 
 ```sh
 npm install -g @johnmorrisdotca/domino    # then `domino`, or use npx with nothing installed
@@ -622,7 +622,7 @@ import { runCli } from "@johnmorrisdotca/domino";
 runCli(["deal", "--seed", "2026", "--players", "3", "--set", "9"]);   // { code: 0, out: "Double-nine, 3 players, …", err: "" }
 ```
 
-## Sounds
+## Sounds / 音
 
 Recordings for a table to play: the tiles shuffled, one drawn, one laid, and a
 knock on the table for a pass. Nothing sounds unless a table asks, and nothing is
@@ -663,7 +663,7 @@ muteButton.onclick = () => sounds.setMuted(!sounds.muted);
   to make sound in, or `null` for silence). The demo's table has a **Sound**
   switch, off until pressed.
 
-## API
+## API / API リファレンス
 
 The [documentation](https://johnmorrisdotca.github.io/domino/docs/) provides paired guides, local search and checked examples. The [API index](https://johnmorrisdotca.github.io/domino/api.html) keeps the export anchors.
 
@@ -689,7 +689,7 @@ The [API reference](https://johnmorrisdotca.github.io/domino/api.html) (also kep
 | `VERSION` | This package's version |
 
 
-### Entry points
+### Entry points / エントリーポイント
 
 | Entry | What it holds |
 | --- | --- |
@@ -697,7 +697,7 @@ The [API reference](https://johnmorrisdotca.github.io/domino/api.html) (also kep
 | `@johnmorrisdotca/domino/tile-sounds` | `createTileSounds`: the sounds player, silent until asked |
 | `@johnmorrisdotca/domino/sounds` | `TILE_SOUND_DATA`: the recordings as base64 AAC, fetched by the first sound |
 
-### The calls to learn first
+### The calls to learn first / 最初に覚える関数
 
 | Call | What it does |
 | --- | --- |
@@ -708,14 +708,14 @@ The [API reference](https://johnmorrisdotca.github.io/domino/api.html) (also kep
 | `encodeTrain(game)` and `decodeTrain(text)` | A game as text, and back |
 | `trainStatus(game, language, seat)` | One sentence on whose turn it is |
 
-## Theming
+## Theming / テーマ設定
 
 None, on purpose: Domino draws nothing, so there is nothing of its own to
 theme, and a table built on it looks however your page looks. The demo is the
 worked example: its dominoes and table are drawn by [`demo/page.js`](./demo/page.js)
 and [`demo/domino.css`](./demo/domino.css), over the family's shared stylesheet.
 
-## Limits
+## Limits / 上限と範囲
 
 | Limit | Value | Constant |
 | --- | --- | --- |
@@ -728,7 +728,7 @@ and [`demo/domino.css`](./demo/domino.css), over the family's shared stylesheet.
 | A tile | `low * 16 + high`, each end 0 to 15 | `TRAIN_PIP_BASE` |
 | Moves a played game may take on the command line | 100,000 | `CLI_MOVES_MOST` |
 
-## Accessibility
+## Accessibility / アクセシビリティ
 
 Domino draws nothing, so what it can do for a table's accessibility is give a page the words and keep its own behaviour out of the way. What a table built on it does is the page's to say, and the demo's table is the worked example.
 
@@ -741,7 +741,7 @@ Domino draws nothing, so what it can do for a table's accessibility is give a pa
 - **Reduced motion.** The package animates nothing. The demo's one transition, a tile lifting when it may be laid, is off under `prefers-reduced-motion`.
 - **Not yet.** The package has no way to say a whole train as one sentence, so a screen-reader user hears a train as its tiles, one by one. The Japanese words have not been read by a native reader (see [Languages](#languages)). The colour pairs of the demo have not been measured against WCAG contrast ratios.
 
-## Browser and runtime support
+## Browser and runtime support / 対応ブラウザーと実行環境
 
 The rules, the computer player, the words and the command line run anywhere
 JavaScript does: every current browser, Node, Deno and Bun. It needs ES2020. The
@@ -751,7 +751,7 @@ The sounds need the Web Audio API, which every current browser has; elsewhere
 they are silent and nothing throws. The demo is tested in Chromium and in
 WebKit, Safari's engine, at phone size with touch.
 
-## Languages
+## Languages / 対応言語
 
 The words of a table are English, Japanese and French: `DOMINO_STRINGS.en`,
 `DOMINO_STRINGS.ja` and `DOMINO_STRINGS.fr`, one table, so they are kept side by
@@ -774,7 +774,7 @@ for fixing one. The French, in Canadian French where the wording differs, is
 listed the same way in [docs/strings-fr.md](./docs/strings-fr.md). Any other
 language is a table of your own with the same names.
 
-## Roadmap
+## Roadmap / 今後の予定
 
 - More domino games: Block, Draw, All Fives and Chicken Foot
 - A React hook, for a table kept in component state
@@ -782,16 +782,16 @@ language is a table of your own with the same names.
 Left out on purpose: anything played for stakes, and play over a network, which
 needs a server. A game here is plain data, so your own server can carry it.
 
-## Architecture
+## Architecture / 構成
 
 The pure rules, immutable state, linked history and saved-game replay are explained in the [architecture guide](docs/guides/architecture.md), which retains the file-by-file source tree.
 
-## The name
+## The name / 名前の由来
 
 *Domino* is ドミノ (domino), the word Japanese uses for dominoes, borrowed from
 the European game as English borrowed it.
 
-## Where it comes from, and where it is used
+## Where it comes from, and where it is used / 開発の経緯と利用先
 
 Domino was written for [itsutsu.com](https://itsutsu.com), a site of games
 played with friends and family, where Mexican Train is played at one device or
@@ -800,7 +800,7 @@ this package's tests, so a game kept on the site replays exactly.
 
 Using it somewhere? [Tell us](https://github.com/johnmorrisdotca/domino/issues/new?template=add-my-project.md).
 
-### The family
+### The family / 関連パッケージ
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
 Domino is one of forty-three packages, each made for the same site, each at
@@ -883,7 +883,7 @@ Domino is one of forty-three packages, each made for the same site, each at
 **This package is Domino.** The demos of all forty-three share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 ```sh
 pnpm install
@@ -901,16 +901,16 @@ Biome uses the published Kazoku UI preset with formatting disabled. Vitest enfor
 
 Biome は Kazoku UI の共有設定でコードを検査します。Vitest は行・分岐・関数・文のカバレッジ下限を検証します。Playwright はデモとドキュメントを操作し、CI と同じ Linux イメージでスクリーンショットを比較します。アクセシビリティは axe で検査します。
 
-## Contributing
+## Contributing / 開発への参加
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md). A change to the rules must leave every game in the fixture dealing and playing
 exactly as it did. Please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 
-## Changes
+## Changes / 変更履歴
 
 See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.2.1, corrects the French pip count.
 
-## Licence
+## Licence / ライセンス
 
 [MIT](./LICENSE) © John Morris. The tile sounds are Kenney's Casino Audio, CC0:
 see [CREDITS.md](./CREDITS.md).

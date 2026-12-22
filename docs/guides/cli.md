@@ -12,7 +12,7 @@ npx @johnmorrisdotca/domino deal --set 9 --players 2 --seed 42 --lang en
 npx @johnmorrisdotca/domino play --set 9 --players 2 --seed 42 --length short --save
 ```
 
-Pass a seed to reproduce output. Without one the executable draws a seed and names it on standard error. `check` validates a saved game, and `replay` narrates its moves. `--stdin` reads a record from standard input; `--json` supplies machine-readable output where supported. See `domino --help` for each option and [the complete usage](../../README.md#the-command-line).
+Pass a seed to reproduce output. Without one the executable draws a seed and names it on standard error. `check` validates a saved game, and `replay` narrates its moves. `--stdin` reads a record from standard input; `--json` supplies machine-readable output where supported. See `domino --help` for each option and [the complete usage](command-line-and-frameworks.md#the-command-line).
 
 ## Call the pure CLI from code
 

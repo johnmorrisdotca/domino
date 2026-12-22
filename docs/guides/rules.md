@@ -21,4 +21,4 @@ console.log(endsOf(tile),laidEnds(laidAgainst(tile,6)),everyTile(9).length);
 
 An uncovered double must be covered before ordinary play elsewhere. With `doubles:"chain"`, the current player may chain doubles, then covers the last uncovered one first. `mexican:"ownFirst"` delays that player's shared-train opening until their own train starts. Supply all three fields when overriding `TrainOptions`.
 
-`playTrain` returns `null` for an illegal action, so use it at a host boundary too. A round ends when somebody empties their hand or the table is blocked. Score is the pips left, accumulated across rounds; the lowest total wins. See [trainMoves](api:trainMoves) and [the README rules](../../README.md#mexican-train).
+`playTrain` returns `null` for an illegal action, so use it at a host boundary too. A round ends when somebody empties their hand or the table is blocked. Score is the pips left, accumulated across rounds; the lowest total wins. See [trainMoves](api:trainMoves) and [the rules of Mexican Train](train-saves-and-sounds.md#mexican-train).

@@ -21,4 +21,4 @@ console.log(endsOf(tile),laidEnds(laidAgainst(tile,6)),everyTile(9).length);
 
 未処理のダブルは、別の通常の手より先に覆います。`doubles:"chain"`ではダブルを続けて置き、最後の未処理ダブルから覆います。`mexican:"ownFirst"`では自分の道を始めてから共用の道を始められます。`TrainOptions`を変更するときは三項目すべてを指定します。
 
-不正な手に`playTrain`は`null`を返すので、ホストの入力検証にも使います。手牌を出し切るか、全員が出せなくなるとラウンドが終わります。残った点の合計をラウンドごとに加え、少ない人が勝ちます。[trainMoves](api:trainMoves)と[READMEの規則](../../../README.md#mexican-train)を参照してください。
+不正な手に`playTrain`は`null`を返すので、ホストの入力検証にも使います。手牌を出し切るか、全員が出せなくなるとラウンドが終わります。残った点の合計をラウンドごとに加え、少ない人が勝ちます。[trainMoves](api:trainMoves)と[メキシカントレインのルール](train-saves-and-sounds.md#mexican-train)を参照してください。

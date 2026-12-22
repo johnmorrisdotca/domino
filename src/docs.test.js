@@ -34,9 +34,9 @@ const {
 
 const readme = readFileSync("README.md", "utf8");
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
-const cell = (text) => text.replace(/\\\|/g, "|").trim();
+const cell = (text) => text.split("<br>", 1)[0].replace(/\\\|/g, "|").trim();
 
-/** The rows of the table under a heading: each row's cells. */
+/** The English cells in the rows of the table under a heading. */
 function table(heading, doc = readme) {
   const from = doc.indexOf(heading);
   if (from < 0) throw new Error(`no “${heading}”`);

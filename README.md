@@ -751,46 +751,50 @@ muteButton.onclick = () => sounds.setMuted(!sounds.muted);
 
 The [documentation](https://johnmorrisdotca.github.io/domino/docs/) provides paired guides, local search and checked examples. The [API index](https://johnmorrisdotca.github.io/domino/api.html) keeps the export anchors.
 
+[ドキュメント](https://johnmorrisdotca.github.io/domino/docs/)には、対訳ガイド、ローカル検索、動作確認済みの使用例があります。[API の索引](https://johnmorrisdotca.github.io/domino/api.html)は、各エクスポートへのアンカーを維持しています。
+
 The [API reference](https://johnmorrisdotca.github.io/domino/api.html) (also kept in the repository as [`docs/api.md`](https://github.com/johnmorrisdotca/domino/blob/main/docs/api.md)) lists every export of every entry point with its signature and its doc comment. It is made from the source by `pnpm docs:api`, and a test fails when it falls behind the code.
 
-| Export | What it does |
+[API リファレンス](https://johnmorrisdotca.github.io/domino/api.html)には、各エントリーポイントのすべてのエクスポートが、シグネチャとドキュメントコメント付きで載っています。リポジトリにも [`docs/api.md`](https://github.com/johnmorrisdotca/domino/blob/main/docs/api.md) として置いてあります。`pnpm docs:api` でソースから作成し、コードとずれるとテストが失敗します。
+
+| Export / エクスポート | What it does / 役割 |
 | --- | --- |
-| `startTrain(set, players, seed?, options?, computers?)` | A new game, or null for a table the rules do not allow |
-| `playTrain(game, move)` | The game after a move, or null for a move the rules refuse |
-| `trainMoves`, `legalPlays`, `mayLay`, `openEnd`, `mexicanOf` | What may be played, and where |
-| `computerMove(game)`, `longestRun(hand, end)` | The computer's move, and the run it plans |
-| `encodeTrain`, `decodeTrain`, `replayTrain`, `movesOf`, `moveCount` | Saving a game, reading it back, and replaying its moves |
-| `trainTotals`, `handPips`, `trainAgain`, `trainPlayerName`, `peopleAt`, `cleanTrainName` | Scores, a fresh deal at the same table, and the seats |
-| `tileOf`, `endsOf`, `isDouble`, `pipsOf`, `fits`, `laidAgainst`, `laidEnds`, `tileOfLaid`, `everyTile`, `tileWords` | Tiles as numbers: making, reading and laying them |
-| `TRAIN_SETS`, `TRAIN_SET_NAMES`, `trainSetName`, `handSizeFor`, `roundsFor`, `TRAIN_DEFAULT_OPTIONS`, `TRAIN_LENGTHS`, `TRAIN_DOUBLES`, `TRAIN_MEXICAN`, `TRAIN_PHASES`, `TRAIN_PIP_BASE`, `TRAIN_NAME_MOST` | The vocabulary and the limits |
-| `seededRandom(seed)`, `shuffled(items, random)` | The seeded stream every deal is made from |
-| `DOMINO_STRINGS`, `dominoSay`, `dominoLanguage` | The words of a table, English, Japanese and French |
-| `trainStatus`, `trainNews`, `trainSeatName`, `trainName`, `trainSetLabel` | What is going on, what just happened, and who is who, in words |
-| `runCli`, `cliLanguage`, `CLI_MOVES_MOST` | The command line as a pure function |
-| `createTileSounds`, `TILE_SOUND_KINDS`, `soundTimes`, `MOST_SOUNDS_AT_ONCE` (`/tile-sounds`) | The tile sounds |
-| `TILE_SOUND_DATA` (`/sounds`) | The recordings, as base64 AAC |
-| `TrainGame`, `TrainMove`, `TrainOptions`, `Domino`, `Language`, … | The types |
-| `VERSION` | This package's version |
+| `startTrain(set, players, seed?, options?, computers?)` | A new game, or null for a table the rules do not allow<br>新しいゲーム。ルールで認められない卓の設定には `null` |
+| `playTrain(game, move)` | The game after a move, or null for a move the rules refuse<br>一手進めたゲーム。ルールで認められない手には `null` |
+| `trainMoves`, `legalPlays`, `mayLay`, `openEnd`, `mexicanOf` | What may be played, and where<br>どの牌をどの道に置けるか |
+| `computerMove(game)`, `longestRun(hand, end)` | The computer's move, and the run it plans<br>コンピューターの手と、つなげる予定の牌の並び |
+| `encodeTrain`, `decodeTrain`, `replayTrain`, `movesOf`, `moveCount` | Saving a game, reading it back, and replaying its moves<br>ゲームの保存、読み込み、手の再生 |
+| `trainTotals`, `handPips`, `trainAgain`, `trainPlayerName`, `peopleAt`, `cleanTrainName` | Scores, a fresh deal at the same table, and the seats<br>得点、同じ卓での配り直し、席の情報 |
+| `tileOf`, `endsOf`, `isDouble`, `pipsOf`, `fits`, `laidAgainst`, `laidEnds`, `tileOfLaid`, `everyTile`, `tileWords` | Tiles as numbers: making, reading and laying them<br>数値で表す牌の作成、読み取り、配置 |
+| `TRAIN_SETS`, `TRAIN_SET_NAMES`, `trainSetName`, `handSizeFor`, `roundsFor`, `TRAIN_DEFAULT_OPTIONS`, `TRAIN_LENGTHS`, `TRAIN_DOUBLES`, `TRAIN_MEXICAN`, `TRAIN_PHASES`, `TRAIN_PIP_BASE`, `TRAIN_NAME_MOST` | The vocabulary and the limits<br>用語と制限 |
+| `seededRandom(seed)`, `shuffled(items, random)` | The seeded stream every deal is made from<br>すべての配りのもとになる、シード付きの乱数列 |
+| `DOMINO_STRINGS`, `dominoSay`, `dominoLanguage` | The words of a table, English, Japanese and French<br>英語、日本語、フランス語での卓の案内 |
+| `trainStatus`, `trainNews`, `trainSeatName`, `trainName`, `trainSetLabel` | What is going on, what just happened, and who is who, in words<br>いまの状況、直前の手、各席が誰かを伝える案内 |
+| `runCli`, `cliLanguage`, `CLI_MOVES_MOST` | The command line as a pure function<br>純粋な関数として使えるコマンドライン |
+| `createTileSounds`, `TILE_SOUND_KINDS`, `soundTimes`, `MOST_SOUNDS_AT_ONCE` (`/tile-sounds`) | The tile sounds<br>牌の音 |
+| `TILE_SOUND_DATA` (`/sounds`) | The recordings, as base64 AAC<br>base64 で表した AAC の録音 |
+| `TrainGame`, `TrainMove`, `TrainOptions`, `Domino`, `Language`, … | The types<br>型 |
+| `VERSION` | This package's version<br>このパッケージのバージョン |
 
 
 ### Entry points / エントリーポイント
 
-| Entry | What it holds |
+| Entry / エントリーポイント | What it holds / 内容 |
 | --- | --- |
-| `@johnmorrisdotca/domino` | The dominoes, the rules of Mexican Train, the computer player, saved games, the words and the command line |
-| `@johnmorrisdotca/domino/tile-sounds` | `createTileSounds`: the sounds player, silent until asked |
-| `@johnmorrisdotca/domino/sounds` | `TILE_SOUND_DATA`: the recordings as base64 AAC, fetched by the first sound |
+| `@johnmorrisdotca/domino` | The dominoes, the rules of Mexican Train, the computer player, saved games, the words and the command line<br>ドミノ牌、メキシカントレインのルール、コンピューター、ゲームの保存、卓の案内、コマンドライン |
+| `@johnmorrisdotca/domino/tile-sounds` | `createTileSounds`: the sounds player, silent until asked<br>`createTileSounds` は、呼び出されるまで無音の再生機能です。 |
+| `@johnmorrisdotca/domino/sounds` | `TILE_SOUND_DATA`: the recordings as base64 AAC, fetched by the first sound<br>`TILE_SOUND_DATA` は base64 で表した AAC の録音で、最初に音を鳴らすときに読み込まれます。 |
 
 ### The calls to learn first / 最初に覚える関数
 
-| Call | What it does |
+| Call / 関数の呼び出し | What it does / 役割 |
 | --- | --- |
-| `startTrain(set, players, seed, options, computers)` | A new game |
-| `legalPlays(game)` | Every tile you may lay now, and on which train |
-| `playTrain(game, move)` | The game after a move, or `null` |
-| `computerMove(game)` | A move for whoever is to play |
-| `encodeTrain(game)` and `decodeTrain(text)` | A game as text, and back |
-| `trainStatus(game, language, seat)` | One sentence on whose turn it is |
+| `startTrain(set, players, seed, options, computers)` | A new game<br>新しいゲーム |
+| `legalPlays(game)` | Every tile you may lay now, and on which train<br>いま置けるすべての牌と、それぞれを置ける道 |
+| `playTrain(game, move)` | The game after a move, or `null`<br>一手進めたゲーム、または `null` |
+| `computerMove(game)` | A move for whoever is to play<br>次に手を進める席の一手 |
+| `encodeTrain(game)` and `decodeTrain(text)` | A game as text, and back<br>ゲームのテキストへの変換と読み込み |
+| `trainStatus(game, language, seat)` | One sentence on whose turn it is<br>誰の番かを伝える一文 |
 
 ## Theming / テーマ設定
 
@@ -799,31 +803,43 @@ theme, and a table built on it looks however your page looks. The demo is the
 worked example: its dominoes and table are drawn by [`demo/page.js`](./demo/page.js)
 and [`demo/domino.css`](./demo/domino.css), over the family's shared stylesheet.
 
+テーマ設定はあえて用意していません。Domino は描画を行わず、卓の見た目はページ側で決まります。デモがその実例です。共通のスタイルシートを土台にして、[`demo/page.js`](./demo/page.js) と [`demo/domino.css`](./demo/domino.css) でドミノ牌と卓を描いています。
+
 ## Limits / 上限と範囲
 
-| Limit | Value | Constant |
+| Limit / 項目 | Value / 値 | Constant / 定数 |
 | --- | --- | --- |
-| Players at a table | 2 to 8 | |
-| Sets | double-nine (55 tiles), double-twelve (91), double-fifteen (136) | `TRAIN_SETS` |
-| Tiles in a hand | 6 to 15, by the set and the players | `handSizeFor` |
-| Rounds | one for every double (10, 13 or 16), or about half of them (5, 7 or 8) | `roundsFor` |
-| A seat's name | 20 characters | `TRAIN_NAME_MOST` |
-| A seed | a whole number, read modulo 4,294,967,296; the command line takes 0 to 4,294,967,295 | |
-| A tile | `low * 16 + high`, each end 0 to 15 | `TRAIN_PIP_BASE` |
-| Moves a played game may take on the command line | 100,000 | `CLI_MOVES_MOST` |
+| Players at a table<br>卓の人数 | 2 to 8 | |
+| Sets<br>セット | double-nine (55 tiles), double-twelve (91), double-fifteen (136)<br>ダブルナイン（55枚）、ダブルトゥエルブ（91枚）、ダブルフィフティーン（136枚） | `TRAIN_SETS` |
+| Tiles in a hand<br>手牌の枚数 | 6 to 15, by the set and the players<br>セットと人数に応じて6〜15枚 | `handSizeFor` |
+| Rounds<br>ラウンド数 | one for every double (10, 13 or 16), or about half of them (5, 7 or 8)<br>各ダブルにつき1ラウンド（10、13、16のいずれか）、またはその約半分（5、7、8のいずれか） | `roundsFor` |
+| A seat's name<br>席名 | 20 characters<br>20文字 | `TRAIN_NAME_MOST` |
+| A seed<br>シード | a whole number, read modulo 4,294,967,296; the command line takes 0 to 4,294,967,295<br>整数を4,294,967,296で割った余りを使います。コマンドラインで指定できるのは0〜4,294,967,295です。 | |
+| A tile<br>牌 | `low * 16 + high`, each end 0 to 15<br>`low * 16 + high` で表し、両端はそれぞれ0〜15です。 | `TRAIN_PIP_BASE` |
+| Moves a played game may take on the command line<br>コマンドラインで最後まで進めるゲームの最大手数 | 100,000 | `CLI_MOVES_MOST` |
 
 ## Accessibility / アクセシビリティ
 
 Domino draws nothing, so what it can do for a table's accessibility is give a page the words and keep its own behaviour out of the way. What a table built on it does is the page's to say, and the demo's table is the worked example.
 
+Domino は描画を行いません。卓のアクセシビリティのためにできるのは、ページに案内の文を渡し、ページ側の操作を妨げないことです。卓の動作をどう伝えるかはページ側で決めます。デモの卓がその実例です。
+
 - **Sentences for a screen reader.** `trainStatus` (whose turn it is, and what is wanted of you), `trainNews` (what was just laid, drawn or passed) and `trainSeatName` (who is who) are plain sentences in English, Japanese or French, made for an `aria-live` region: the demo puts the status in a `role="status"` element, so a move is spoken without moving focus.
+  <br>**スクリーンリーダー向けの文。** `trainStatus` は誰の番で何をすればよいか、`trainNews` はどの牌が置かれたか、引かれたか、パスがあったか、`trainSeatName` は各席が誰かを伝えます。英語、日本語、フランス語の分かりやすい文で、`aria-live` 領域で使えるようにしています。デモでは状況を伝える文を `role="status"` の要素に入れているので、フォーカスを移さずに手が読み上げられます。
 - **A tile can be said.** `tileWords` gives a tile as words that read aloud (`12–9`), and the demo labels every tile in the hand with it, as a real `button` that is disabled when it cannot be laid.
+  <br>**牌を読み上げられます。** `tileWords` は牌を読み上げられる形（`12–9`）で返します。デモでは手牌を1枚ずつ実際の `button` で表示し、その表記をラベルにしています。置けない牌のボタンは無効になります。
 - **The keyboard.** In the demo every tile and every action is a native button, so Tab, Enter and Space play a whole game; a tile that may go on more than one train asks which, with a button for each train. Nothing in the package needs a pointer.
+  <br>**キーボード操作。** デモではすべての牌と操作に標準のボタンを使うので、Tab、Enter、Space だけで最後まで遊べます。置ける道が複数ある牌を選ぶと、道ごとにボタンが表示され、どの道に置くか選べます。パッケージの機能にポインター操作は必要ありません。
 - **No colour carries a meaning alone.** The package returns data and words, never colours. In the demo a train's marker is also said in words (open or closed), and the tile that may be laid is also the only one that is not disabled.
+  <br>**色だけで情報を伝えません。** パッケージが返すのはデータと案内の文で、色は返しません。デモでは道の印を「開放」「閉鎖」の言葉でも示し、置ける牌のボタンだけを有効にします。
 - **Touch targets.** The demo's tiles in your hand are 76 by 46 pixels and its buttons at least 44 pixels high, and its table fits a phone at 390 pixels.
+  <br>**タップできる範囲。** デモで手牌は幅76ピクセル、高さ46ピクセルで、ボタンの高さは44ピクセル以上です。卓は幅390ピクセルのスマートフォン画面に収まります。
 - **Sound is optional.** The tile sounds are silent until a page asks, never the only sign of a move (every move is also a sentence in `trainNews`), and a muted table never downloads them.
+  <br>**音は任意です。** ページが再生を求めるまで牌の音は鳴りません。すべての手を `trainNews` が文でも伝えるため、手の案内が音だけになることはありません。ミュート中の卓では音をダウンロードしません。
 - **Reduced motion.** The package animates nothing. The demo's one transition, a tile lifting when it may be laid, is off under `prefers-reduced-motion`.
+  <br>**動きを減らす設定。** パッケージ自体はアニメーションを行いません。デモで動くのは置ける牌が浮き上がるときだけで、`prefers-reduced-motion` が有効なときは、その動きも止まります。
 - **Not yet.** The package has no way to say a whole train as one sentence, so a screen-reader user hears a train as its tiles, one by one. The Japanese words have not been read by a native reader (see [Languages](#languages)). The colour pairs of the demo have not been measured against WCAG contrast ratios.
+  <br>**未対応・未確認の項目。** 道全体を一文で伝える機能はまだないため、スクリーンリーダーでは道の牌を1枚ずつ読み上げます。日本語の案内は、まだ日本語を母語とする人の確認を受けていません（[対応言語](#languages)を参照）。デモで組み合わせている色のコントラスト比は、まだ測定して WCAG の基準と照らし合わせていません。
 
 ## Browser and runtime support / 対応ブラウザーと実行環境
 
@@ -835,11 +851,15 @@ The sounds need the Web Audio API, which every current browser has; elsewhere
 they are silent and nothing throws. The demo is tested in Chromium and in
 WebKit, Safari's engine, at phone size with touch.
 
+ルール、コンピューター、卓の案内、コマンドラインは、JavaScript が動く環境で使えます。現在のすべてのブラウザーと、Node、Deno、Bun に対応しています。ES2020 が必要です。パッケージは Node 22 以降を指定しており（`engines`）、CI では Node 22 と 24 で動かし、配布用のパッケージとコマンドラインは Linux、macOS、Windows で検証します。音には、現在のすべてのブラウザーが備える Web Audio API が必要です。使えない環境では無音になり、例外は出ません。デモは Chromium と Safari のエンジンである WebKit で、スマートフォンの画面サイズとタッチ操作を使って検証しています。
+
 ## Languages / 対応言語
 
 The words of a table are English, Japanese and French: `DOMINO_STRINGS.en`,
 `DOMINO_STRINGS.ja` and `DOMINO_STRINGS.fr`, one table, so they are kept side by
 side. Five functions say what the rules have already decided, in any of them:
+
+卓の案内は英語、日本語、フランス語に対応します。`DOMINO_STRINGS.en`、`DOMINO_STRINGS.ja`、`DOMINO_STRINGS.fr` は、1つの表に並べて管理しています。5つの関数が、ルールで決まった内容をいずれかの言語で伝えます。
 
 ```ts no-check
 import { trainNews, trainSeatName, trainStatus } from "@johnmorrisdotca/domino";
@@ -858,22 +878,32 @@ for fixing one. The French, in Canadian French where the wording differs, is
 listed the same way in [docs/strings-fr.md](./docs/strings-fr.md). Any other
 language is a table of your own with the same names.
 
+`dominoSay` は各文の波括弧（`{who}`、`{tile}` など）に値を入れます。`dominoLanguage` は `ja_JP.UTF-8` や `fr-CA` などのタグを読み取ります。**日本語に対応しています。日本語を母語とする人の確認はまだです。訳の修正を歓迎します。** すべての日本語の文は [docs/strings-ja.md](./docs/strings-ja.md) に英語と並べて載せています。修正には[報告用テンプレート](https://github.com/johnmorrisdotca/domino/issues/new?template=fix-a-translation.md)があります。フランス語も [docs/strings-fr.md](./docs/strings-fr.md) に同じ形で載せています。表現が異なる場合はカナダのフランス語を使っています。ほかの言語には、同じ名前を使った表を自分で用意します。
+
 ## Roadmap / 今後の予定
 
 - More domino games: Block, Draw, All Fives and Chicken Foot
+  <br>ドミノのゲームを追加します。Block、Draw、All Fives、Chicken Foot が対象です。
 - A React hook, for a table kept in component state
+  <br>卓をコンポーネントの状態に持たせる React フック
 
 Left out on purpose: anything played for stakes, and play over a network, which
 needs a server. A game here is plain data, so your own server can carry it.
+
+賭けを伴う遊びと、サーバーが必要なネットワーク対戦は、あえて含めていません。ゲームはシンプルなデータなので、自分のサーバーでやり取りできます。
 
 ## Architecture / 構成
 
 The pure rules, immutable state, linked history and saved-game replay are explained in the [architecture guide](docs/guides/architecture.md), which retains the file-by-file source tree.
 
+[構成ガイド](docs/guides/architecture.md)では、純粋な関数で書いたルール、変更しない状態、手をつないだ履歴、保存したゲームの再生について説明しています。ファイルごとのソース構成も載せています。
+
 ## The name / 名前の由来
 
 *Domino* is ドミノ (domino), the word Japanese uses for dominoes, borrowed from
 the European game as English borrowed it.
+
+*Domino* は、日本語でこの遊びを指す「ドミノ」です。英語と同じく、ヨーロッパの遊びの名前を借りた言葉です。
 
 ## Where it comes from, and where it is used / 開発の経緯と利用先
 
@@ -882,7 +912,11 @@ played with friends and family, where Mexican Train is played at one device or
 several. Every deal and every computer game there before the move is held by
 this package's tests, so a game kept on the site replays exactly.
 
+Domino は、友人や家族と遊べる [itsutsu.com](https://itsutsu.com) のために作りました。このサイトでは、メキシカントレインを1台でも複数台の端末でも遊べます。パッケージに移る前の配りとコンピューターのゲームはすべてテストに残しているので、このサイトで保存したゲームを同じように再生できます。
+
 Using it somewhere? [Tell us](https://github.com/johnmorrisdotca/domino/issues/new?template=add-my-project.md).
+
+どこかで使っていますか？ [お知らせください](https://github.com/johnmorrisdotca/domino/issues/new?template=add-my-project.md)。
 
 ### The family / 関連パッケージ
 
@@ -984,17 +1018,24 @@ pnpm screenshots:readme # take the README's pictures from the built demo, in lig
 Biome uses the published Kazoku UI preset with formatting disabled. Vitest enforces floors for lines, branches, functions and statements. Compare and update the Playwright screenshots in the `linux/amd64` image named in the CI demo job.
 
 Biome は Kazoku UI の共有設定でコードを検査します。Vitest は行・分岐・関数・文のカバレッジ下限を検証します。Playwright はデモとドキュメントを操作し、CI と同じ Linux イメージでスクリーンショットを比較します。アクセシビリティは axe で検査します。
+整形は無効にしています。スクリーンショットの比較と更新には、CI のデモジョブで指定された `linux/amd64` イメージを使ってください。
 
 ## Contributing / 開発への参加
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md). A change to the rules must leave every game in the fixture dealing and playing
 exactly as it did. Please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 
+[CONTRIBUTING.md](./CONTRIBUTING.md) をご覧ください。ルールを変える場合も、テスト用データのすべてのゲームで配られる牌と手の進み方が以前とまったく同じになる必要があります。[行動規範](./CODE_OF_CONDUCT.md)に沿って参加してください。
+
 ## Changes / 変更履歴
 
 See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.2.1, corrects the French pip count.
+
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。最新リリースの 1.2.1 では、フランス語での点数の表示を直しました。
 
 ## Licence / ライセンス
 
 [MIT](./LICENSE) © John Morris. The tile sounds are Kenney's Casino Audio, CC0:
 see [CREDITS.md](./CREDITS.md).
+
+ライセンスは [MIT](./LICENSE) で、著作権者は上記のとおりです。牌の音は上記の Casino Audio の CC0 素材です。[CREDITS.md](./CREDITS.md) をご覧ください。

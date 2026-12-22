@@ -149,7 +149,7 @@ import { everyTile } from "dominoes";
 console.log(everyTile(9).length);
 ```
 
-## 4. ターミナルから使う
+## ターミナルから使う
 
 [コマンドライン](command-line-and-frameworks.md#コマンドライン)をご覧ください。画面に表示する卓はサイトごとに作るので、React、Vue、Svelte、Angular 用のコンポーネントはあえて用意していません。Domino はルール、案内、音を提供します。[フレームワークで使う](command-line-and-frameworks.md#フレームワークで使う)では、各フレームワークの状態にゲームを持たせる方法を紹介しています。
 

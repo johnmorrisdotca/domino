@@ -149,7 +149,7 @@ import { everyTile } from "dominoes";
 console.log(everyTile(9).length);
 ```
 
-## 4. From a terminal
+## From a terminal
 
 See [The command line](command-line-and-frameworks.md#the-command-line). There is no React, Vue, Svelte or Angular component, on purpose: a table is a
 screen, and every site draws its own. Domino gives it the rules, the words and

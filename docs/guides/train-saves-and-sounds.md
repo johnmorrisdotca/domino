@@ -35,7 +35,7 @@ A kept game is JSON: the version, the set, the options, the seed, the names,
 which seats are computers, and the moves. A move is a few characters:
 `p<tile>.<train>` for a tile laid (the tile as its number, the train by seat,
 the Mexican Train last), `d` for a draw, `x` for a pass and `n` for the next
-round dealt. The game in *In 30 seconds*, after its one move, is:
+round dealt. The game in the README's [In 30 seconds](../../README.md#in-30-seconds--30秒で始める), after its one move, is:
 
 ```json
 {"v":1,"set":12,"options":{"length":"full","doubles":"one","mexican":"any"},"seed":2026,"players":["You","","",""],"computers":[false,true,true,true],"moves":"p156.0"}

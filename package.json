@@ -21,6 +21,7 @@
     "double-twelve",
     "esm",
     "family-game",
+    "french",
     "game-engine",
     "game-rules",
     "game-state",
@@ -49,7 +50,9 @@
     "turn-based",
     "typescript",
     "web-audio",
-    "zero-dependencies"
+    "zero-dependencies",
+    "ドミノ",
+    "メキシカントレイン"
   ],
   "homepage": "https://johnmorrisdotca.github.io/domino/",
   "repository": {

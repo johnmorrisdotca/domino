@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- The README is now in English and Japanese and fits npm's length limit; the longer detail moved to the guides. The package keywords are filled in. README を英語と日本語の二言語にし、npm の文字数の上限に収まる長さにしました。詳しい説明はガイドに移しました。パッケージのキーワードも整えました。
 - Adopt the published family Biome preset, enforce Vitest coverage, and check the packed package in `pnpm check`. Add Playwright screenshots and axe checks to the browser suite and apply pnpm's dependency age and install-script policies.
 
 ### Fixed

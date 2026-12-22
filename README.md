@@ -188,6 +188,16 @@ It is ES modules only, with its types included, and needs Node 22 or later outsi
 
 ES モジュール専用で、型定義も同梱しています。ブラウザー以外では Node 22 以降が必要です。バンドラーを使わないページでは CDN から読み込めます（`@1` はメジャーバージョンです）。[使用例](#examples--使用例)の最初の例をご覧ください。
 
+### Install under another name / 別の名前でインストールする
+
+With an npm alias, your imports can use a plain English name:
+
+npm の別名を使えば、分かりやすい英語の名前でインポートできます。
+
+```sh
+npm install dominoes@npm:@johnmorrisdotca/domino
+```
+
 ### 1. The API alone / 1. API だけを使う
 
 ```ts

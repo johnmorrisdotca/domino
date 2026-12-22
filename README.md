@@ -174,6 +174,8 @@ however you like, and pass each move through `playTrain`. The table in the
 [`demo/page.js`](./demo/page.js), a page of plain DOM that does exactly that,
 and the demo's *Using it* panel shows the code for the game on the table.
 
+Domino 自体には画面がありません。シンプルなデータと関数でできているので、どのフレームワークでも同じように使えます。ゲームを状態として持ち、好きな形で表示して、一手ずつ `playTrain` に渡します。[デモ](https://johnmorrisdotca.github.io/domino/)の卓を実装する [`demo/page.js`](./demo/page.js) も、標準の DOM だけでこの仕組みを使っています。デモの「使い方」パネルには、卓のゲームを動かすコードが載っています。
+
 ### Install under another name / 別の名前でインストール
 
 ```sh
@@ -194,6 +196,8 @@ npm install @johnmorrisdotca/domino
 ```
 
 It is ES modules only, with its types included, and needs Node 22 or later outside a browser. A page with no bundler can import it from a CDN (`@1` is the major version): see the first example under [Examples](#examples).
+
+ES モジュール専用で、型定義も同梱しています。ブラウザー以外では Node 22 以降が必要です。バンドラーを使わないページでは CDN から読み込めます（`@1` はメジャーバージョンです）。[使用例](#examples)の最初の例をご覧ください。
 
 ### 1. The API alone / 1. API だけを使う
 
@@ -226,12 +230,16 @@ No bundler is needed: `dist/index.js` is an ES module that imports nothing
 outside the package, so a `<script type="module">` reads it as it is, from
 wherever you serve it.
 
+バンドラーは不要です。`dist/index.js` はパッケージの外から何も読み込まない ES モジュールです。どこに置いて配信しても、`<script type="module">` からそのまま読み込めます。
+
 ### 3. On a server / 3. サーバーで使う
 
 A game is its table, its seed and its moves, so a server keeps one short text
 per game and plays it again through the rules whenever it needs the state.
 `decodeTrain` trusts nothing it reads: a changed or invented save comes back
 `null`, so a client can send moves and the server can check every one.
+
+ゲームは卓の設定、シード、手の記録で表せます。サーバーにはゲームごとに短いテキストを1つ保存し、状態が必要なときにルールに沿って再生します。`decodeTrain` は読み込んだ内容をそのまま信頼せず、書き換えられた記録や作り上げられた記録には `null` を返します。クライアントが手を送れば、サーバーはその一手ずつを検証できます。
 
 ### 4. From a terminal / 4. ターミナルから使う
 
@@ -240,9 +248,14 @@ See [The command line](#the-command-line). There is no React, Vue, Svelte or Ang
 screen, and every site draws its own. Domino gives it the rules, the words and
 the sounds, and [In a framework](#in-a-framework) holds a game in each one's state.
 
+[コマンドライン](#the-command-line)をご覧ください。
+[コマンドライン](#the-command-line)をご覧ください。画面に表示する卓はサイトごとに作るので、React、Vue、Svelte、Angular 用のコンポーネントはあえて用意していません。Domino はルール、案内、音を提供します。[フレームワークで使う](#in-a-framework)では、それぞれの状態にゲームを持たせる方法を示します。
+
 ### In a framework / フレームワークで使う
 
 Domino has no component of its own, on purpose: a table is a screen, and every site draws its own. What every framework needs is the same, a game held in state and one function that applies a move, and each is a few lines. `playTrain` returns `null` for a move the rules refuse, so a handler can ignore it.
+
+卓の画面はサイトごとに作るので、Domino 自体にはあえてコンポーネントを用意していません。どのフレームワークでも必要なのは、状態として持つゲームと、手を適用する関数1つです。どちらも数行で書けます。ルールで認められない手には `playTrain` が `null` を返すため、ハンドラーでその手を無視できます。
 
 #### React
 
@@ -327,9 +340,13 @@ export class TableComponent {
 
 Each example is a whole recipe: copy it and it works. They are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print.
 
+どの例も必要なコードがそろっていて、コピーすれば動きます。CI でビルド済みのパッケージを使って実行しているので（`pnpm test:readme`）、動作は確認済みで、載せている出力も実際に表示されるものです。
+
 ### A table in a page, with no bundler / バンドラーなしでページに卓を作る
 
 Save this as a file, serve it, and open it: a double-nine table for three with two computers, your hand as buttons, and the computers answering after each of your moves. The module comes from a CDN, and `@1` is the major version.
+
+このコードをファイルに保存して配信し、ブラウザーで開いてください。ダブルナインの3人卓にコンピューターが2人入り、手牌はボタンで表示されます。あなたが手を進めるたびにコンピューターが応じます。モジュールは CDN から読み込みます。`@1` はメジャーバージョンです。
 
 ```html
 <!doctype html>
@@ -363,6 +380,8 @@ Save this as a file, serve it, and open it: a double-nine table for three with t
 
 The same seed and table deal the same hands on every machine, so a seed is a deal you can name. `endsOf` gives a tile's two ends, and `tileWords` says one.
 
+同じシードと卓なら、どの端末でも同じ手牌が配られるので、シードで配りを指定できます。`endsOf` は牌の両端の点を返し、`tileWords` は牌を読み上げられる形にします。
+
 ```ts
 import { startTrain, tileWords } from "@johnmorrisdotca/domino";
 
@@ -379,6 +398,8 @@ console.log(game.engine, game.hands.map((hand) => hand.length), game.boneyard.le
 ### Let the computers play a whole game / コンピューターだけで最後まで遊ぶ
 
 `computerMove` is a move for whoever is to play, in any phase, so a game with only computers at the table is a loop. This is the game the command line plays for the same seed: 277 moves, and Computer 3 wins with 57 pips.
+
+`computerMove` はゲームのどの段階でも、次に手を進める席の一手を返します。卓の全員がコンピューターなら、ループでゲームを進められます。コマンドラインで同じシードを指定したときと同じゲームになり、277手でコンピューター3が57点で勝ちます。
 
 ```ts
 import { computerMove, playTrain, startTrain, trainTotals } from "@johnmorrisdotca/domino";
@@ -402,6 +423,8 @@ pips by seat: [ 88, 117, 57 ] winner: seat 2
 
 Three options change the game, and all three are set when the game starts: how many rounds (`length`), what a double does (`doubles`) and when the Mexican Train may be started (`mexican`). A table the rules do not allow is `null`.
 
+ゲームを始めるときに、ラウンド数（`length`）、ダブルの扱い（`doubles`）、メキシカントレインを始められる条件（`mexican`）の3つを設定します。ルールで認められない卓の設定には `null` が返ります。
+
 ```ts
 import { startTrain, TRAIN_DEFAULT_OPTIONS } from "@johnmorrisdotca/domino";
 
@@ -420,6 +443,8 @@ null
 ### Keep a game and read it back / ゲームを保存して読み込む
 
 A game is its table, its seed and its moves, so the saved text is short, and what is read back is made again by playing every move through the rules. A changed save is `null`.
+
+ゲームは卓の設定、シード、手の記録で表せるので、保存するテキストは短く済みます。読み込むときは、すべての手をルールに沿って再生してゲームを組み立て直します。書き換えられた保存データには `null` が返ります。
 
 ```ts
 import { computerMove, decodeTrain, encodeTrain, playTrain, startTrain } from "@johnmorrisdotca/domino";
@@ -442,6 +467,8 @@ null
 ### A server that checks every move / すべての手を検証するサーバー
 
 The client sends a move and the server holds the saved text. `decodeTrain` trusts nothing it reads, and `playTrain` refuses a move the rules do not allow, so the server never has to believe the client.
+
+クライアントは一手を送り、サーバーは保存用のテキストを持ちます。`decodeTrain` は読み込んだ内容をそのまま信頼せず、`playTrain` はルールで認められない手を拒みます。そのため、サーバーはクライアントが送る内容を信用する必要がありません。
 
 ```ts
 import { decodeTrain, encodeTrain, legalPlays, playTrain, startTrain, type TrainMove } from "@johnmorrisdotca/domino";
@@ -472,6 +499,8 @@ null
 
 The package says what the rules have already decided, in a sentence a page can put in an `aria-live` region: whose turn it is, what was just laid, who is who.
 
+このパッケージは、ルールで決まった内容を、ページの `aria-live` 領域に置ける文で伝えます。誰の番か、どの牌が置かれたか、各席が誰かを案内できます。
+
 ```ts
 import { computerMove, playTrain, startTrain, trainNews, trainSeatName, trainStatus } from "@johnmorrisdotca/domino";
 
@@ -491,6 +520,8 @@ Computer 2 | コンピューター2
 ### The command line, and the same thing from code / コマンドラインとコードからの呼び出し
 
 `domino check` reads a saved game back through the rules and says where it stands, and `domino replay` says every move in words. `runCli` is the whole command line as a pure function, so the same text comes back from a test or a server.
+
+`domino check` は保存したゲームをルールに沿って読み込み、現在の状態を伝えます。`domino replay` はすべての手を文章にします。`runCli` はコマンドラインの全機能をまとめた純粋な関数です。テストやサーバーから呼び出しても、同じテキストが返ります。
 
 ```sh
 npx @johnmorrisdotca/domino check '{"v":1,"set":9,"options":{"length":"short","doubles":"chain","mexican":"ownFirst"},"seed":7,"players":["Ann","Ben",""],"computers":[false,false,true],"moves":""}'
@@ -521,6 +552,8 @@ console.log(runCli(["check", "{}"]));   // exit code 1: what was asked for could
 ### Tile sounds that wait for a tap / タップしてから鳴る牌の音
 
 A browser lets a page make sound only after somebody has touched it, and a muted table never downloads the recordings. The player is silent until asked, and nothing throws where there is no audio.
+
+ブラウザーでページが音を鳴らせるのは、誰かがページを操作してからです。ミュート中の卓では録音をダウンロードしません。音の再生機能は呼び出されるまで無音で、音声が使えない環境でも例外を出しません。
 
 ```ts no-run
 import { createTileSounds } from "@johnmorrisdotca/domino/tile-sounds";

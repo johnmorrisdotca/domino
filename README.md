@@ -42,7 +42,7 @@ Double-nine, double-twelve and double-fifteen sets; the full rules of Mexican Tr
 
 Domino is the rules of dominoes as plain functions over plain data: the set, the tiles and what fits, a table of two to eight laying trains out from a hub double, a computer to fill any empty seat, and a game that is only its seed and its moves, so it replays exactly on any machine and is kept as a line of text. It has no screen of its own, because every site draws its own table; it gives the rules, the words and the sounds. [The demo](https://johnmorrisdotca.github.io/domino/) is a table built on it with nothing to install.
 
-Domino は、ドミノのルールをシンプルなデータと関数で扱います。セットや牌、どの牌がつながるかを扱えます。2〜8人の卓でハブのダブルから道を伸ばし、空いた席にはコンピューターが入れます。ゲームはシードと手の記録だけで表せるため、どの端末でも同じように再生でき、1行のテキストとして保存できます。卓の画面はサイトごとに作るので、Domino 自体に画面はありません。ルール、案内、音を提供します。[デモ](https://johnmorrisdotca.github.io/domino/)は Domino で作った卓で、インストールせずに遊べます。
+Domino は、ドミノのルールをシンプルなデータと関数にまとめたものです。セット、牌、どの牌がつながるかの判定がそろっています。2〜8人の卓でハブのダブルから道を伸ばし、空いた席にはコンピューターが入れます。ゲームはシードと手の記録だけで表せるため、どの端末でも同じように再生でき、1行のテキストとして保存できます。卓の画面はサイトごとに作るので、Domino 自体に画面はありません。ルール、案内、音を提供します。[デモ](https://johnmorrisdotca.github.io/domino/)は Domino で作った卓で、インストールせずに遊べます。
 
 ## In 30 seconds / 30秒で始める
 
@@ -109,7 +109,7 @@ npx @johnmorrisdotca/domino play --seed 2026 --players 3 --set 9 --length short
   <br>**依存パッケージはなく、描画も行いません。** シンプルなデータと関数で使えます。
 
 
-### What's in it / デモで見る機能
+### What's in it / できること
 
 Each picture is the real demo, a table drawn from the package's functions and taken from [the demo](https://johnmorrisdotca.github.io/domino/) with `pnpm screenshots:readme`, in light and dark.
 
@@ -243,13 +243,11 @@ per game and plays it again through the rules whenever it needs the state.
 
 ### 4. From a terminal / 4. ターミナルから使う
 
-See [The command line](#the-command-line--コマンドライン).
 See [The command line](#the-command-line--コマンドライン). There is no React, Vue, Svelte or Angular component, on purpose: a table is a
 screen, and every site draws its own. Domino gives it the rules, the words and
 the sounds, and [In a framework](#in-a-framework--フレームワークで使う) holds a game in each one's state.
 
-[コマンドライン](#the-command-line--コマンドライン)をご覧ください。
-[コマンドライン](#the-command-line--コマンドライン)をご覧ください。画面に表示する卓はサイトごとに作るので、React、Vue、Svelte、Angular 用のコンポーネントはあえて用意していません。Domino はルール、案内、音を提供します。[フレームワークで使う](#in-a-framework--フレームワークで使う)では、それぞれの状態にゲームを持たせる方法を示します。
+[コマンドライン](#the-command-line--コマンドライン)をご覧ください。画面に表示する卓はサイトごとに作るので、React、Vue、Svelte、Angular 用のコンポーネントはあえて用意していません。Domino はルール、案内、音を提供します。[フレームワークで使う](#in-a-framework--フレームワークで使う)では、各フレームワークの状態にゲームを持たせる方法を紹介しています。
 
 ### In a framework / フレームワークで使う
 
@@ -734,7 +732,7 @@ muteButton.onclick = () => sounds.setMuted(!sounds.muted);
 - **What it costs.** The player is small, and the recordings are a few tens of
   kilobytes of AAC in a module of their own (`@johnmorrisdotca/domino/sounds`),
   fetched by the first sound and never before: a muted table never downloads them.
-  <br>**再生にかかる容量。** 再生機能は小さく、録音は数十キロバイトの AAC で、専用モジュール（`@johnmorrisdotca/domino/sounds`）に入っています。読み込むのは最初の音を鳴らすときで、ミュート中の卓ではダウンロードしません。
+  <br>**データの大きさ。** 再生機能は小さく、録音は数十キロバイトの AAC で、専用モジュール（`@johnmorrisdotca/domino/sounds`）に入っています。読み込むのは最初の音を鳴らすときで、ミュート中の卓ではダウンロードしません。
 - **A browser only lets a page make sound after somebody has touched it**, so a
   sound asked for by code before any tap is silent.
   <br>**ブラウザーでページが音を鳴らせるのは、誰かがページを操作してからです。** タップ前にコードから再生を求めても音は鳴りません。
@@ -833,7 +831,7 @@ Domino は描画を行いません。卓のアクセシビリティのために�
 - **No colour carries a meaning alone.** The package returns data and words, never colours. In the demo a train's marker is also said in words (open or closed), and the tile that may be laid is also the only one that is not disabled.
   <br>**色だけで情報を伝えません。** パッケージが返すのはデータと案内の文で、色は返しません。デモでは道の印を「開放」「閉鎖」の言葉でも示し、置ける牌のボタンだけを有効にします。
 - **Touch targets.** The demo's tiles in your hand are 76 by 46 pixels and its buttons at least 44 pixels high, and its table fits a phone at 390 pixels.
-  <br>**タップできる範囲。** デモで手牌は幅76ピクセル、高さ46ピクセルで、ボタンの高さは44ピクセル以上です。卓は幅390ピクセルのスマートフォン画面に収まります。
+  <br>**タップできる範囲。** デモの手牌は1枚が幅76ピクセル、高さ46ピクセルで、ボタンの高さは44ピクセル以上です。卓は幅390ピクセルのスマートフォン画面に収まります。
 - **Sound is optional.** The tile sounds are silent until a page asks, never the only sign of a move (every move is also a sentence in `trainNews`), and a muted table never downloads them.
   <br>**音は任意です。** ページが再生を求めるまで牌の音は鳴りません。すべての手を `trainNews` が文でも伝えるため、手の案内が音だけになることはありません。ミュート中の卓では音をダウンロードしません。
 - **Reduced motion.** The package animates nothing. The demo's one transition, a tile lifting when it may be laid, is off under `prefers-reduced-motion`.
@@ -896,7 +894,7 @@ needs a server. A game here is plain data, so your own server can carry it.
 
 The pure rules, immutable state, linked history and saved-game replay are explained in the [architecture guide](docs/guides/architecture.md), which retains the file-by-file source tree.
 
-[構成ガイド](docs/guides/architecture.md)では、純粋な関数で書いたルール、変更しない状態、手をつないだ履歴、保存したゲームの再生について説明しています。ファイルごとのソース構成も載せています。
+[構成ガイド](docs/guides/architecture.md)では、純粋な関数で書いたルール、変更しない状態、手を順につないだ履歴、保存したゲームの再生について説明しています。ファイルごとのソース構成も載せています。
 
 ## The name / 名前の由来
 
@@ -1017,8 +1015,7 @@ pnpm screenshots:readme # take the README's pictures from the built demo, in lig
 
 Biome uses the published Kazoku UI preset with formatting disabled. Vitest enforces floors for lines, branches, functions and statements. Compare and update the Playwright screenshots in the `linux/amd64` image named in the CI demo job.
 
-Biome は Kazoku UI の共有設定でコードを検査します。Vitest は行・分岐・関数・文のカバレッジ下限を検証します。Playwright はデモとドキュメントを操作し、CI と同じ Linux イメージでスクリーンショットを比較します。アクセシビリティは axe で検査します。
-整形は無効にしています。スクリーンショットの比較と更新には、CI のデモジョブで指定された `linux/amd64` イメージを使ってください。
+Biome は Kazoku UI の共有設定でコードを検査します（整形は無効です）。Vitest は行、分岐、関数、文のカバレッジが下限を下回らないかを確かめます。Playwright はデモとドキュメントを操作してスクリーンショットを比較し、axe でアクセシビリティを検査します。スクリーンショットの比較と更新には、CI のデモジョブで指定された `linux/amd64` イメージを使ってください。
 
 ## Contributing / 開発への参加
 
@@ -1038,4 +1035,4 @@ See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.2.1, corrects the Fren
 [MIT](./LICENSE) © John Morris. The tile sounds are Kenney's Casino Audio, CC0:
 see [CREDITS.md](./CREDITS.md).
 
-ライセンスは [MIT](./LICENSE) で、著作権者は上記のとおりです。牌の音は上記の Casino Audio の CC0 素材です。[CREDITS.md](./CREDITS.md) をご覧ください。
+ライセンスは [MIT](./LICENSE)（© John Morris）です。牌の音は Kenney の Casino Audio（CC0）を使っています。[CREDITS.md](./CREDITS.md) をご覧ください。

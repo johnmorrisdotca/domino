@@ -97,14 +97,14 @@ npx @johnmorrisdotca/domino play --seed 2026 --players 3 --set 9 --length short
   refused.
   <br>**ゲームはテキストで保存できます。** 読み込むときはルールに沿って再生するため、書き換えられた保存データは受け付けません。
 - **The words of a table** in English, Japanese and French: whose turn it is, what was
-  laid, how a round ended. See [Languages](#languages).
-  <br>**卓の案内**は英語、日本語、フランス語で、誰の番か、何が置かれたか、ラウンドがどう終わったかを伝えます。[対応言語](#languages)をご覧ください。
+  laid, how a round ended. See [Languages](#languages--対応言語).
+  <br>**卓の案内**は英語、日本語、フランス語で、誰の番か、何が置かれたか、ラウンドがどう終わったかを伝えます。[対応言語](#languages--対応言語)をご覧ください。
 - **Tile sounds**, optional: tiles laid, drawn and shuffled, and a knock for a
-  pass. See [Sounds](#sounds).
-  <br>**牌の音**は必要に応じて鳴らせます。牌を置く音、引く音、混ぜる音と、パスで卓をたたく音があります。[音](#sounds)をご覧ください。
+  pass. See [Sounds](#sounds--音).
+  <br>**牌の音**は必要に応じて鳴らせます。牌を置く音、引く音、混ぜる音と、パスで卓をたたく音があります。[音](#sounds--音)をご覧ください。
 - **A command line**: deal a seed, play a game out, read a kept game back. See
-  [The command line](#the-command-line).
-  <br>**コマンドライン**では、シードから牌を配り、ゲームを最後まで進め、保存したゲームを読み込めます。[コマンドライン](#the-command-line)をご覧ください。
+  [The command line](#the-command-line--コマンドライン).
+  <br>**コマンドライン**では、シードから牌を配り、ゲームを最後まで進め、保存したゲームを読み込めます。[コマンドライン](#the-command-line--コマンドライン)をご覧ください。
 - **No dependencies, and no drawing.** Plain functions over plain data.
   <br>**依存パッケージはなく、描画も行いません。** シンプルなデータと関数で使えます。
 
@@ -195,9 +195,9 @@ npm install @johnmorrisdotca/domino
 # or: yarn add @johnmorrisdotca/domino
 ```
 
-It is ES modules only, with its types included, and needs Node 22 or later outside a browser. A page with no bundler can import it from a CDN (`@1` is the major version): see the first example under [Examples](#examples).
+It is ES modules only, with its types included, and needs Node 22 or later outside a browser. A page with no bundler can import it from a CDN (`@1` is the major version): see the first example under [Examples](#examples--使用例).
 
-ES モジュール専用で、型定義も同梱しています。ブラウザー以外では Node 22 以降が必要です。バンドラーを使わないページでは CDN から読み込めます（`@1` はメジャーバージョンです）。[使用例](#examples)の最初の例をご覧ください。
+ES モジュール専用で、型定義も同梱しています。ブラウザー以外では Node 22 以降が必要です。バンドラーを使わないページでは CDN から読み込めます（`@1` はメジャーバージョンです）。[使用例](#examples--使用例)の最初の例をご覧ください。
 
 ### 1. The API alone / 1. API だけを使う
 
@@ -243,13 +243,13 @@ per game and plays it again through the rules whenever it needs the state.
 
 ### 4. From a terminal / 4. ターミナルから使う
 
-See [The command line](#the-command-line).
-See [The command line](#the-command-line). There is no React, Vue, Svelte or Angular component, on purpose: a table is a
+See [The command line](#the-command-line--コマンドライン).
+See [The command line](#the-command-line--コマンドライン). There is no React, Vue, Svelte or Angular component, on purpose: a table is a
 screen, and every site draws its own. Domino gives it the rules, the words and
-the sounds, and [In a framework](#in-a-framework) holds a game in each one's state.
+the sounds, and [In a framework](#in-a-framework--フレームワークで使う) holds a game in each one's state.
 
-[コマンドライン](#the-command-line)をご覧ください。
-[コマンドライン](#the-command-line)をご覧ください。画面に表示する卓はサイトごとに作るので、React、Vue、Svelte、Angular 用のコンポーネントはあえて用意していません。Domino はルール、案内、音を提供します。[フレームワークで使う](#in-a-framework)では、それぞれの状態にゲームを持たせる方法を示します。
+[コマンドライン](#the-command-line--コマンドライン)をご覧ください。
+[コマンドライン](#the-command-line--コマンドライン)をご覧ください。画面に表示する卓はサイトごとに作るので、React、Vue、Svelte、Angular 用のコンポーネントはあえて用意していません。Domino はルール、案内、音を提供します。[フレームワークで使う](#in-a-framework--フレームワークで使う)では、それぞれの状態にゲームを持たせる方法を示します。
 
 ### In a framework / フレームワークで使う
 
@@ -838,8 +838,8 @@ Domino は描画を行いません。卓のアクセシビリティのために�
   <br>**音は任意です。** ページが再生を求めるまで牌の音は鳴りません。すべての手を `trainNews` が文でも伝えるため、手の案内が音だけになることはありません。ミュート中の卓では音をダウンロードしません。
 - **Reduced motion.** The package animates nothing. The demo's one transition, a tile lifting when it may be laid, is off under `prefers-reduced-motion`.
   <br>**動きを減らす設定。** パッケージ自体はアニメーションを行いません。デモで動くのは置ける牌が浮き上がるときだけで、`prefers-reduced-motion` が有効なときは、その動きも止まります。
-- **Not yet.** The package has no way to say a whole train as one sentence, so a screen-reader user hears a train as its tiles, one by one. The Japanese words have not been read by a native reader (see [Languages](#languages)). The colour pairs of the demo have not been measured against WCAG contrast ratios.
-  <br>**未対応・未確認の項目。** 道全体を一文で伝える機能はまだないため、スクリーンリーダーでは道の牌を1枚ずつ読み上げます。日本語の案内は、まだ日本語を母語とする人の確認を受けていません（[対応言語](#languages)を参照）。デモで組み合わせている色のコントラスト比は、まだ測定して WCAG の基準と照らし合わせていません。
+- **Not yet.** The package has no way to say a whole train as one sentence, so a screen-reader user hears a train as its tiles, one by one. The Japanese words have not been read by a native reader (see [Languages](#languages--対応言語)). The colour pairs of the demo have not been measured against WCAG contrast ratios.
+  <br>**未対応・未確認の項目。** 道全体を一文で伝える機能はまだないため、スクリーンリーダーでは道の牌を1枚ずつ読み上げます。日本語の案内は、まだ日本語を母語とする人の確認を受けていません（[対応言語](#languages--対応言語)を参照）。デモで組み合わせている色のコントラスト比は、まだ測定して WCAG の基準と照らし合わせていません。
 
 ## Browser and runtime support / 対応ブラウザーと実行環境
 

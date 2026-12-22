@@ -12,7 +12,7 @@ npx @johnmorrisdotca/domino deal --set 9 --players 2 --seed 42 --lang ja
 npx @johnmorrisdotca/domino play --set 9 --players 2 --seed 42 --length short --save
 ```
 
-再現にはシードを渡します。省略すると実行ファイルがシードを選び、標準エラーに表示します。`check`は記録を検証し、`replay`は手を文章にします。`--stdin`で記録を標準入力から読み、対応するコマンドの`--json`は機械向けの結果を出します。`domino --help`と[全使用法](../../../README.md#the-command-line)を確認してください。
+再現にはシードを渡します。省略すると実行ファイルがシードを選び、標準エラーに表示します。`check`は記録を検証し、`replay`は手を文章にします。`--stdin`で記録を標準入力から読み、対応するコマンドの`--json`は機械向けの結果を出します。`domino --help`と[全使用法](../../../README.md#the-command-line--コマンドライン)を確認してください。
 
 ## 純粋なCLI関数
 

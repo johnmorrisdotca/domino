@@ -5,6 +5,8 @@
 <p align="center"><strong>Dominoes and Mexican Train for JavaScript and TypeScript.</strong><br>
 Double-nine, double-twelve and double-fifteen sets; the full rules of Mexican Train for two to eight players; a computer player; seeded deals that replay exactly; and a saved game small enough to keep in a column; the words of the table in English, Japanese and French; tile sounds; and a command line. No dependencies.</p>
 
+<p align="center"><strong>JavaScript と TypeScript で使えるドミノとメキシカントレインです。</strong><br>ダブルナイン、ダブルトゥエルブ、ダブルフィフティーンのセットと、2〜8人で遊べるメキシカントレインの全ルールが入っています。コンピューターも参加でき、シードから同じ配りを再現できます。ゲームはデータベースの1列に収まる大きさで保存できます。卓の案内は英語、日本語、フランス語に対応し、牌の音やコマンドラインもあります。依存パッケージはありません。</p>
+
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/domino/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/domino/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/domino"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/domino?color=2f5d4a"></a>
@@ -25,6 +27,7 @@ Double-nine, double-twelve and double-fifteen sets; the full rules of Mexican Tr
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/domino/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, in English, a few turns into a game of Mexican Train for three: the page header with the language chooser, Docs link, five cloth patches and the Help switch, the choices of set, players, rounds, doubles rule and Mexican Train rule, then the green table with a train for each seat and the Mexican Train, the status line Your turn, Cover the double, and your hand of tiles with the ones that may be laid lifted" width="600">
 </picture>
 <br><em>The demo on a desk: a double-nine table for three, a few turns in.</em>
+<br><em>デスクトップでのデモです。3人でダブルナインを使い、数手進んだところです。</em>
 </td>
 <td align="center" valign="top">
 <picture>
@@ -32,11 +35,14 @@ Double-nine, double-twelve and double-fifteen sets; the full rules of Mexican Tr
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/domino/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, in Japanese: every train down the green table, the status line saying it is your turn to cover the double, and your hand of ten tiles with four lifted and gold-edged" width="190">
 </picture>
 <br><em>On a phone, in Japanese, in the device's light or dark.</em>
+<br><em>スマートフォンでの日本語表示です。端末のライトモードとダークモードに対応します。</em>
 </td>
 </tr>
 </table>
 
 Domino is the rules of dominoes as plain functions over plain data: the set, the tiles and what fits, a table of two to eight laying trains out from a hub double, a computer to fill any empty seat, and a game that is only its seed and its moves, so it replays exactly on any machine and is kept as a line of text. It has no screen of its own, because every site draws its own table; it gives the rules, the words and the sounds. [The demo](https://johnmorrisdotca.github.io/domino/) is a table built on it with nothing to install.
+
+Domino は、ドミノのルールをシンプルなデータと関数で扱います。セットや牌、どの牌がつながるかを扱えます。2〜8人の卓でハブのダブルから道を伸ばし、空いた席にはコンピューターが入れます。ゲームはシードと手の記録だけで表せるため、どの端末でも同じように再生でき、1行のテキストとして保存できます。卓の画面はサイトごとに作るので、Domino 自体に画面はありません。ルール、案内、音を提供します。[デモ](https://johnmorrisdotca.github.io/domino/)は Domino で作った卓で、インストールせずに遊べます。
 
 ## In 30 seconds / 30秒で始める
 
@@ -57,6 +63,8 @@ encodeTrain(game);                       // the whole game as a short text, to k
 
 Or from a terminal, with nothing to install:
 
+ターミナルからなら、インストールせずに実行できます。
+
 ```sh
 npx @johnmorrisdotca/domino play --seed 2026 --players 3 --set 9 --length short
 ```
@@ -65,34 +73,47 @@ npx @johnmorrisdotca/domino play --seed 2026 --players 3 --set 9 --length short
 
 - **Game sites and apps** that want a domino table with the rules already right,
   a computer for any empty seat, and games that can be saved and resumed.
+  **ゲームのサイトやアプリを作る方**向けです。正しいルールで遊べる卓を用意し、空席にコンピューターを入れたり、ゲームを保存して再開したりできます。
 - **Anyone writing a domino game of their own**, who wants the set, the tiles
   and their ends as plain numbers and pure functions to build on.
+  **自分でドミノゲームを作る方**向けです。セット、牌、牌の両端を扱う数値と純粋な関数を土台にできます。
 - **People who want to look at a game**: the command line deals a seed, plays
   one out and reads a kept game back, in English, Japanese or French.
+  **ゲームの進み方を見たい方**向けです。コマンドラインでは、シードから配り、最後までゲームを進め、保存したゲームを読み込めます。英語、日本語、フランス語に対応しています。
 
 ## Features / 機能
 
 - **The full rules of Mexican Train**, for two to eight players on a
   double-nine, double-twelve or double-fifteen set, with the house rules as
   options.
+  **メキシカントレインの全ルール**がそろっています。ダブルナイン、ダブルトゥエルブ、ダブルフィフティーンのセットで2〜8人が遊べます。追加ルールも選べます。
 - **A computer player** that plans its longest run, plays doubles well and
   answers in a few milliseconds.
+  **コンピューター**は、手牌を最も長くつなげる並べ方を考え、ダブルをうまく使い、数ミリ秒で手を返します。
 - **Seeded deals that replay exactly.** The same seed and table deal the same
   hands on every machine, and a game is only its table, its seed and its moves.
+  **シードから同じ配りを再現できます。** 同じシードと卓なら、どの端末でも同じ手牌が配られます。ゲームは卓の設定、シード、手の記録だけで表せます。
 - **Saved games as text**, read back through the rules, so a changed save is
   refused.
+  **ゲームはテキストで保存できます。** 読み込むときはルールに沿って再生するため、書き換えられた保存データは受け付けません。
 - **The words of a table** in English, Japanese and French: whose turn it is, what was
   laid, how a round ended. See [Languages](#languages).
+  **卓の案内**は英語、日本語、フランス語で、誰の番か、何が置かれたか、ラウンドがどう終わったかを伝えます。[対応言語](#languages)をご覧ください。
 - **Tile sounds**, optional: tiles laid, drawn and shuffled, and a knock for a
   pass. See [Sounds](#sounds).
+  **牌の音**は必要に応じて鳴らせます。牌を置く音、引く音、混ぜる音と、パスで卓をたたく音があります。[音](#sounds)をご覧ください。
 - **A command line**: deal a seed, play a game out, read a kept game back. See
   [The command line](#the-command-line).
+  **コマンドライン**では、シードから牌を配り、ゲームを最後まで進め、保存したゲームを読み込めます。[コマンドライン](#the-command-line)をご覧ください。
 - **No dependencies, and no drawing.** Plain functions over plain data.
+  **依存パッケージはなく、描画も行いません。** シンプルなデータと関数で使えます。
 
 
 ### What's in it / デモで見る機能
 
 Each picture is the real demo, a table drawn from the package's functions and taken from [the demo](https://johnmorrisdotca.github.io/domino/) with `pnpm screenshots:readme`, in light and dark.
+
+画像はすべて、このパッケージの関数で卓を描いた[デモ](https://johnmorrisdotca.github.io/domino/)を `pnpm screenshots:readme` で撮ったものです。ライトモードとダークモードの画像があります。
 
 <table>
 <tr>
@@ -102,6 +123,7 @@ Each picture is the real demo, a table drawn from the package's functions and ta
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/domino/main/docs/images/table-desk-light.webp" alt="A double-twelve table for four on a desk, in the middle of the first round: a row for Your train and each computer's train and the Mexican Train, each with its tiles laid in a line from the hub double 12-12 and the number it needs next, the line Computer 4 laid 10-9 on Computer 4's train, and your hand of fifteen tiles with two lifted" width="400">
 </picture>
 <br><em><strong>The table.</strong> A train for every seat, the Mexican Train that anybody may add to, and the tiles in your hand that may be laid, lifted.</em>
+<br><em><strong>卓。</strong> 各席の道と、誰でも牌を置けるメキシカントレインがあります。手牌のうち、置ける牌は浮き上がります。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -109,6 +131,7 @@ Each picture is the real demo, a table drawn from the package's functions and ta
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/domino/main/docs/images/big-table-desk-light.webp" alt="A double-fifteen table for eight at the start of the first round: nine rows, one for each of the eight seats and the Mexican Train, each holding only the hub double 15-15, and your hand of fifteen tiles in a row with the two that may be laid lifted" width="400">
 </picture>
 <br><em><strong>The largest table.</strong> A double-fifteen set (136 tiles) for eight players, a hand of fifteen each.</em>
+<br><em><strong>最大の卓。</strong> ダブルフィフティーンのセット（136枚）で8人が遊びます。手牌は1人15枚です。</em>
 </td>
 </tr>
 <tr>
@@ -118,6 +141,7 @@ Each picture is the real demo, a table drawn from the package's functions and ta
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/domino/main/docs/images/set-up-desk-light.webp" alt="The demo's choices on a desk: the set (double-nine, double-twelve with double-twelve chosen, double-fifteen), the number of players (2, 3, 4 chosen, 6, 8), the rounds (Short chosen, Every double), the doubles rule (Cover one chosen, Chain), when the Mexican Train may start (Anyone, any time chosen, After your own), the Sound switch and the Deal again button" width="400">
 </picture>
 <br><em><strong>The options.</strong> The three sets, two to eight players, and the three house rules, all set when the game starts.</em>
+<br><em><strong>設定。</strong> ゲームを始めるときに、3種類のセットから1つを選び、2〜8人の人数と3つの追加ルールを設定します。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -125,6 +149,7 @@ Each picture is the real demo, a table drawn from the package's functions and ta
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/domino/main/docs/images/using-it-desk-light.webp" alt="The demo's Using it panel on a desk: the code that makes the game on the table (startTrain, legalPlays, playTrain with computerMove), the same deal on the command line as an npx line, and the game so far as the text encodeTrain writes, each with a copy button" width="400">
 </picture>
 <br><em><strong>The code behind the table.</strong> The panel shows the lines that make the game on the screen, the same deal on the command line, and the game kept as text.</em>
+<br><em><strong>卓を動かすコード。</strong> パネルには、画面のゲームを作るコード、同じ配りを再現するコマンドライン、保存したゲームのテキストが表示されます。</em>
 </td>
 </tr>
 <tr>
@@ -134,6 +159,7 @@ Each picture is the real demo, a table drawn from the package's functions and ta
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/domino/main/docs/images/japanese-phone-light.webp" alt="The table on a phone in Japanese at the first turn of a double-nine game for three: the status line あなたの番です。牌をタップして置きます。, the round and hub, four trains each holding only the 9-9 double, and a hand of ten tiles with two lifted" width="240">
 </picture>
 <br><em><strong>In Japanese.</strong> The words of the table come from the package, in English or Japanese.</em>
+<br><em><strong>日本語表示。</strong> 卓の英語や日本語の案内は、このパッケージが用意しています。</em>
 </td>
 <td></td>
 </tr>

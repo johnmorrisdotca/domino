@@ -22,4 +22,4 @@ console.log(restored?.seed,restored && moveCount(restored),restored?.turn===next
 
 コーデックは文字列を返し、保存先はホスト側で選びます。標準デモでは表示された記録をコピーでき、何も保存・送信しないとフッターに示しています。席名も記録に含まれるので、共有する名前はホスト側で決めます。サーバーでは`playTrain`で手を受け付け、各席には見えるべき情報だけを送ります。
 
-[CLI](cli.md)の`check`と`replay`も同じ記録を扱います。[decodeTrain](api:decodeTrain)と[保存形式](../../../README.md#saved-games--ゲームの保存)を参照してください。
+[CLI](cli.md)の`check`と`replay`も同じ記録を扱います。[decodeTrain](api:decodeTrain)と[保存形式](train-saves-and-sounds.md#ゲームの保存)を参照してください。

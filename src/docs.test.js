@@ -32,7 +32,10 @@ const {
   trainStatus,
 } = domino;
 
-const readme = readFileSync("README.md", "utf8");
+// The README and the guides that hold the sections it moved out.
+const readme = ["README.md", "docs/guides/train-saves-and-sounds.md", "docs/guides/command-line-and-frameworks.md"]
+  .map((page) => readFileSync(page, "utf8"))
+  .join("\n");
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const cell = (text) => text.split("<br>", 1)[0].replace(/\\\|/g, "|").trim();
 

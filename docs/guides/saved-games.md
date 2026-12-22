@@ -22,4 +22,4 @@ The saved format contains its version, set, options, seed, players, computer fla
 
 The codec returns text. Your host chooses a database column, download or explicit save control. The native demo's displayed game text is available for copying; its footer says nothing is stored or sent. Seat names are in the record, so a host should choose what names to share. For server boundaries, accept an action only through `playTrain` and send each seat only the information it should see.
 
-The [CLI](cli.md) checks or narrates the same record through `check` and `replay`. See [decodeTrain](api:decodeTrain) and [the format notes](../../README.md#saved-games--ゲームの保存).
+The [CLI](cli.md) checks or narrates the same record through `check` and `replay`. See [decodeTrain](api:decodeTrain) and [the format notes](train-saves-and-sounds.md#saved-games).

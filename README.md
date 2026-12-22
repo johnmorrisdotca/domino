@@ -100,11 +100,11 @@ npx @johnmorrisdotca/domino play --seed 2026 --players 3 --set 9 --length short
   laid, how a round ended. See [Languages](#languages--対応言語).
   <br>**卓の案内**は英語、日本語、フランス語で、誰の番か、何が置かれたか、ラウンドがどう終わったかを伝えます。[対応言語](#languages--対応言語)をご覧ください。
 - **Tile sounds**, optional: tiles laid, drawn and shuffled, and a knock for a
-  pass. See [Sounds](#sounds--音).
-  <br>**牌の音**は必要に応じて鳴らせます。牌を置く音、引く音、混ぜる音と、パスで卓をたたく音があります。[音](#sounds--音)をご覧ください。
+  pass. See [Sounds](docs/guides/train-saves-and-sounds.md#sounds).
+  <br>**牌の音**は必要に応じて鳴らせます。牌を置く音、引く音、混ぜる音と、パスで卓をたたく音があります。[音](docs/guides/ja/train-saves-and-sounds.md#音)をご覧ください。
 - **A command line**: deal a seed, play a game out, read a kept game back. See
-  [The command line](#the-command-line--コマンドライン).
-  <br>**コマンドライン**では、シードから牌を配り、ゲームを最後まで進め、保存したゲームを読み込めます。[コマンドライン](#the-command-line--コマンドライン)をご覧ください。
+  [The command line](docs/guides/command-line-and-frameworks.md#the-command-line).
+  <br>**コマンドライン**では、シードから牌を配り、ゲームを最後まで進め、保存したゲームを読み込めます。[コマンドライン](docs/guides/ja/command-line-and-frameworks.md#コマンドライン)をご覧ください。
 - **No dependencies, and no drawing.** Plain functions over plain data.
   <br>**依存パッケージはなく、描画も行いません。** シンプルなデータと関数で使えます。
 
@@ -176,17 +176,6 @@ and the demo's *Using it* panel shows the code for the game on the table.
 
 Domino 自体には画面がありません。シンプルなデータと関数でできているので、どのフレームワークでも同じように使えます。ゲームを状態として持ち、好きな形で表示して、一手ずつ `playTrain` に渡します。[デモ](https://johnmorrisdotca.github.io/domino/)の卓を実装する [`demo/page.js`](./demo/page.js) も、標準の DOM だけでこの仕組みを使っています。デモの「使い方」パネルには、卓のゲームを動かすコードが載っています。
 
-### Install under another name / 別の名前でインストール
-
-```sh
-npm install dominoes@npm:@johnmorrisdotca/domino
-```
-
-```ts no-check
-import { everyTile } from "dominoes";
-console.log(everyTile(9).length);
-```
-
 ### Install / インストール
 
 ```sh
@@ -240,99 +229,6 @@ per game and plays it again through the rules whenever it needs the state.
 `null`, so a client can send moves and the server can check every one.
 
 ゲームは卓の設定、シード、手の記録で表せます。サーバーにはゲームごとに短いテキストを1つ保存し、状態が必要なときにルールに沿って再生します。`decodeTrain` は読み込んだ内容をそのまま信頼せず、書き換えられた記録や作り上げられた記録には `null` を返します。クライアントが手を送れば、サーバーはその一手ずつを検証できます。
-
-### 4. From a terminal / 4. ターミナルから使う
-
-See [The command line](#the-command-line--コマンドライン). There is no React, Vue, Svelte or Angular component, on purpose: a table is a
-screen, and every site draws its own. Domino gives it the rules, the words and
-the sounds, and [In a framework](#in-a-framework--フレームワークで使う) holds a game in each one's state.
-
-[コマンドライン](#the-command-line--コマンドライン)をご覧ください。画面に表示する卓はサイトごとに作るので、React、Vue、Svelte、Angular 用のコンポーネントはあえて用意していません。Domino はルール、案内、音を提供します。[フレームワークで使う](#in-a-framework--フレームワークで使う)では、各フレームワークの状態にゲームを持たせる方法を紹介しています。
-
-### In a framework / フレームワークで使う
-
-Domino has no component of its own, on purpose: a table is a screen, and every site draws its own. What every framework needs is the same, a game held in state and one function that applies a move, and each is a few lines. `playTrain` returns `null` for a move the rules refuse, so a handler can ignore it.
-
-卓の画面はサイトごとに作るので、Domino 自体にはあえてコンポーネントを用意していません。どのフレームワークでも必要なのは、状態として持つゲームと、手を適用する関数1つです。どちらも数行で書けます。ルールで認められない手には `playTrain` が `null` を返すため、ハンドラーでその手を無視できます。
-
-#### React
-
-```jsx
-import { useState } from "react";
-import { computerMove, legalPlays, playTrain, startTrain, tileWords, trainStatus } from "@johnmorrisdotca/domino";
-
-export function Table() {
-  const [game, setGame] = useState(() => startTrain(9, ["You", "", ""], 2026, undefined, [false, true, true]));
-  const lay = ({ tile, train }) => setGame((now) => playTrain(now, { kind: "play", tile, train }) ?? now);
-  return (
-    <section>
-      <p role="status">{trainStatus(game, "en", 0)}</p>
-      {game.toPlay === 0 && legalPlays(game).map((play) => (
-        <button key={`${play.tile}-${play.train}`} onClick={() => lay(play)}>{tileWords(play.tile)} on train {play.train}</button>
-      ))}
-      {game.toPlay !== 0 && <button onClick={() => setGame((now) => playTrain(now, computerMove(now)) ?? now)}>Let the computer move</button>}
-    </section>
-  );
-}
-```
-
-#### Vue
-
-```vue
-<script setup>
-import { shallowRef } from "vue";
-import { computerMove, legalPlays, playTrain, startTrain, tileWords, trainStatus } from "@johnmorrisdotca/domino";
-
-const game = shallowRef(startTrain(9, ["You", "", ""], 2026, undefined, [false, true, true]));
-const lay = (move) => { game.value = playTrain(game.value, move) ?? game.value; };
-</script>
-
-<template>
-  <p role="status">{{ trainStatus(game, "en", 0) }}</p>
-  <button v-for="play in game.toPlay === 0 ? legalPlays(game) : []" :key="`${play.tile}-${play.train}`" @click="lay({ kind: 'play', ...play })">
-    {{ tileWords(play.tile) }} on train {{ play.train }}
-  </button>
-  <button v-if="game.toPlay !== 0" @click="lay(computerMove(game))">Let the computer move</button>
-</template>
-```
-
-#### Svelte
-
-```svelte
-<script>
-  import { computerMove, legalPlays, playTrain, startTrain, tileWords, trainStatus } from "@johnmorrisdotca/domino";
-
-  let game = startTrain(9, ["You", "", ""], 2026, undefined, [false, true, true]);
-  const lay = (move) => { game = playTrain(game, move) ?? game; };
-</script>
-
-<p role="status">{trainStatus(game, "en", 0)}</p>
-{#if game.toPlay === 0}
-  {#each legalPlays(game) as play}
-    <button on:click={() => lay({ kind: "play", ...play })}>{tileWords(play.tile)} on train {play.train}</button>
-  {/each}
-{:else}
-  <button on:click={() => lay(computerMove(game))}>Let the computer move</button>
-{/if}
-```
-
-#### Angular
-
-```ts no-check
-import { Component, signal } from "@angular/core";
-import { computerMove, legalPlays, playTrain, startTrain, trainStatus } from "@johnmorrisdotca/domino";
-
-@Component({
-  selector: "app-table",
-  standalone: true,
-  template: `<p role="status">{{ status() }}</p><button (click)="computer()">Let the computer move</button>`,
-})
-export class TableComponent {
-  game = signal(startTrain(9, ["You", "", ""], 2026, undefined, [false, true, true])!);
-  status = () => trainStatus(this.game(), "en", 0);
-  computer() { this.game.update((now) => playTrain(now, computerMove(now)) ?? now); }
-}
-```
 
 ## Examples / 使用例
 
@@ -438,313 +334,6 @@ console.log(startTrain(12, ["Only one at the table"]));              // a table 
 null
 ```
 
-### Keep a game and read it back / ゲームを保存して読み込む
-
-A game is its table, its seed and its moves, so the saved text is short, and what is read back is made again by playing every move through the rules. A changed save is `null`.
-
-ゲームは卓の設定、シード、手の記録で表せるので、保存するテキストは短く済みます。読み込むときは、すべての手をルールに沿って再生してゲームを組み立て直します。書き換えられた保存データには `null` が返ります。
-
-```ts
-import { computerMove, decodeTrain, encodeTrain, playTrain, startTrain } from "@johnmorrisdotca/domino";
-
-let game = startTrain(12, ["You", "", "", ""], 2026, undefined, [false, true, true, true])!;
-game = playTrain(game, computerMove(game))!;
-
-const kept = encodeTrain(game);
-console.log(kept);
-console.log(decodeTrain(kept)?.last);                                   // the same game, and its last move
-console.log(decodeTrain(kept.replace('"seed":2026', '"seed":2027')));   // a changed seed no longer makes these moves: null
-```
-
-```text
-{"v":1,"set":12,"options":{"length":"full","doubles":"one","mexican":"any"},"seed":2026,"players":["You","","",""],"computers":[false,true,true,true],"moves":"p156.0"}
-{ seat: 0, move: { kind: 'play', tile: 156, train: 0 } }
-null
-```
-
-### A server that checks every move / すべての手を検証するサーバー
-
-The client sends a move and the server holds the saved text. `decodeTrain` trusts nothing it reads, and `playTrain` refuses a move the rules do not allow, so the server never has to believe the client.
-
-クライアントは一手を送り、サーバーは保存用のテキストを持ちます。`decodeTrain` は読み込んだ内容をそのまま信頼せず、`playTrain` はルールで認められない手を拒みます。そのため、サーバーはクライアントが送る内容を信用する必要がありません。
-
-```ts
-import { decodeTrain, encodeTrain, legalPlays, playTrain, startTrain, type TrainMove } from "@johnmorrisdotca/domino";
-
-const saved = encodeTrain(startTrain(12, ["Ann", "Ben"], 5)!);   // what the database holds
-
-/** The new saved text, or null when the save is not a game or the move is not a legal one. */
-function accept(saved: string, move: TrainMove): string | null {
-  const game = decodeTrain(saved);
-  const next = game === null ? null : playTrain(game, move);
-  return next === null ? null : encodeTrain(next);
-}
-
-const game = decodeTrain(saved)!;
-const legal = legalPlays(game)[0]!;
-console.log(accept(saved, { kind: "play", tile: legal.tile, train: legal.train })?.endsWith(`"moves":"p${legal.tile}.${legal.train}"}`));
-console.log(accept(saved, { kind: "draw" }));                      // a draw while a tile fits: refused
-console.log(accept("not a game", { kind: "pass" }));               // refused
-```
-
-```text
-true
-null
-null
-```
-
-### The words of a table, in two languages / 2言語での卓の案内
-
-The package says what the rules have already decided, in a sentence a page can put in an `aria-live` region: whose turn it is, what was just laid, who is who.
-
-このパッケージは、ルールで決まった内容を、ページの `aria-live` 領域に置ける文で伝えます。誰の番か、どの牌が置かれたか、各席が誰かを案内できます。
-
-```ts
-import { computerMove, playTrain, startTrain, trainNews, trainSeatName, trainStatus } from "@johnmorrisdotca/domino";
-
-let game = startTrain(9, ["You", "", ""], 7, undefined, [false, true, true])!;
-console.log(trainStatus(game, "en", 0), "|", trainStatus(game, "ja", 0));
-game = playTrain(game, computerMove(game))!;
-console.log(trainNews(game, "en", 0));
-console.log(trainSeatName(game, 1, "en", 0), "|", trainSeatName(game, 1, "ja", 0));
-```
-
-```text
-Your turn. Tap a tile to lay it. | あなたの番です。牌をタップして置きます。
-You laid 9–7 on Your train.
-Computer 2 | コンピューター2
-```
-
-### The command line, and the same thing from code / コマンドラインとコードからの呼び出し
-
-`domino check` reads a saved game back through the rules and says where it stands, and `domino replay` says every move in words. `runCli` is the whole command line as a pure function, so the same text comes back from a test or a server.
-
-`domino check` は保存したゲームをルールに沿って読み込み、現在の状態を伝えます。`domino replay` はすべての手を文章にします。`runCli` はコマンドラインの全機能をまとめた純粋な関数です。テストやサーバーから呼び出しても、同じテキストが返ります。
-
-```sh
-npx @johnmorrisdotca/domino check '{"v":1,"set":9,"options":{"length":"short","doubles":"chain","mexican":"ownFirst"},"seed":7,"players":["Ann","Ben",""],"computers":[false,false,true],"moves":""}'
-```
-
-```text
-Double-nine, 3 players, seed 7, 5 rounds; moves made: 0
-Round 1 of 5 is being played; Ann is to play.
-```
-
-```ts
-import { runCli } from "@johnmorrisdotca/domino";
-
-const result = runCli(["deal", "--seed", "7", "--players", "2", "--set", "9"]);
-console.log(result.code, result.out.split("\n")[0]);
-console.log(runCli(["check", "{}"]));   // exit code 1: what was asked for could not be done
-```
-
-```text
-0 Double-nine, 2 players, seed 7
-{
-  code: 1,
-  out: '',
-  err: 'domino: that is not a game these rules can play out again\n'
-}
-```
-
-### Tile sounds that wait for a tap / タップしてから鳴る牌の音
-
-A browser lets a page make sound only after somebody has touched it, and a muted table never downloads the recordings. The player is silent until asked, and nothing throws where there is no audio.
-
-ブラウザーでページが音を鳴らせるのは、誰かがページを操作してからです。ミュート中の卓では録音をダウンロードしません。音の再生機能は呼び出されるまで無音で、音声が使えない環境でも例外を出しません。
-
-```ts no-run
-import { createTileSounds } from "@johnmorrisdotca/domino/tile-sounds";
-
-const sounds = createTileSounds({ muted: true, volume: 0.6 });   // nothing is fetched yet
-document.querySelector("#sound")!.addEventListener("click", () => {
-  sounds.setMuted(false);
-  sounds.play("shuffle");               // the first sound fetches the recordings
-});
-sounds.play("lay");                     // a tile laid: silent while muted
-```
-
-## Mexican Train
-
-A hub double in the middle, a train out of it for every player, and one more,
-the Mexican Train, that anybody may add to. Rounds count down from the set's
-highest double, the hub, to the blank; whoever goes out first ends the round, and
-the fewest pips over the whole game wins.
-
-中央にハブのダブルを置き、そこから各プレイヤーの道と、誰でも牌を置ける共用のメキシカントレインを伸ばします。ラウンドのハブはセットで一番大きいダブルから始まり、ダブルの数字を1つずつ下げて、最後に目のないダブルを使います。先に手牌を出し切った人がラウンドを終わらせ、ゲーム全体の合計点が最も少ない人が勝ちます。
-
-- **Sets**: double-nine (55 tiles), double-twelve (91, the usual one) and
-  double-fifteen (136), with the hand size for each set and number of players.
-  <br>**セット**はダブルナイン（55枚）、ダブルトゥエルブ（一般的なセットで91枚）、ダブルフィフティーン（136枚）です。手牌の枚数はセットとプレイヤーの人数で決まります。
-- **House rules**, as options: `length` (`full`, every round, or `short`),
-  `doubles` (`one`: a double laid must be covered next, or `chain`), and
-  `mexican` (`any`: anyone may start the Mexican Train, or `ownFirst`).
-  <br>**追加ルール**はオプションで指定します。`length` はラウンド数（全ラウンドの `full`、または `short`）、`doubles` はダブルの扱い（置いたダブルを次の手で覆う `one`、または `chain`）、`mexican` はメキシカントレインを始める条件（誰でも始められる `any`、または `ownFirst`）です。
-- **Trains open and close**: a player who cannot lay draws, and if still stuck
-  marks their train open for everyone until they next lay on it.
-  <br>**道の開放と閉鎖。** 置ける牌がなければ山から1枚引きます。それでも置けなければ、自分の道に開放の印を付けます。次に自分がその道に牌を置くまでは、誰でも置けます。
-- **A blocked round** ends when nobody can lay and nothing is left to draw.
-  <br>**行き詰まったラウンド**は、誰も牌を置けず、山にも牌が残っていないときに終わります。
-- **A computer player** (`computerMove`) that lays its longest run on its own
-  train and plays doubles well, in a few milliseconds.
-  <br>**コンピューター**（`computerMove`）は、自分の道に手牌を最も長くつなげる並べ方を選び、ダブルをうまく使います。手を選ぶのにかかるのは数ミリ秒です。
-- **Saved games**: `encodeTrain` and `decodeTrain` write and read a game as
-  text, and reading trusts nothing: every move is played again through the
-  rules, and a changed save is refused.
-  <br>**ゲームの保存。** `encodeTrain` と `decodeTrain` はゲームをテキストにして保存し、読み込みます。読み込んだ内容をそのまま信頼せず、すべての手をルールに沿って再生します。書き換えられた保存データは受け付けません。
-
-A tile is a number, `a × 16 + b` with `a ≤ b` (`TRAIN_PIP_BASE`), so a hand is
-an array of numbers and a game is plain data that can be stored or sent as it is.
-
-牌は `a ≤ b` のとき `a × 16 + b` で表す数値です（`TRAIN_PIP_BASE`）。手牌は数値の配列になり、ゲームはそのまま保存したり送ったりできるシンプルなデータになります。
-
-## Saved games / ゲームの保存
-
-A kept game is JSON: the version, the set, the options, the seed, the names,
-which seats are computers, and the moves. A move is a few characters:
-`p<tile>.<train>` for a tile laid (the tile as its number, the train by seat,
-the Mexican Train last), `d` for a draw, `x` for a pass and `n` for the next
-round dealt. The game in *In 30 seconds*, after its one move, is:
-
-保存したゲームは JSON で、バージョン、セット、設定、シード、席名、コンピューターの席、手の記録が入ります。一手は数文字で表します。牌を置く手は `p<tile>.<train>` で、牌は数値、道は席順の番号で表し、メキシカントレインは最後です。引く手は `d`、パスは `x`、次のラウンドを配る手は `n` です。「30秒で始める」のゲームを一手進めると、次のようになります。
-
-```json
-{"v":1,"set":12,"options":{"length":"full","doubles":"one","mexican":"any"},"seed":2026,"players":["You","","",""],"computers":[false,true,true,true],"moves":"p156.0"}
-```
-
-Nothing else is kept: hands, trains and the boneyard are made again from the
-seed (`replayTrain`), so what is read back is exactly the game those moves make,
-or nothing at all. Every game in `src/mexicanTrain/train.fixture.json` was kept by
-people on itsutsu.com before the move to this package, and is dealt and played
-again exactly by the tests.
-
-保存するのはここまでです。手牌、道、山はシードから組み立て直す（`replayTrain`）ので、読み込むと手を進めたとおりのゲームが戻ります。再現できなければ何も戻りません。`src/mexicanTrain/train.fixture.json` にあるゲームはすべて、このパッケージに移る前に itsutsu.com で遊んだ人が保存したものです。テストでは、それらを同じように配ってプレイし直します。
-
-## The command line / コマンドライン
-
-```sh
-npm install -g @johnmorrisdotca/domino    # then `domino`, or use npx with nothing installed
-```
-
-```text
-Usage: domino <command> [options]
-
-Dominoes and Mexican Train: the same deal for the same seed, on every machine.
-
-  domino deal --seed 2026 --players 4      the deal a seed makes: every hand, and the hub double
-  domino play --seed 2026 --players 4      a game played out by computers, with its scores
-  domino play --seed 2026 --moves          ...and every move, in words
-  domino play --seed 2026 --save           ...and the saved game, as text
-  domino check "<saved game>"              read a saved game back through the rules, and say where it stands
-  domino replay "<saved game>"             every move of a saved game, in words
-
-Options:
-      --set <9|12|15>        the set, by its highest double (12 unless said)
-      --players <2..8>       how many sit at the table (4 unless said)
-  -s, --seed <n>             a whole number (one is drawn, and named on standard error, unless given)
-      --length <full|short>  every round, or half of them (full unless said)
-      --doubles <one|chain>  cover each double at once, or chain doubles (one unless said)
-      --mexican <any|own-first>
-                             the Mexican Train open to all, or only once you have laid on your own
-      --moves                play: print every move
-      --save                 play: print the saved game on the last line
-      --stdin                check, replay: read the saved game from standard input
-  -j, --json                 print JSON (format 1) for deal, play and check
-      --lang <en|ja|fr>      English, Japanese or French (default: your system's)
-  -h, --help                 this help
-  -v, --version              the version
-
-Exit codes: 0 done, 1 what was asked for could not be done (a saved game the
-rules refuse), 2 the command was wrong.
-```
-
-```sh
-$ domino deal --seed 2026 --players 3 --set 9
-Double-nine, 3 players, seed 2026
-Round 1 of 10, hub double 9
-Computer 1: 3-0 4-2 4-3 6-3 6-6 7-7 8-4 8-7 9-4 9-5
-Computer 2: 1-1 2-0 2-1 5-0 5-1 7-3 7-4 8-0 8-2 8-6
-Computer 3: 0-0 2-2 3-3 5-4 7-1 7-2 7-5 9-1 9-2 9-3
-Boneyard: 24 tiles
-$ domino play --seed 2026 --players 3 --set 9 --length short
-Double-nine, 3 players, seed 2026, 5 rounds; moves made: 277
-Hub    Computer 1  Computer 2  Computer 3
-9              23          51          0*
-8              11          0*          16
-7              0*          58          27
-6              54          0*           0
-5              0*           8          14
-Total          88         117          57
-
-Winner: Computer 3 with 57 pips.
-```
-
-In the table of scores a `*` marks the seat that played out. The language
-follows `--lang`, then `LC_ALL`, `LC_MESSAGES` and `LANG`, then the system's.
-A seed that is not given is drawn and named on standard error, so the run can
-be repeated. The command line is run as a child process on Linux, macOS and
-Windows in CI.
-
-得点表の `*` は、手牌を出し切った席を示します。言語は `--lang`、`LC_ALL`、`LC_MESSAGES`、`LANG`、システム設定の順で決まります。シードを省略すると自動で選んで標準エラーに表示するので、同じ実行を再現できます。CI では Linux、macOS、Windows でコマンドラインを子プロセスとして実行します。
-
-From code, the whole command line is one pure function:
-
-コードからは、コマンドラインの全機能を1つの純粋な関数として呼び出せます。
-
-```ts
-import { runCli } from "@johnmorrisdotca/domino";
-
-runCli(["deal", "--seed", "2026", "--players", "3", "--set", "9"]);   // { code: 0, out: "Double-nine, 3 players, …", err: "" }
-```
-
-## Sounds / 音
-
-Recordings for a table to play: the tiles shuffled, one drawn, one laid, and a
-knock on the table for a pass. Nothing sounds unless a table asks, and nothing is
-fetched until the first sound.
-
-卓で鳴らせる録音には、牌を混ぜる音、1枚引く音、1枚置く音、パスで卓をたたく音があります。卓が再生を求めたときだけ鳴り、最初の音を鳴らすまで読み込みません。
-
-```ts no-check
-import { createTileSounds } from "@johnmorrisdotca/domino/tile-sounds";
-
-const sounds = createTileSounds();           // silent until asked: nothing is fetched yet
-sounds.play("shuffle");
-sounds.play("draw", { count: 7, gap: 120 });  // seven tiles drawn, one after another
-sounds.play("lay");                          // a tile laid on a train
-sounds.play("knock");                        // a pass
-muteButton.onclick = () => sounds.setMuted(!sounds.muted);
-```
-
-| Kind / 種類 | What it is / 内容 |
-| --- | --- |
-| `shuffle` | the tiles stirred face down<br>裏向きの牌を混ぜる音 |
-| `draw` | a tile taken from the boneyard; `{ count }` takes several, one every `gap` milliseconds<br>山から1枚引く音。`{ count }` を指定すると、`gap` ミリ秒ごとに1枚ずつ、複数枚を引く音が鳴ります。 |
-| `lay` | a tile set down on a train<br>道に牌を置く音 |
-| `knock` | a rap on the table: a pass<br>パスで卓を軽くたたく音 |
-
-- **What they really are.** The recordings are poker chips, from Kenney's
-  [Casino Audio](https://kenney.nl/assets/casino-audio) (CC0), because that is the
-  nearest recorded click of a hard tile on a table that is free to use. They are
-  not dominoes, and [CREDITS.md](./CREDITS.md) says so, names each file
-  and what was done to it.
-  <br>**音の正体。** 録音は [Casino Audio](https://kenney.nl/assets/casino-audio)（CC0）のポーカーチップの音です。自由に使える録音の中で、硬い牌が卓に当たる音に最も近いため使っています。ドミノ牌の音ではないこと、各ファイルの名前と編集内容は [CREDITS.md](./CREDITS.md) に記載しています。
-- **What it costs.** The player is small, and the recordings are a few tens of
-  kilobytes of AAC in a module of their own (`@johnmorrisdotca/domino/sounds`),
-  fetched by the first sound and never before: a muted table never downloads them.
-  <br>**データの大きさ。** 再生機能は小さく、録音は数十キロバイトの AAC で、専用モジュール（`@johnmorrisdotca/domino/sounds`）に入っています。読み込むのは最初の音を鳴らすときで、ミュート中の卓ではダウンロードしません。
-- **A browser only lets a page make sound after somebody has touched it**, so a
-  sound asked for by code before any tap is silent.
-  <br>**ブラウザーでページが音を鳴らせるのは、誰かがページを操作してからです。** タップ前にコードから再生を求めても音は鳴りません。
-- If the recordings cannot be fetched or decoded, a short sound made in the
-  browser stands in. Nothing throws where there is no audio, as on a server.
-  <br>録音を読み込めないかデコードできないときは、ブラウザーで作った短い音を代わりに鳴らします。サーバーなど、音声が使えない環境でも例外は出ません。
-- Options of `createTileSounds`: `muted` (start muted), `volume` (0 to 1; 0.6
-  unless said), `load` (where the recordings come from) and `window` (the window
-  to make sound in, or `null` for silence). The demo's table has a **Sound**
-  switch, off until pressed.
-  <br>`createTileSounds` のオプションは、`muted`（最初はミュート）、`volume`（0〜1、省略時は0.6）、`load`（録音の読み込み先）、`window`（音を鳴らすウィンドウ。無音にするなら `null`）です。デモの卓には **音** の切り替えボタンがあり、押すまでは音が鳴りません。
-
 ## API / API リファレンス
 
 The [documentation](https://johnmorrisdotca.github.io/domino/docs/) provides paired guides, local search and checked examples. The [API index](https://johnmorrisdotca.github.io/domino/api.html) keeps the export anchors.
@@ -774,25 +363,6 @@ The [API reference](https://johnmorrisdotca.github.io/domino/api.html) (also kep
 | `TrainGame`, `TrainMove`, `TrainOptions`, `Domino`, `Language`, … | The types<br>型 |
 | `VERSION` | This package's version<br>このパッケージのバージョン |
 
-
-### Entry points / エントリーポイント
-
-| Entry / エントリーポイント | What it holds / 内容 |
-| --- | --- |
-| `@johnmorrisdotca/domino` | The dominoes, the rules of Mexican Train, the computer player, saved games, the words and the command line<br>ドミノ牌、メキシカントレインのルール、コンピューター、ゲームの保存、卓の案内、コマンドライン |
-| `@johnmorrisdotca/domino/tile-sounds` | `createTileSounds`: the sounds player, silent until asked<br>`createTileSounds` は、呼び出されるまで無音の再生機能です。 |
-| `@johnmorrisdotca/domino/sounds` | `TILE_SOUND_DATA`: the recordings as base64 AAC, fetched by the first sound<br>`TILE_SOUND_DATA` は base64 で表した AAC の録音で、最初に音を鳴らすときに読み込まれます。 |
-
-### The calls to learn first / 最初に覚える関数
-
-| Call / 関数の呼び出し | What it does / 役割 |
-| --- | --- |
-| `startTrain(set, players, seed, options, computers)` | A new game<br>新しいゲーム |
-| `legalPlays(game)` | Every tile you may lay now, and on which train<br>いま置けるすべての牌と、それぞれを置ける道 |
-| `playTrain(game, move)` | The game after a move, or `null`<br>一手進めたゲーム、または `null` |
-| `computerMove(game)` | A move for whoever is to play<br>次に手を進める席の一手 |
-| `encodeTrain(game)` and `decodeTrain(text)` | A game as text, and back<br>ゲームのテキストへの変換と読み込み |
-| `trainStatus(game, language, seat)` | One sentence on whose turn it is<br>誰の番かを伝える一文 |
 
 ## Theming / テーマ設定
 
@@ -998,6 +568,27 @@ Domino is one of forty-three packages, each made for the same site, each at
 
 **This package is Domino.** The demos of all forty-three share one header and footer, so each links the rest.
 <!-- family:end -->
+
+## Guides / ガイド
+
+Each guide has a Japanese twin in [docs/guides/ja](docs/guides/ja/getting-started.md).
+
+各ガイドの日本語版は [docs/guides/ja](docs/guides/ja/getting-started.md) にあります。
+
+| Guide / ガイド | What it covers / 内容 |
+| --- | --- |
+| [Getting started](docs/guides/getting-started.md) | Deal a seeded table and take one legal move.<br>シード付きで配り、合法な一手を進めます。 |
+| [Read tiles and legal plays](docs/guides/rules.md) | Use canonical tile numbers and let the rules choose actions.<br>牌の数値を扱い、ルールから選べる手を読みます。 |
+| [Let the computers play](docs/guides/computers.md) | Advance deterministic legal turns with an explicit host limit.<br>上限を設け、決定的な合法手で進めます。 |
+| [Save and replay a game](docs/guides/saved-games.md) | Validate a recorded game by replaying its native moves.<br>記録された標準の手を再生して検証します。 |
+| [Use the command line](docs/guides/cli.md) | Deal, play, check and replay through the same native rules.<br>同じ規則で配り、進め、検証・再生します。 |
+| [Name seats and announce moves](docs/guides/words.md) | Use the package words for the state your table actually has.<br>現在の卓の状態をパッケージの言葉で案内します。 |
+| [Sound loading and host controls](docs/guides/sounds.md) | Understand lazy recordings, mute and audio cleanup.<br>遅延読込、ミュート、音の後片付けを理解します。 |
+| [Architecture and replay](docs/guides/architecture.md) | Follow immutable state and the authoritative move record.<br>不変の状態と正式な手の記録を確認します。 |
+| [Troubleshooting and FAQ](docs/guides/troubleshooting.md) | Resolve refused setup, illegal moves and saved-game errors.<br>拒否された設定、不正な手、保存形式の問題を確認します。 |
+| [Upgrading and moving a table](docs/guides/upgrading.md) | Keep saved-format versions and house rules explicit.<br>保存形式のバージョンと追加ルールを明示します。 |
+| [Mexican Train, saved games and sounds](docs/guides/train-saves-and-sounds.md) | The rules of Mexican Train, saved games, a server that checks moves, and tile sounds.<br>メキシカントレインのルール、ゲームの保存、手を検証するサーバー、牌の音を説明します。 |
+| [Frameworks, the command line and entry points](docs/guides/command-line-and-frameworks.md) | Using it in a framework, the table's words, the command line, entry points and the first calls to learn.<br>フレームワークでの使い方、卓の案内、コマンドライン、エントリーポイント、最初に覚える関数を説明します。 |
 
 ## Development / 開発
 

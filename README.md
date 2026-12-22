@@ -73,40 +73,40 @@ npx @johnmorrisdotca/domino play --seed 2026 --players 3 --set 9 --length short
 
 - **Game sites and apps** that want a domino table with the rules already right,
   a computer for any empty seat, and games that can be saved and resumed.
-  **ゲームのサイトやアプリを作る方**向けです。正しいルールで遊べる卓を用意し、空席にコンピューターを入れたり、ゲームを保存して再開したりできます。
+  <br>**ゲームのサイトやアプリを作る方**向けです。正しいルールで遊べる卓を用意し、空席にコンピューターを入れたり、ゲームを保存して再開したりできます。
 - **Anyone writing a domino game of their own**, who wants the set, the tiles
   and their ends as plain numbers and pure functions to build on.
-  **自分でドミノゲームを作る方**向けです。セット、牌、牌の両端を扱う数値と純粋な関数を土台にできます。
+  <br>**自分でドミノゲームを作る方**向けです。セット、牌、牌の両端を扱う数値と純粋な関数を土台にできます。
 - **People who want to look at a game**: the command line deals a seed, plays
   one out and reads a kept game back, in English, Japanese or French.
-  **ゲームの進み方を見たい方**向けです。コマンドラインでは、シードから配り、最後までゲームを進め、保存したゲームを読み込めます。英語、日本語、フランス語に対応しています。
+  <br>**ゲームの進み方を見たい方**向けです。コマンドラインでは、シードから配り、最後までゲームを進め、保存したゲームを読み込めます。英語、日本語、フランス語に対応しています。
 
 ## Features / 機能
 
 - **The full rules of Mexican Train**, for two to eight players on a
   double-nine, double-twelve or double-fifteen set, with the house rules as
   options.
-  **メキシカントレインの全ルール**がそろっています。ダブルナイン、ダブルトゥエルブ、ダブルフィフティーンのセットで2〜8人が遊べます。追加ルールも選べます。
+  <br>**メキシカントレインの全ルール**がそろっています。ダブルナイン、ダブルトゥエルブ、ダブルフィフティーンのセットで2〜8人が遊べます。追加ルールも選べます。
 - **A computer player** that plans its longest run, plays doubles well and
   answers in a few milliseconds.
-  **コンピューター**は、手牌を最も長くつなげる並べ方を考え、ダブルをうまく使い、数ミリ秒で手を返します。
+  <br>**コンピューター**は、手牌を最も長くつなげる並べ方を考え、ダブルをうまく使い、数ミリ秒で手を返します。
 - **Seeded deals that replay exactly.** The same seed and table deal the same
   hands on every machine, and a game is only its table, its seed and its moves.
-  **シードから同じ配りを再現できます。** 同じシードと卓なら、どの端末でも同じ手牌が配られます。ゲームは卓の設定、シード、手の記録だけで表せます。
+  <br>**シードから同じ配りを再現できます。** 同じシードと卓なら、どの端末でも同じ手牌が配られます。ゲームは卓の設定、シード、手の記録だけで表せます。
 - **Saved games as text**, read back through the rules, so a changed save is
   refused.
-  **ゲームはテキストで保存できます。** 読み込むときはルールに沿って再生するため、書き換えられた保存データは受け付けません。
+  <br>**ゲームはテキストで保存できます。** 読み込むときはルールに沿って再生するため、書き換えられた保存データは受け付けません。
 - **The words of a table** in English, Japanese and French: whose turn it is, what was
   laid, how a round ended. See [Languages](#languages).
-  **卓の案内**は英語、日本語、フランス語で、誰の番か、何が置かれたか、ラウンドがどう終わったかを伝えます。[対応言語](#languages)をご覧ください。
+  <br>**卓の案内**は英語、日本語、フランス語で、誰の番か、何が置かれたか、ラウンドがどう終わったかを伝えます。[対応言語](#languages)をご覧ください。
 - **Tile sounds**, optional: tiles laid, drawn and shuffled, and a knock for a
   pass. See [Sounds](#sounds).
-  **牌の音**は必要に応じて鳴らせます。牌を置く音、引く音、混ぜる音と、パスで卓をたたく音があります。[音](#sounds)をご覧ください。
+  <br>**牌の音**は必要に応じて鳴らせます。牌を置く音、引く音、混ぜる音と、パスで卓をたたく音があります。[音](#sounds)をご覧ください。
 - **A command line**: deal a seed, play a game out, read a kept game back. See
   [The command line](#the-command-line).
-  **コマンドライン**では、シードから牌を配り、ゲームを最後まで進め、保存したゲームを読み込めます。[コマンドライン](#the-command-line)をご覧ください。
+  <br>**コマンドライン**では、シードから牌を配り、ゲームを最後まで進め、保存したゲームを読み込めます。[コマンドライン](#the-command-line)をご覧ください。
 - **No dependencies, and no drawing.** Plain functions over plain data.
-  **依存パッケージはなく、描画も行いません。** シンプルなデータと関数で使えます。
+  <br>**依存パッケージはなく、描画も行いません。** シンプルなデータと関数で使えます。
 
 
 ### What's in it / デモで見る機能
@@ -573,22 +573,32 @@ the Mexican Train, that anybody may add to. Rounds count down from the set's
 highest double, the hub, to the blank; whoever goes out first ends the round, and
 the fewest pips over the whole game wins.
 
+中央にハブのダブルを置き、そこから各プレイヤーの道と、誰でも牌を置ける共用のメキシカントレインを伸ばします。ラウンドのハブはセットで一番大きいダブルから始まり、ダブルの数字を1つずつ下げて、最後に目のないダブルを使います。先に手牌を出し切った人がラウンドを終わらせ、ゲーム全体の合計点が最も少ない人が勝ちます。
+
 - **Sets**: double-nine (55 tiles), double-twelve (91, the usual one) and
   double-fifteen (136), with the hand size for each set and number of players.
+  <br>**セット**はダブルナイン（55枚）、ダブルトゥエルブ（一般的なセットで91枚）、ダブルフィフティーン（136枚）です。手牌の枚数はセットとプレイヤーの人数で決まります。
 - **House rules**, as options: `length` (`full`, every round, or `short`),
   `doubles` (`one`: a double laid must be covered next, or `chain`), and
   `mexican` (`any`: anyone may start the Mexican Train, or `ownFirst`).
+  <br>**追加ルール**はオプションで指定します。`length` はラウンド数（全ラウンドの `full`、または `short`）、`doubles` はダブルの扱い（置いたダブルを次の手で覆う `one`、または `chain`）、`mexican` はメキシカントレインを始める条件（誰でも始められる `any`、または `ownFirst`）です。
 - **Trains open and close**: a player who cannot lay draws, and if still stuck
   marks their train open for everyone until they next lay on it.
+  <br>**道の開放と閉鎖。** 置ける牌がなければ山から1枚引きます。それでも置けなければ、自分の道に開放の印を付けます。次に自分がその道に牌を置くまでは、誰でも置けます。
 - **A blocked round** ends when nobody can lay and nothing is left to draw.
+  <br>**行き詰まったラウンド**は、誰も牌を置けず、山にも牌が残っていないときに終わります。
 - **A computer player** (`computerMove`) that lays its longest run on its own
   train and plays doubles well, in a few milliseconds.
+  <br>**コンピューター**（`computerMove`）は、自分の道に手牌を最も長くつなげる並べ方を選び、ダブルをうまく使います。手を選ぶのにかかるのは数ミリ秒です。
 - **Saved games**: `encodeTrain` and `decodeTrain` write and read a game as
   text, and reading trusts nothing: every move is played again through the
   rules, and a changed save is refused.
+  <br>**ゲームの保存。** `encodeTrain` と `decodeTrain` はゲームをテキストにして保存し、読み込みます。読み込んだ内容をそのまま信頼せず、すべての手をルールに沿って再生します。書き換えられた保存データは受け付けません。
 
 A tile is a number, `a × 16 + b` with `a ≤ b` (`TRAIN_PIP_BASE`), so a hand is
 an array of numbers and a game is plain data that can be stored or sent as it is.
+
+牌は `a ≤ b` のとき `a × 16 + b` で表す数値です（`TRAIN_PIP_BASE`）。手牌は数値の配列になり、ゲームはそのまま保存したり送ったりできるシンプルなデータになります。
 
 ## Saved games / ゲームの保存
 
@@ -597,6 +607,8 @@ which seats are computers, and the moves. A move is a few characters:
 `p<tile>.<train>` for a tile laid (the tile as its number, the train by seat,
 the Mexican Train last), `d` for a draw, `x` for a pass and `n` for the next
 round dealt. The game in *In 30 seconds*, after its one move, is:
+
+保存したゲームは JSON で、バージョン、セット、設定、シード、席名、コンピューターの席、手の記録が入ります。一手は数文字で表します。牌を置く手は `p<tile>.<train>` で、牌は数値、道は席順の番号で表し、メキシカントレインは最後です。引く手は `d`、パスは `x`、次のラウンドを配る手は `n` です。「30秒で始める」のゲームを一手進めると、次のようになります。
 
 ```json
 {"v":1,"set":12,"options":{"length":"full","doubles":"one","mexican":"any"},"seed":2026,"players":["You","","",""],"computers":[false,true,true,true],"moves":"p156.0"}
@@ -607,6 +619,8 @@ seed (`replayTrain`), so what is read back is exactly the game those moves make,
 or nothing at all. Every game in `src/mexicanTrain/train.fixture.json` was kept by
 people on itsutsu.com before the move to this package, and is dealt and played
 again exactly by the tests.
+
+保存するのはここまでです。手牌、道、山はシードから組み立て直す（`replayTrain`）ので、読み込むと手を進めたとおりのゲームが戻ります。再現できなければ何も戻りません。`src/mexicanTrain/train.fixture.json` にあるゲームはすべて、このパッケージに移る前に itsutsu.com で遊んだ人が保存したものです。テストでは、それらを同じように配ってプレイし直します。
 
 ## The command line / コマンドライン
 
@@ -673,7 +687,11 @@ A seed that is not given is drawn and named on standard error, so the run can
 be repeated. The command line is run as a child process on Linux, macOS and
 Windows in CI.
 
+得点表の `*` は、手牌を出し切った席を示します。言語は `--lang`、`LC_ALL`、`LC_MESSAGES`、`LANG`、システム設定の順で決まります。シードを省略すると自動で選んで標準エラーに表示するので、同じ実行を再現できます。CI では Linux、macOS、Windows でコマンドラインを子プロセスとして実行します。
+
 From code, the whole command line is one pure function:
+
+コードからは、コマンドラインの全機能を1つの純粋な関数として呼び出せます。
 
 ```ts
 import { runCli } from "@johnmorrisdotca/domino";
@@ -687,6 +705,8 @@ Recordings for a table to play: the tiles shuffled, one drawn, one laid, and a
 knock on the table for a pass. Nothing sounds unless a table asks, and nothing is
 fetched until the first sound.
 
+卓で鳴らせる録音には、牌を混ぜる音、1枚引く音、1枚置く音、パスで卓をたたく音があります。卓が再生を求めたときだけ鳴り、最初の音を鳴らすまで読み込みません。
+
 ```ts no-check
 import { createTileSounds } from "@johnmorrisdotca/domino/tile-sounds";
 
@@ -698,29 +718,34 @@ sounds.play("knock");                        // a pass
 muteButton.onclick = () => sounds.setMuted(!sounds.muted);
 ```
 
-| Kind | What it is |
+| Kind / 種類 | What it is / 内容 |
 | --- | --- |
-| `shuffle` | the tiles stirred face down |
-| `draw` | a tile taken from the boneyard; `{ count }` takes several, one every `gap` milliseconds |
-| `lay` | a tile set down on a train |
-| `knock` | a rap on the table: a pass |
+| `shuffle` | the tiles stirred face down<br>裏向きの牌を混ぜる音 |
+| `draw` | a tile taken from the boneyard; `{ count }` takes several, one every `gap` milliseconds<br>山から1枚引く音。`{ count }` を指定すると、`gap` ミリ秒ごとに1枚ずつ、複数枚を引く音が鳴ります。 |
+| `lay` | a tile set down on a train<br>道に牌を置く音 |
+| `knock` | a rap on the table: a pass<br>パスで卓を軽くたたく音 |
 
 - **What they really are.** The recordings are poker chips, from Kenney's
   [Casino Audio](https://kenney.nl/assets/casino-audio) (CC0), because that is the
   nearest recorded click of a hard tile on a table that is free to use. They are
   not dominoes, and [CREDITS.md](./CREDITS.md) says so, names each file
   and what was done to it.
+  <br>**音の正体。** 録音は [Casino Audio](https://kenney.nl/assets/casino-audio)（CC0）のポーカーチップの音です。自由に使える録音の中で、硬い牌が卓に当たる音に最も近いため使っています。ドミノ牌の音ではないこと、各ファイルの名前と編集内容は [CREDITS.md](./CREDITS.md) に記載しています。
 - **What it costs.** The player is small, and the recordings are a few tens of
   kilobytes of AAC in a module of their own (`@johnmorrisdotca/domino/sounds`),
   fetched by the first sound and never before: a muted table never downloads them.
+  <br>**再生にかかる容量。** 再生機能は小さく、録音は数十キロバイトの AAC で、専用モジュール（`@johnmorrisdotca/domino/sounds`）に入っています。読み込むのは最初の音を鳴らすときで、ミュート中の卓ではダウンロードしません。
 - **A browser only lets a page make sound after somebody has touched it**, so a
   sound asked for by code before any tap is silent.
+  <br>**ブラウザーでページが音を鳴らせるのは、誰かがページを操作してからです。** タップ前にコードから再生を求めても音は鳴りません。
 - If the recordings cannot be fetched or decoded, a short sound made in the
   browser stands in. Nothing throws where there is no audio, as on a server.
+  <br>録音を読み込めないかデコードできないときは、ブラウザーで作った短い音を代わりに鳴らします。サーバーなど、音声が使えない環境でも例外は出ません。
 - Options of `createTileSounds`: `muted` (start muted), `volume` (0 to 1; 0.6
   unless said), `load` (where the recordings come from) and `window` (the window
   to make sound in, or `null` for silence). The demo's table has a **Sound**
   switch, off until pressed.
+  <br>`createTileSounds` のオプションは、`muted`（最初はミュート）、`volume`（0〜1、省略時は0.6）、`load`（録音の読み込み先）、`window`（音を鳴らすウィンドウ。無音にするなら `null`）です。デモの卓には **音** の切り替えボタンがあり、押すまでは音が鳴りません。
 
 ## API / API リファレンス
 

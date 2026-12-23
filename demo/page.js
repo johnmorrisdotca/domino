@@ -21,15 +21,14 @@ const $ = (id) => document.getElementById(id);
 // The page's own words, beside the table's (DOMINO_STRINGS). The Japanese has not yet been read by a native reader: the page says so in Japanese only.
 const PAGE = {
   en: {
-    pitch:
-      "Mexican Train for one against the computers: lay a train of dominoes out from the hub, and be first to empty your hand. Double-nine, double-twelve or double-fifteen, two to eight players.",
+    pitch: "Lay a train of dominoes out from the hub, and be first to empty your hand.",
     name: "Domino is ドミノ, the word Japanese borrowed for dominoes.",
     nameLink: "About the name",
     pageDocs: "Docs",
     pageApi: "API",
     pageBack: "The table",
     pageApiIntro:
-      "Every export of every entry point, with its signature and its doc comment. Made from the source when the site is built, so it cannot fall behind the code.",
+      "Every export of every entry point, with its signature and its doc comment.",
     pageSetup: "Set up the table",
     pageSet: "Set",
     pagePlayers: "Players",
@@ -66,15 +65,14 @@ const PAGE = {
     foot: "Open source under the MIT licence. Nothing here is stored or sent anywhere.",
   },
   ja: {
-    pitch:
-      "コンピューターを相手に遊ぶメキシカントレイン。ハブのドミノから牌を並べて道を伸ばし、手牌を最初に出し切りましょう。ダブルナイン、ダブルトゥエルブ、ダブルフィフティーン、2〜8人。",
+    pitch: "ハブのドミノから牌を並べて道を伸ばし、手牌を最初に出し切りましょう。",
     name: "「ドミノ」は、英語の domino をそのまま日本語に取り入れた言葉です。",
     nameLink: "名前について（英語）",
     pageDocs: "ドキュメント",
     pageApi: "API リファレンス",
     pageBack: "テーブル",
     pageApiIntro:
-      "すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。サイトをビルドするときにソースから作るので、コードとずれません。",
+      "すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。",
     pageSetup: "テーブルの設定",
     pageSet: "セット",
     pagePlayers: "人数",

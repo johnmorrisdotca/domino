@@ -1,7 +1,7 @@
 /* Domino's own: the set-up, the table of trains, the dominoes, and the API reference. Everything shared is in family.css, loaded before this. */
 :root {
-  --intro-room: 11rem;
-  --intro-room-wide: 6rem;
+  --intro-room: 8rem;
+  --intro-room-wide: 5.25rem;
   --tile: #fbf8ee;
   --tile-ink: #1b1b1b;
   --tile-edge: #b9ad90;

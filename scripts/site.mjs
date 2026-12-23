@@ -1,6 +1,7 @@
 // Builds the static demo for GitHub Pages from Kazoku UI's shared header, footer and stylesheet,
 // plus Domino's page, styles and compiled library.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import process from "node:process";
 import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
   FAMILY_SCRIPT,
@@ -11,7 +12,6 @@ import {
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
-import process from "node:process";
 import { apiBody } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
@@ -143,8 +143,8 @@ writeFileSync(
       familyLanguage({
         id: "domino",
         words: {
-          en: words("Every export of every entry point, with its signature and its doc comment. Made from the source when the site is built, so it cannot fall behind the code.", "The table", "Domino is ドミノ, the word Japanese borrowed for dominoes.", "About the name", "Open source under the MIT licence."),
-          ja: words("すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。サイトをビルドするときにソースから作るので、コードとずれません。", "テーブル", "「ドミノ」は、英語の domino をそのまま日本語に取り入れた言葉です。", "名前について（英語）", "MITライセンスのオープンソースです。"),
+          en: words("Every export of every entry point, with its signature and its doc comment.", "The table", "Domino is ドミノ, the word Japanese borrowed for dominoes.", "About the name", "Open source under the MIT licence."),
+          ja: words("すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。", "テーブル", "「ドミノ」は、英語の domino をそのまま日本語に取り入れた言葉です。", "名前について（英語）", "MITライセンスのオープンソースです。"),
         },
       });
     </script>`,

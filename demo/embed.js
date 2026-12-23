@@ -15,6 +15,9 @@ const choice = (name, allowed, usual) => (allowed.includes(asked.get(name)) ? as
 const lang = dominoLanguage(asked.get("lang") ?? undefined);
 document.documentElement.lang = lang;
 if (["light", "dark"].includes(asked.get("theme"))) document.documentElement.dataset.theme = asked.get("theme");
+const title = { en: "Domino: Mexican Train", ja: "ドミノ：メキシカントレイン", fr: "Domino : Train mexicain" }[lang];
+document.title = title;
+document.getElementById("title").textContent = title;
 document.getElementById("hand").setAttribute("aria-label", { en: "Your hand", ja: "あなたの手牌", fr: "Votre main" }[lang]);
 
 const count = Number(choice("players", ["2", "3", "4", "5", "6", "7", "8"], "4"));

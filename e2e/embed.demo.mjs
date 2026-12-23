@@ -23,6 +23,7 @@ test("the page says what it is, has a way home and credits its sounds", async ({
 test("the embed page draws the deal its address names, in its language, with the credit line", async ({ page }) => {
   const errors = await open(page, "/embed.html?set=9&players=3&length=full&seed=2026&lang=ja");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+  await expect(page.locator("h1")).toHaveText("ドミノ：メキシカントレイン");
   await expect(page.locator("#trains .train")).toHaveCount(4);
   await expect(page.locator("#hand .tile")).toHaveCount(10);
   await expect(page.locator("kazoku-page-credits")).toContainText("Domino");

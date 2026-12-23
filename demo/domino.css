@@ -15,6 +15,9 @@
   }
 }
 
+kazoku-page-header {
+  margin-bottom: 12px;
+}
 .setup {
   display: grid;
   gap: 10px;
@@ -321,13 +324,6 @@ td[data-out="true"] {
   gap: 8px 14px;
 }
 
-/* Keep navigation width stable across languages. */
-header nav a[data-say="pageDocs"] {
-  inline-size: 8rem;
-  justify-content: center;
-  flex: none;
-}
-
 /* "Put it in your page": the panel's choices and its picture. */
 .embed-options {
   display: grid;
@@ -341,8 +337,6 @@ header nav a[data-say="pageDocs"] {
   margin: 0;
 }
 .embed-seed {
-  font: inherit;
-  min-height: 44px;
   width: 9rem;
 }
 

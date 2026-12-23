@@ -9,6 +9,9 @@ import {
   familyHeader,
   familyUnreviewed,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { build } from "esbuild";
+import process from "node:process";
 import { apiBody } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
@@ -16,22 +19,49 @@ const id = "domino";
 const ALT =
   "Domino: the trains of a game of Mexican Train for four, laid out from their hub double twelve, drawn with the package's own tiles.";
 const icon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='22' width='84' height='56' rx='10' fill='%23fffdf8' stroke='%232f5d4a' stroke-width='6'/%3E%3Cpath d='M50 22V78' stroke='%232f5d4a' stroke-width='5'/%3E%3Ccircle cx='28' cy='50' r='6' fill='%231f2320'/%3E%3Ccircle cx='66' cy='38' r='6' fill='%231f2320'/%3E%3Ccircle cx='78' cy='62' r='6' fill='%231f2320'/%3E%3C/svg%3E`;
-const frame = ({ title, description, links, body, scripts, head = "" }) => `<!doctype html>
+const HEADER = {
+  en: {
+    name: "Domino ドミノ",
+    what: "Mexican Train against the computers",
+    description: "Play Mexican Train against one to seven computers with three sizes of dominoes set.",
+  },
+  ja: {
+    name: "ドミノ Domino",
+    what: "コンピューターと遊ぶメキシカントレイン",
+    description: "3種類のドミノセットで、1〜7人のコンピューターを相手にメキシカントレインを遊べます。",
+  },
+};
+const API_HEADER = {
+  en: { name: "Domino ドミノ", what: "API reference", description: "Every export of the Domino package, with its signature and its documentation." },
+  ja: { name: "ドミノ Domino", what: "API リファレンス", description: "Domino パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。" },
+};
+const credits = () =>
+  pageCreditsHtml(
+    {
+      en: ["Tile sounds: Casino Audio by Kenney (CC0)."],
+      ja: ["牌の音：Kenney の Casino Audio（CC0）。"],
+    },
+    { href: "https://github.com/johnmorrisdotca/domino/blob/main/CREDITS.md" },
+  );
+const frame = ({ title, description, links, body, scripts }) => `<!doctype html>
 <html lang="en">
   <head>
     ${familyHead({ id, title, description, ogTitle: "Domino ドミノ — Dominoes and Mexican Train", ogDescription: "Play Mexican Train against the computers, with dominoes in three sizes of set." })}
-    ${head}<link rel="icon" href="${icon}" />
+    <link rel="icon" href="${icon}" />
     <link rel="stylesheet" href="family.css" />
     <link rel="stylesheet" href="domino.css" />
   </head>
   <body>
     <main>
       ${familyHeader({ id, links })}
+      ${pageHeaderHtml(API_HEADER)}
 ${body}
+      ${credits()}
       ${familyFooter({ id })}
     </main>
     <script>${FAMILY_SCRIPT}</script>
     <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="page-frame.js"></script>
     ${scripts}
   </body>
 </html>
@@ -46,22 +76,43 @@ writeFileSync(
   `${readFileSync(familyCssPath(), "utf8").trimEnd()}\n\n${readFileSync("demo/family-contrast.css", "utf8")}`,
 );
 
-writeFileSync(
-  "site/index.html",
-  frame({
+// The page is demo/index.html; each <!-- family:key --> and <!--frame:key--> in them is replaced
+// by the text below.
+const parts = {
+  head: familyHead({
+    id,
     title: "Domino ドミノ — Dominoes and Mexican Train",
-    head: `${thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT })}\n    `,
     description:
       "Play Mexican Train against one to seven computers with double-nine, double-twelve or double-fifteen dominoes, every rule and house rule the Domino package plays by, in English and Japanese. Free and open source.",
+    ogTitle: "Domino ドミノ — Dominoes and Mexican Train",
+    ogDescription: "Play Mexican Train against the computers, with dominoes in three sizes of set.",
+  }),
+  thumbnail: thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT }),
+  icon,
+  header: familyHeader({
+    id,
     links: [
       { href: "docs/index.html", say: "pageDocs" },
       { href: "api.html", say: "pageApi" },
     ],
-    body: readFileSync("demo/body.html", "utf8").replace("__UNREVIEWED__", familyUnreviewed({ id })).trimEnd(),
-    scripts: `<script type="module" src="page.js"></script>`,
   }),
-);
-
+  unreviewed: familyUnreviewed({ id }),
+  footer: familyFooter({ id }),
+  script: `<script>${FAMILY_SCRIPT}</script>
+    <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="page-frame.js"></script>`,
+};
+const filled = (file, frameParts) =>
+  readFileSync(`demo/${file}`, "utf8")
+    .replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => parts[key])
+    .replace(/<!--frame:([a-z]+)-->/g, (_match, key) => frameParts[key]);
+writeFileSync("site/index.html", filled("index.html", { header: pageHeaderHtml(HEADER), credits: credits() }));
+const bundle = (options) =>
+  build({ bundle: true, format: "esm", minify: true, logLevel: "silent", ...options });
+await bundle({
+  stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
+  outfile: "site/page-frame.js",
+});
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
 

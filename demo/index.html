@@ -1,3 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <!-- family:thumbnail -->
+    <link rel="icon" href="<!-- family:icon -->" />
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="domino.css" />
+  </head>
+  <body>
+    <main>
+      <!-- family:header -->
+      <!--frame:header-->
       <section class="setup" aria-labelledby="setup-title">
         <h2 id="setup-title" class="fam-sr" data-say="pageSetup">Set up the table</h2>
         <div class="fam-row" data-help-en="Which set of tiles to play with. A bigger set has more tiles and makes a longer game. Choosing deals again." data-help-ja="使うドミノのセットです。大きいセットほど牌が多く、ゲームも長くなります。選ぶと配り直します。">
@@ -61,7 +74,7 @@
         <fieldset class="hand" id="hand" data-testid="hand" data-say-label="pageYourHand"></fieldset>
         <div class="moves" id="moves" data-testid="moves"></div>
       </section>
-      __UNREVIEWED__
+      <!-- family:unreviewed -->
       <div>
         <h2 id="scores-title" data-say="pageScores">Scores</h2>
         <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need focus to scroll the scores on a narrow screen. -->
@@ -95,3 +108,10 @@
         <h2 id="rules-title" data-say="pageRulesTitle">How it plays</h2>
         <p data-say="pageRulesText"></p>
       </section>
+      <!--frame:credits-->
+      <!-- family:footer -->
+    </main>
+    <!-- family:script -->
+    <script type="module" src="page.js"></script>
+  </body>
+</html>

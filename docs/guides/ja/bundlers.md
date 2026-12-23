@@ -2,10 +2,10 @@
 title: Vite と webpack
 section: how-to
 order: 14
-description: パッケージをインストールして、Vite か webpack のプロジェクトで卓を配ります。
+description: パッケージをインストールして、Vite か webpack のプロジェクトで牌を配ります。
 ---
 
-インストールします。
+まずインストールします。
 
 ```sh
 npm install @johnmorrisdotca/domino
@@ -30,7 +30,7 @@ npm install @johnmorrisdotca/domino
 </html>
 ```
 
-スクリプトです。Vite は設定なしでビルドできます。
+スクリプトです。Vite は設定なしでこの入口をビルドできます。
 
 ```ts no-check
 import { computerMove, playTrain, startTrain, tileWords, trainStatus } from "@johnmorrisdotca/domino";
@@ -55,7 +55,7 @@ draw();
 
 ## webpack
 
-エントリーです。要素は DOM で作るので、HTML は要りません。
+入口のファイルです。要素は DOM で作るので、HTML は要りません。
 
 ```js no-check
 import { computerMove, playTrain, startTrain, tileWords, trainStatus } from "@johnmorrisdotca/domino";

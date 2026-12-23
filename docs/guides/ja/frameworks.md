@@ -2,10 +2,10 @@
 title: React、Vue、Svelte、Angular
 section: how-to
 order: 16
-description: React、Vue、Svelte、Angular の状態にゲームを持たせます。
+description: React、Vue、Svelte、Angular で、ゲームを状態として持ちます。
 ---
 
-Domino にはコンポーネントがありません。ゲームは状態として持つ値で、`playTrain` が次の状態を返します。どの例も、誰の番か、あなたの手牌、次の手を進めるボタンを表示します。
+Domino にはコンポーネントがありません。ゲームは状態として持つ値で、`playTrain` が次の状態を返します。どの例も、誰の番か、あなたの手牌、手を1つ進めるボタンを表示します。
 
 ## React
 
@@ -30,7 +30,7 @@ export function Table() {
 }
 ```
 
-いつもどおりにマウントします。
+いつもどおりに載せます。
 
 ```tsx
 import { createRoot } from "react-dom/client";

@@ -660,7 +660,7 @@ Each guide has a Japanese twin in [docs/guides/ja](docs/guides/ja/getting-starte
 | [Plain HTML and CDNs](docs/guides/html-and-cdn.md) | One script tag from jsDelivr or unpkg.<br>jsDelivr か unpkg の script タグ1つで使います。 |
 | [Vite and webpack](docs/guides/bundlers.md) | Install it and deal a table in a bundled project.<br>インストールして、バンドラーを使うプロジェクトで卓を配ります。 |
 | [Embed in an iframe](docs/guides/embed-in-an-iframe.md) | A table to play, with no code of your own.<br>コードを書かずに、遊べる卓を置きます。 |
-| [React, Vue, Svelte and Angular](docs/guides/frameworks.md) | Hold a game in each framework's state.<br>各フレームワークの状態にゲームを持たせます。 |
+| [React, Vue, Svelte and Angular](docs/guides/frameworks.md) | Hold a game in each framework's state.<br>各フレームワークで、ゲームを状態として持ちます。 |
 | [TypeScript and Node](docs/guides/typescript-and-node.md) | The types, and the rules on a server.<br>型定義と、サーバーでのルールの使い方です。 |
 
 ## Development / 開発

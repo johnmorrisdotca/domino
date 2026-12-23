@@ -8,8 +8,8 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
-- The demo says what it is and credits its sounds, has an embed page for an iframe, and has a "Put it in your page" panel with the code for a script tag, a module, React, Vue, Angular, Svelte and an iframe. デモにページの説明とクレジットを加え、iframe 用の埋め込みページと、script タグ、モジュール、React、Vue、Angular、Svelte、iframe のコードを選べる「自分のページに入れる」パネルを用意しました。
-- Guides for a plain page, bundlers, frameworks, an iframe and TypeScript, whose examples are built and run from the packed package. 素のページ、バンドラー、フレームワーク、iframe、TypeScript のガイドを加えました。例は npm と同じ形に梱包したパッケージからビルドして実行しています。
+- The demo says what it is and credits its sounds, has an embed page for an iframe, and has a "Put it in your page" panel with the code for a script tag, a module, React, Vue, Angular, Svelte and an iframe. デモに、ページの説明と音のクレジットを加えました。iframe 用の埋め込みページと、「自分のページに入れる」パネルも用意しました。パネルでは、script タグ、モジュール、React、Vue、Angular、Svelte、iframe のコードを選べます。
+- Guides for a plain page, bundlers, frameworks, an iframe and TypeScript, whose examples are built and run from the packed package. 通常のページ、バンドラー、フレームワーク、iframe、TypeScript のガイドを加えました。例は、npm で配るのと同じ形にまとめたパッケージを使って、ビルドして実行しています。
 
 ### Changed
 

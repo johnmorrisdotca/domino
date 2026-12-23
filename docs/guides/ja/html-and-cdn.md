@@ -1,8 +1,8 @@
 ---
-title: 素の HTML と CDN
+title: 通常の HTML と CDN
 section: how-to
 order: 13
-description: jsDelivr か unpkg の script タグ1つで、ページに卓を配ります。
+description: jsDelivr か unpkg の script タグ1つで、ページで牌を配ります。
 ---
 
 ビルドは要りません。モジュールの script 1つで CDN からパッケージを読み込み、パッケージが返す内容をページに表示します。
@@ -77,8 +77,8 @@ description: jsDelivr か unpkg の script タグ1つで、ページに卓を配
 </html>
 ```
 
-## 補足
+## 注意
 
-- `<script type="module">` を使ってください。通常の script では `import` できません。
-- アドレスにはメジャーバージョン（`@1`）を書きます。使い方が変わるリリースは、自分で選んで取り込めます。
+- `<script type="module">` を使います。通常の script では `import` できません。
+- アドレスにはメジャーバージョン（`@1`）を入れます。使い方が変わるリリースは、自分で選んだときだけ入ります。
 - Domino は牌を描画しません。牌の見た目はページ側で決めます。

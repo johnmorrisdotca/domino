@@ -657,6 +657,11 @@ Each guide has a Japanese twin in [docs/guides/ja](docs/guides/ja/getting-starte
 | [Upgrading and moving a table](docs/guides/upgrading.md) | Keep saved-format versions and house rules explicit.<br>保存形式のバージョンと追加ルールを明示します。 |
 | [Mexican Train, saved games and sounds](docs/guides/train-saves-and-sounds.md) | The rules of Mexican Train, saved games, a server that checks moves, and tile sounds.<br>メキシカントレインのルール、ゲームの保存、手を検証するサーバー、牌の音を説明します。 |
 | [Frameworks, the command line and entry points](docs/guides/command-line-and-frameworks.md) | Using it in a framework, the table's words, the command line, entry points and the first calls to learn.<br>フレームワークでの使い方、卓の案内、コマンドライン、エントリーポイント、最初に覚える関数を説明します。 |
+| [Plain HTML and CDNs](docs/guides/html-and-cdn.md) | One script tag from jsDelivr or unpkg.<br>jsDelivr か unpkg の script タグ1つで使います。 |
+| [Vite and webpack](docs/guides/bundlers.md) | Install it and deal a table in a bundled project.<br>インストールして、バンドラーを使うプロジェクトで卓を配ります。 |
+| [Embed in an iframe](docs/guides/embed-in-an-iframe.md) | A table to play, with no code of your own.<br>コードを書かずに、遊べる卓を置きます。 |
+| [React, Vue, Svelte and Angular](docs/guides/frameworks.md) | Hold a game in each framework's state.<br>各フレームワークの状態にゲームを持たせます。 |
+| [TypeScript and Node](docs/guides/typescript-and-node.md) | The types, and the rules on a server.<br>型定義と、サーバーでのルールの使い方です。 |
 
 ## Development / 開発
 

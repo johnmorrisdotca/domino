@@ -1,13 +1,19 @@
 {
-  "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
+  "measured": "esbuild 0.28.2, bundled with splitting, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 33542,
-      "gzip": 11361
+      "minified": 33547,
+      "gzip": 11360
     },
     "./tile-sounds": {
-      "minified": 35112,
-      "gzip": 19291
+      "minified": 3032,
+      "gzip": 1566,
+      "chunks": {
+        "count": 1,
+        "minified": 31863,
+        "gzip": 17288,
+        "largestGzip": 17288
+      }
     },
     "./sounds": {
       "minified": 31863,

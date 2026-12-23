@@ -69,14 +69,14 @@ ${body}
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
-for (const file of ["domino.css", "page.js"]) cpSync(`demo/${file}`, `site/${file}`);
+for (const file of ["domino.css", "page.js", "table.js", "embed.js"]) cpSync(`demo/${file}`, `site/${file}`);
 cpSync("dist", "site/dist", { recursive: true });
 writeFileSync(
   "site/family.css",
   `${readFileSync(familyCssPath(), "utf8").trimEnd()}\n\n${readFileSync("demo/family-contrast.css", "utf8")}`,
 );
 
-// The page is demo/index.html; each <!-- family:key --> and <!--frame:key--> in them is replaced
+// The pages are demo/index.html and demo/embed.html; each <!-- family:key --> and <!--frame:key--> in them is replaced
 // by the text below.
 const parts = {
   head: familyHead({
@@ -100,19 +100,32 @@ const parts = {
   footer: familyFooter({ id }),
   script: `<script>${FAMILY_SCRIPT}</script>
     <script type="module" src="kazoku-parts.js"></script>
-    <script type="module" src="page-frame.js"></script>`,
+    <script type="module" src="page-frame.js"></script>
+    <script type="module" src="embed-panel.js"></script>`,
 };
 const filled = (file, frameParts) =>
   readFileSync(`demo/${file}`, "utf8")
     .replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => parts[key])
     .replace(/<!--frame:([a-z]+)-->/g, (_match, key) => frameParts[key]);
 writeFileSync("site/index.html", filled("index.html", { header: pageHeaderHtml(HEADER), credits: credits() }));
+const embedCredits = pageCreditsHtml(
+  {
+    en: ["Mexican Train from the Domino package (MIT)."],
+    ja: ["Domino パッケージ（MIT）のメキシカントレインです。"],
+  },
+  { href: "https://johnmorrisdotca.github.io/domino/", embed: true },
+);
+writeFileSync("site/embed.html", filled("embed.html", { credits: embedCredits }));
+
 const bundle = (options) =>
   build({ bundle: true, format: "esm", minify: true, logLevel: "silent", ...options });
 await bundle({
   stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
   outfile: "site/page-frame.js",
 });
+// The demo's "Put it in your page": kazoku-ui's embed panel, filled with this game's choices and code.
+await bundle({ entryPoints: ["demo/embed-panel.js"], outfile: "site/embed-panel.js", external: ["./dist/*"] });
+
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
 

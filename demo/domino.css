@@ -327,3 +327,28 @@ header nav a[data-say="pageDocs"] {
   justify-content: center;
   flex: none;
 }
+
+/* "Put it in your page": the panel's choices and its picture. */
+.embed-options {
+  display: grid;
+  gap: 8px;
+}
+.embed-options .fam-row {
+  gap: 8px 14px;
+}
+.embed-options fieldset {
+  min-inline-size: 0;
+  margin: 0;
+}
+.embed-seed {
+  font: inherit;
+  min-height: 44px;
+  width: 9rem;
+}
+
+/* The embed page: the table and the credit line, inside another site's frame. */
+.embedded {
+  margin: 0;
+  padding: 4px;
+  background: transparent;
+}

@@ -67,7 +67,7 @@ const PAGE = {
   ja: {
     pitch: "ハブのドミノから牌を並べて道を伸ばし、手牌を最初に出し切りましょう。",
     name: "「ドミノ」は、英語の domino をそのまま日本語に取り入れた言葉です。",
-    nameLink: "名前について（英語）",
+    nameLink: "名前について",
     pageDocs: "ドキュメント",
     pageApi: "API リファレンス",
     pageBack: "テーブル",

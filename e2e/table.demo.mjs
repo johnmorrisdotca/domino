@@ -23,9 +23,10 @@ async function tap(page, selector) {
   else await target.click();
 }
 
-/** The page fits the screen, and everything to press is at least 44 pixels. */
+/** The page fits the screen, and everything to press is the family's size: 44 pixels to the touch, 30 with a mouse. */
 async function sound(page, errors) {
-  const found = await page.evaluate(() => {
+  const least = test.info().project.use.hasTouch === true ? 43.5 : 29.5;
+  const found = await page.evaluate((least) => {
     const seen = (el) => {
       const box = el.getBoundingClientRect();
       return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== "hidden";
@@ -36,12 +37,12 @@ async function sound(page, errors) {
         what: el.id || el.className || el.textContent.trim().slice(0, 20),
         box: el.getBoundingClientRect(),
       }))
-      .filter(({ box }) => box.width < 43.5 || box.height < 43.5)
+      .filter(({ box }) => box.width < least || box.height < least)
       .map(({ what, box }) => `${what} ${Math.round(box.width)}×${Math.round(box.height)}`);
     return { over: document.documentElement.scrollWidth - window.innerWidth, small };
-  });
+  }, least);
   expect(found.over, "the page scrolls sideways").toBeLessThanOrEqual(0);
-  expect(found.small, "something to press is under 44px").toEqual([]);
+  expect(found.small, "something to press is too small").toEqual([]);
   expect(errors, "the page complained").toEqual([]);
 }
 
@@ -299,7 +300,7 @@ test("the cloth patches in the header change the felt of the table", async ({ pa
 
 test("in Japanese the page and the table speak Japanese, and the unreviewed note shows", async ({ page }) => {
   const errors = await open(page, "?lang=en&seed=11");
-  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator("header kazoku-language-picker button.opener").click();
   await page.locator('kazoku-language-picker button[data-v="ja"]').click();
   await page.keyboard.press("Escape");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
@@ -307,7 +308,7 @@ test("in Japanese the page and the table speak Japanese, and the unreviewed note
   await expect(rows(page).first().locator(".train-head b")).toContainText("あなた");
   await expect(page.locator("#unreviewed")).toBeVisible();
   await sound(page, errors);
-  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator("header kazoku-language-picker button.opener").click();
   await page.locator('kazoku-language-picker button[data-v="en"]').click();
   await page.keyboard.press("Escape");
   await expect(rows(page).first().locator(".train-head b")).toContainText("You");
@@ -396,7 +397,7 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   );
   expect(untitled).toEqual([]);
   const english = await lines.first().textContent();
-  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator("header kazoku-language-picker button.opener").click();
   await page.locator('kazoku-language-picker button[data-v="ja"]').click();
   await page.keyboard.press("Escape");
   await expect(lines.first()).not.toHaveText(english);

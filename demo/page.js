@@ -6,37 +6,29 @@ import {
   DOMINO_STRINGS,
   dominoSay,
   encodeTrain,
-  endsOf,
   handPips,
-  laidEnds,
   legalPlays,
-  mexicanOf,
-  openEnd,
   playTrain,
   startTrain,
-  trainMoves,
-  trainName,
-  trainNews,
   trainSeatName,
-  trainStatus,
   trainTotals,
 } from "./dist/index.js";
 import { createTileSounds } from "./dist/tile-sounds.js";
+import { drawTable } from "./table.js";
 
 const $ = (id) => document.getElementById(id);
 
 // The page's own words, beside the table's (DOMINO_STRINGS). The Japanese has not yet been read by a native reader: the page says so in Japanese only.
 const PAGE = {
   en: {
-    pitch:
-      "Mexican Train for one against the computers: lay a train of dominoes out from the hub, and be first to empty your hand. Double-nine, double-twelve or double-fifteen, two to eight players.",
+    pitch: "Lay a train of dominoes out from the hub, and be first to empty your hand.",
     name: "Domino is ドミノ, the word Japanese borrowed for dominoes.",
     nameLink: "About the name",
     pageDocs: "Docs",
     pageApi: "API",
     pageBack: "The table",
     pageApiIntro:
-      "Every export of every entry point, with its signature and its doc comment. Made from the source when the site is built, so it cannot fall behind the code.",
+      "Every export of every entry point, with its signature and its doc comment.",
     pageSetup: "Set up the table",
     pageSet: "Set",
     pagePlayers: "Players",
@@ -66,18 +58,21 @@ const PAGE = {
     usingCopySaved: "Copy the game",
     usingCopied: "Copied",
     usingCopyFailed: "Copy it by hand",
+    embedTitle: "Put it in your page",
+    embedText:
+      "Choose a table, then take the code for your page. The iframe holds a table to play; the other tabs deal the same table from the package in your own code.",
+    embedSeed: "Seed",
     foot: "Open source under the MIT licence. Nothing here is stored or sent anywhere.",
   },
   ja: {
-    pitch:
-      "コンピューターを相手に遊ぶメキシカントレイン。ハブのドミノから牌を並べて道を伸ばし、手牌を最初に出し切りましょう。ダブルナイン、ダブルトゥエルブ、ダブルフィフティーン、2〜8人。",
+    pitch: "ハブのドミノから牌を並べて道を伸ばし、手牌を最初に出し切りましょう。",
     name: "「ドミノ」は、英語の domino をそのまま日本語に取り入れた言葉です。",
     nameLink: "名前について（英語）",
     pageDocs: "ドキュメント",
     pageApi: "API リファレンス",
     pageBack: "テーブル",
     pageApiIntro:
-      "すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。サイトをビルドするときにソースから作るので、コードとずれません。",
+      "すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。",
     pageSetup: "テーブルの設定",
     pageSet: "セット",
     pagePlayers: "人数",
@@ -107,6 +102,10 @@ const PAGE = {
     usingCopySaved: "ゲームをコピー",
     usingCopied: "コピーしました",
     usingCopyFailed: "手でコピーしてください",
+    embedTitle: "自分のページに入れる",
+    embedText:
+      "卓の設定を選んで、ページ用のコードをコピーします。iframe には遊べる卓が入ります。ほかのタブのコードでは、パッケージを使って同じ配りを作れます。",
+    embedSeed: "シード",
     foot: "MITライセンスのオープンソースです。ここでは何も保存せず、どこにも送りません。",
   },
 };
@@ -193,22 +192,6 @@ function play(move) {
   render();
 }
 
-/** One tile as an element: its two ends as numbers on a divided face. */
-function tile(a, b, { button = false, laid = false } = {}) {
-  const el = document.createElement(button ? "button" : "span");
-  el.className = `tile${laid ? " laid" : ""}`;
-  if (button) el.type = "button";
-  el.dataset.ends = `${a}-${b}`;
-  if (a === b) el.dataset.double = "true";
-  const left = document.createElement("b");
-  left.textContent = String(a);
-  const divide = document.createElement("i");
-  const right = document.createElement("b");
-  right.textContent = String(b);
-  el.append(left, " ", divide, " ", right);
-  return el;
-}
-
 const plays = () => (game.phase === "playing" && game.toPlay === 0 ? legalPlays(game) : []);
 
 function tapTile(domino) {
@@ -222,106 +205,14 @@ function tapTile(domino) {
 function render() {
   if (game === null) return;
   clearTimeout(timer);
-  const mine = game.toPlay === 0 && game.phase === "playing";
-  const legal = plays();
-  const moves = game.phase === "finished" ? [] : trainMoves(game);
-  const mexican = mexicanOf(game);
-
-  $("info").textContent =
-    `${t("round", { n: game.round + 1, total: game.rounds, engine: game.engine })} · ${t("boneyard", { n: game.boneyard.length })}`;
-
-  // The status line: whose move it is, and what is wanted of a person. Choosing which train a tile goes on is the page's own step.
-  $("status").textContent =
-    mine && chosen !== null && moves[0]?.kind === "play" ? t("yourTurnChoose") : trainStatus(game, language.lang, 0);
-  // What just happened.
-  $("news").textContent = trainNews(game, language.lang, 0);
-
-  // The trains: every seat's own, then the Mexican Train.
-  const canLayTo = new Set(chosen === null ? [] : legal.filter((one) => one.tile === chosen).map((one) => one.train));
-  const rows = game.trains.map((train, index) => {
-    const row = document.createElement("div");
-    row.className = "train";
-    row.dataset.train = String(index);
-    row.dataset.open = String(train.open);
-    row.dataset.turn = String(game.phase === "playing" && game.toPlay === index);
-    const head = document.createElement("div");
-    head.className = "train-head";
-    const name = document.createElement("b");
-    name.textContent = trainName(game, index, language.lang, 0);
-    const meta = document.createElement("span");
-    meta.textContent =
-      index === mexican
-        ? t("open")
-        : `${t("tilesLeft", { n: game.hands[index].length })} · ${t(train.open ? "open" : "closed")}`;
-    head.append(name, meta);
-    const line = document.createElement("div");
-    line.className = "train-line";
-    line.append(tile(game.engine, game.engine, { laid: true }));
-    for (const one of train.laid) {
-      const [from, to] = laidEnds(one);
-      line.append(tile(from, to, { laid: true }));
-    }
-    const end = document.createElement("span");
-    end.className = "need";
-    end.textContent = t("needs", { n: openEnd(game, index) });
-    line.append(end);
-    if (canLayTo.has(index)) {
-      const lay = document.createElement("button");
-      lay.type = "button";
-      lay.className = "fam-button lay";
-      lay.dataset.primary = "true";
-      lay.dataset.testid = "lay";
-      lay.textContent = t("layHere");
-      lay.addEventListener("click", () => play({ kind: "play", tile: chosen, train: index }));
-      line.append(lay);
-    }
-    row.append(head, line);
-    return row;
+  drawTable(game, {
+    lang: language.lang,
+    t,
+    chosen,
+    onTile: tapTile,
+    onMove: play,
+    onAgain: () => deal(true),
   });
-  $("trains").replaceChildren(...rows);
-
-  // Your hand, the tiles that may be laid lifted.
-  const hand = [...game.hands[0]].sort((x, y) => {
-    const [xl, xh] = endsOf(x);
-    const [yl, yh] = endsOf(y);
-    return xh - yh || xl - yl;
-  });
-  $("hand").replaceChildren(
-    ...hand.map((domino) => {
-      const [low, high] = endsOf(domino);
-      const button = tile(high, low, { button: true });
-      const playable = legal.some((one) => one.tile === domino);
-      button.disabled = !playable;
-      button.dataset.playable = String(playable);
-      if (chosen === domino) button.setAttribute("aria-pressed", "true");
-      button.addEventListener("click", () => tapTile(domino));
-      return button;
-    }),
-  );
-
-  // The buttons the situation wants.
-  const bar = [];
-  const press = (label, move, strong = false) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "fam-button";
-    if (strong) button.dataset.primary = "true";
-    button.textContent = label;
-    button.addEventListener("click", () => play(move));
-    bar.push(button);
-  };
-  if (game.phase === "roundOver") press(t("nextRound"), { kind: "next" }, true);
-  else if (game.phase === "finished") {
-    const again = document.createElement("button");
-    again.type = "button";
-    again.className = "fam-button";
-    again.dataset.primary = "true";
-    again.textContent = t("again");
-    again.addEventListener("click", () => deal(true));
-    bar.push(again);
-  } else if (mine && moves[0]?.kind === "draw") press(t("draw"), { kind: "draw" }, true);
-  else if (mine && moves[0]?.kind === "pass") press(t("pass"), { kind: "pass" }, true);
-  $("moves").replaceChildren(...bar);
 
   drawScores();
   drawUsing();

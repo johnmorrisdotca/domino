@@ -332,10 +332,6 @@ td[data-out="true"] {
 .embed-options .fam-row {
   gap: 8px 14px;
 }
-.embed-options fieldset {
-  min-inline-size: 0;
-  margin: 0;
-}
 .embed-seed {
   width: 9rem;
 }

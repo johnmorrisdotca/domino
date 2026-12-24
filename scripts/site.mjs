@@ -144,7 +144,7 @@ writeFileSync(
         id: "domino",
         words: {
           en: words("Every export of every entry point, with its signature and its doc comment.", "The table", "Domino is ドミノ, the word Japanese borrowed for dominoes.", "About the name", "Open source under the MIT licence."),
-          ja: words("すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。", "テーブル", "「ドミノ」は、英語の domino をそのまま日本語に取り入れた言葉です。", "名前について（英語）", "MITライセンスのオープンソースです。"),
+          ja: words("すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。", "テーブル", "「ドミノ」は、英語の domino をそのまま日本語に取り入れた言葉です。", "名前について", "MITライセンスのオープンソースです。"),
         },
       });
     </script>`,

@@ -69,7 +69,7 @@ const PAGE = {
     name: "「ドミノ」は、英語の domino をそのまま日本語に取り入れた言葉です。",
     nameLink: "名前について",
     pageDocs: "ドキュメント",
-    pageApi: "API リファレンス",
+    pageApi: "API",
     pageBack: "テーブル",
     pageApiIntro:
       "すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。",

@@ -8,6 +8,15 @@
   --tile-w: 52px;
   --tile-h: 30px;
 }
+header .intro {
+  flex: 1 1 0;
+}
+/* On a narrow window the links take a row of their own in both languages, whichever words are longer. */
+@media (max-width: 1099px) {
+  header .intro {
+    flex-basis: 100%;
+  }
+}
 @media (max-width: 600px) {
   :root {
     --tile-w: 46px;

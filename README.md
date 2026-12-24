@@ -476,6 +476,8 @@ The pure rules, immutable state, linked history and saved-game replay are explai
 
 [構成ガイド](docs/guides/architecture.md)では、純粋な関数で書いたルール、変更しない状態、手を順につないだ履歴、保存したゲームの再生について説明しています。ファイルごとのソース構成も載せています。
 
+<a name="the-name"></a>
+
 ## The name / 名前の由来
 
 *Domino* is ドミノ (domino), the word Japanese uses for dominoes, borrowed from
@@ -507,11 +509,11 @@ Domino は、同じサイトのために作られた 49 個のパッケージの
 **Games — board / ボードゲーム**
 
 - [Domino](https://github.com/johnmorrisdotca/domino) (ドミノ), [demo](https://johnmorrisdotca.github.io/domino/): dominoes and Mexican Train.
-  ドミノと Mexican Train。
+  ドミノとメキシカントレイン。
 - [Gunjin](https://github.com/johnmorrisdotca/gunjin) (軍人), [demo](https://johnmorrisdotca.github.io/gunjin/): hidden-rank strategy games.
   駒の階級を隠して遊ぶ戦略ゲーム。
 - [Narabe](https://github.com/johnmorrisdotca/narabe) (並べ), [demo](https://johnmorrisdotca.github.io/narabe/): abstract board games on one engine.
-  アブストラクトなボードゲームを一つのエンジンで。
+  アブストラクトゲームを一つのエンジンで。
 - [Sugoroku](https://github.com/johnmorrisdotca/sugoroku) (双六), [demo](https://johnmorrisdotca.github.io/sugoroku/): backgammon and its variants.
   バックギャモンとその派生ルール。
 - [Tenka](https://github.com/johnmorrisdotca/tenka) (天下), [demo](https://johnmorrisdotca.github.io/tenka/): a conquest game on a real map.
@@ -626,7 +628,7 @@ Domino は、同じサイトのために作られた 49 個のパッケージの
 - [Microma JP](https://github.com/johnmorrisdotca/michroma-jp) (ミクロマ), [demo](https://johnmorrisdotca.github.io/michroma-jp/): a wide Latin and kana display font.
   横長の欧文・かな書体。
 - [Moji Editor](https://github.com/johnmorrisdotca/moji-editor) (文字エディター), [demo](https://johnmorrisdotca.github.io/moji-editor/): an open-source glyph editor.
-  オープンソースの文字エディター。
+  フォントの字形を描くオープンソースのエディター。
 
 **Developer tools / 開発ツール**
 

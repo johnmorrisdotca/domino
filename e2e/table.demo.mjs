@@ -2,7 +2,7 @@
 // screen and nothing was complained of. `pnpm test:demo` builds the demo and runs these.
 import { expect, test } from "@playwright/test";
 
-import { serveSite } from "./site.mjs";
+import { pageLink, serveSite } from "./site.mjs";
 
 /** Open the demo (or another page of it), the computers moving at once, and collect anything the page complains of. */
 async function open(page, address = "?lang=en") {
@@ -31,7 +31,7 @@ async function sound(page, errors) {
       const box = el.getBoundingClientRect();
       return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== "hidden";
     };
-    const small = [...document.querySelectorAll("button:not(:disabled), input, select, nav a, footer .family a")]
+    const small = [...document.querySelectorAll("button:not(:disabled), input, select, nav a, footer .fam-kinds li a")]
       .filter(seen)
       .map((el) => ({
         what: el.id || el.className || el.textContent.trim().slice(0, 20),
@@ -52,12 +52,13 @@ const status = (page) => page.locator('[data-testid="status"]');
 
 test("opens on a double-twelve table of four, in the family's look", async ({ page }) => {
   const errors = await open(page);
-  await expect(page.locator("h1")).toHaveText("Dominoドミノ");
+  await expect(page.locator("h1")).toHaveText("Domino ドミノ");
+  await expect(page.locator("[data-family-tabs] #tab-play")).toHaveAttribute("aria-selected", "true");
   await expect(rows(page)).toHaveCount(5);
   await expect(hand(page)).toHaveCount(15);
   await expect(page.locator('[data-testid="info"]')).toContainText("hub double 12");
-  await expect(page.locator("footer .family a[aria-current='page']")).toHaveText("Domino");
-  await expect(page.locator("footer .family a", { hasText: "Kotoba" })).toHaveCount(1);
+  await expect(page.locator("footer .fam-kinds li a[aria-current='page']")).toHaveText("Domino");
+  await expect(page.locator("footer .fam-kinds li a", { hasText: "Kotoba" })).toHaveCount(1);
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toMatch(
     /^rgb\((244, 239, 228|20, 22, 20)\)$/,
   );
@@ -124,7 +125,10 @@ test("the address names the deal: opening it deals the same hands at the same ta
 
 test("Using it: the code, the command and the saved game are the table's own, and the code runs", async ({ page }) => {
   const errors = await open(page, "?lang=en&set=9&players=3&length=short&seed=2026");
+  await tap(page, "[data-family-tabs] #tab-use");
+  expect(new URL(page.url()).searchParams.get("seed")).toBe("2026");
   const code = page.locator('[data-testid="using-code"]');
+  await expect(code).toBeVisible();
   await expect(code).toContainText(
     'startTrain(9, ["","",""], 2026, { length: "short", doubles: "one", mexican: "any" }, [false, true, true]);',
   );
@@ -146,6 +150,7 @@ test("Using it: the code, the command and the saved game are the table's own, an
   // Its last line lays the first tile, so the first player is down to nine.
   expect(dealt.moves).toBe(1);
   expect(dealt.hand).toHaveLength(9);
+  await tap(page, "[data-family-tabs] #tab-play");
   // The saved text reads back to this very game, and grows with it.
   const saved = page.locator('[data-testid="saved-code"]');
   await expect(saved).toContainText('"seed":2026');
@@ -159,6 +164,8 @@ test("Using it: the code, the command and the saved game are the table's own, an
   }
   // The copy buttons answer, whether or not this browser lets a page use the clipboard.
   for (const id of ["copy-link", "copy-code", "copy-saved"]) {
+    if (id === "copy-code") await tap(page, "[data-family-tabs] #tab-use");
+    if (id === "copy-saved") await tap(page, "[data-family-tabs] #tab-play");
     await tap(page, `[data-testid="${id}"]`);
     await expect(page.locator(`[data-testid="${id}"]`)).toHaveText(/Copied|Copy it by hand/);
   }
@@ -307,6 +314,10 @@ test("in Japanese the page and the table speak Japanese, and the unreviewed note
   await expect(page.locator('[data-testid="deal"]')).toHaveText("配り直す");
   await expect(rows(page).first().locator(".train-head b")).toContainText("あなた");
   await expect(page.locator("#unreviewed")).toBeVisible();
+  await tap(page, "[data-family-tabs] #tab-how");
+  await expect(page.locator("#rules-title")).toBeVisible();
+  await expect(page.locator("#rules-title")).toHaveText("遊び方");
+  await tap(page, "[data-family-tabs] #tab-play");
   await sound(page, errors);
   await page.locator("header kazoku-language-picker button.opener").click();
   await page.locator('kazoku-language-picker button[data-v="en"]').click();
@@ -346,7 +357,8 @@ test("the API reference is in the family's frame and links back", async ({ page 
   expect(await page.locator("article[id]").count()).toBeGreaterThan(40);
   await expect(page.locator(".docs-crumbs a")).toHaveAttribute("href", "docs/index.html");
   await page.locator(".docs-crumbs a").click();
-  await page.getByRole("link", { name: "Demo", exact: true }).click();
+  await page.waitForURL("**/docs/index.html");
+  await (await pageLink(page, "Demo")).click();
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   await sound(page, errors);
 });

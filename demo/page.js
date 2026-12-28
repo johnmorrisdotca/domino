@@ -21,14 +21,12 @@ const $ = (id) => document.getElementById(id);
 // The page's own words, beside the table's (DOMINO_STRINGS). The Japanese has not yet been read by a native reader: the page says so in Japanese only.
 const PAGE = {
   en: {
-    pitch: "Lay a train of dominoes out from the hub, and be first to empty your hand.",
+    pitch:
+      "Play Mexican Train against one to seven computers with three sizes of dominoes set. Lay a train of dominoes out from the hub, and be first to empty your hand.",
     name: "Domino is ドミノ, the word Japanese borrowed for dominoes.",
     nameLink: "About the name",
     pageDocs: "Docs",
     pageApi: "API",
-    pageBack: "The table",
-    pageApiIntro:
-      "Every export of every entry point, with its signature and its doc comment.",
     pageSetup: "Set up the table",
     pageSet: "Set",
     pagePlayers: "Players",
@@ -38,14 +36,22 @@ const PAGE = {
     pageDeal: "Deal again",
     pageSound: "Sound",
     pageTable: "Table",
+    pageTrains: "Trains",
     pageYourHand: "Your hand",
     pageScores: "Scores",
     pageRulesTitle: "How it plays",
+    pageGoal:
+      "The round ends when someone plays their last tile. It also ends if no one can play or draw. Add up the pips left in your hand each round. The lowest total wins.",
     pageRulesText:
-      "Each round starts from a hub double. Lay a tile whose end matches the end of a train: your own, the Mexican Train, or another player's that is open. A double must be covered before anything else is played. If you cannot lay, draw once; if that tile will not go either, pass, and your train opens for everyone until you next lay on it. Whoever empties their hand first ends the round, and the fewest pips over the game wins.",
+      "Each round starts with a double in the middle. Match the number on one end of your tile to the end of your train, the Mexican Train or another player’s open train.",
+    pageControls: "Tap a raised tile. If it fits more than one train, tap “Lay here” on the train you want.",
+    pageDoublesRule:
+      "After a double, play again to cover it. With “Chain”, you can lay more doubles and cover the last one first.",
+    pageDrawRule: "If you can’t play, draw one tile. Pass if you still can’t play or there’s nothing to draw.",
+    pagePassRule: "When you pass, your train opens to everyone until you next lay a tile on it.",
     usingTitle: "Using it",
     usingText:
-      "The table above is this package: every rule, every legal play and every computer move comes from it. This is all it takes to make the game you are looking at.",
+      "The table is this package: every rule, every legal play and every computer move comes from it. This is all it takes to make the game you are looking at.",
     usingCode: "In code",
     usingCli: "From a terminal",
     usingCliText:
@@ -65,14 +71,12 @@ const PAGE = {
     foot: "Open source under the MIT licence. Nothing here is stored or sent anywhere.",
   },
   ja: {
-    pitch: "ハブのドミノから牌を並べて道を伸ばし、手牌を最初に出し切りましょう。",
+    pitch:
+      "3種類のドミノセットで、1〜7人のコンピューターを相手にメキシカントレインを遊べます。ハブのドミノから牌を並べて道を伸ばし、手牌を最初に出し切りましょう。",
     name: "「ドミノ」は、英語の domino をそのまま日本語に取り入れた言葉です。",
     nameLink: "名前について",
     pageDocs: "ドキュメント",
     pageApi: "API",
-    pageBack: "テーブル",
-    pageApiIntro:
-      "すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。",
     pageSetup: "テーブルの設定",
     pageSet: "セット",
     pagePlayers: "人数",
@@ -82,14 +86,22 @@ const PAGE = {
     pageDeal: "配り直す",
     pageSound: "音",
     pageTable: "テーブル",
+    pageTrains: "道",
     pageYourHand: "あなたの手牌",
     pageScores: "得点",
     pageRulesTitle: "遊び方",
+    pageGoal:
+      "だれかが手持ちの牌を全部出すと、そのラウンドは終わります。だれも出せず、引く牌もないときも終わります。ラウンドごとに手元に残った牌の点を足して、合計がいちばん少ない人が勝ちです。",
     pageRulesText:
-      "各ラウンドは、ハブのダブルから始まります。道の端と同じ数の端を持つ牌を置きます。置ける道は、自分の道、メキシカントレイン、そして開いている他のプレイヤーの道です。ダブルを置いたら、ほかの何よりも先に覆わなければなりません。置けないときは1枚引き、それも置けなければパスします。パスすると、次に自分の道に置くまで、その道は全員に開きます。手牌を最初に出し切った人がラウンドを終え、ゲーム全体でピップ（点）がいちばん少ない人が勝ちです。",
+      "各ラウンドは、真ん中のダブルから始まります。牌の片側の数を、自分の道、メキシカントレイン、または開いているほかの人の道の端の数に合わせます。",
+    pageControls: "浮いている牌を押します。置ける道がいくつかあるときは、好きな道の「ここに置く」を押します。",
+    pageDoublesRule:
+      "ダブルを出したら、もう一度出してそのダブルを覆います。「連続」なら、ダブルを続けて出して、最後に出したダブルから順に覆えます。",
+    pageDrawRule: "出せる牌がなければ、山から1枚引きます。それでも出せないときや、引く牌がないときはパスします。",
+    pagePassRule: "パスすると、次に自分の道に置くまで、その道は全員に開きます。",
     usingTitle: "使い方",
     usingText:
-      "上のテーブルは、このパッケージそのものです。ルール、置ける牌、コンピューターの手は、すべてパッケージが決めています。いま見ているゲームは、下のコードだけで作れます。",
+      "このテーブルは、パッケージそのものです。ルール、置ける牌、コンピューターの手は、すべてパッケージが決めています。いま見ているゲームは、下のコードだけで作れます。",
     usingCode: "コードで",
     usingCli: "ターミナルで",
     usingCliText:
@@ -132,10 +144,7 @@ let timer = null;
 const language = familyLanguage({
   id: "domino",
   words: WORDS,
-  onChange: () => {
-    docsLink();
-    render();
-  },
+  onChange: render,
 });
 const t = (key, values = {}) => dominoSay(language.word(key), values);
 
@@ -146,7 +155,13 @@ const drawSeed = () => Math.floor(Math.random() * 2147483647) + 1;
 
 /** The address names this deal, so that copying it shares it. */
 function writeAddress() {
-  const query = new URLSearchParams(location.search);
+  const query = new URLSearchParams(location.search || asked);
+  if (query.has("lang")) query.set("lang", language.lang);
+  if (!location.search) {
+    const cloth = document.documentElement.dataset.cloth;
+    if (cloth === "green") query.delete("cloth");
+    else query.set("cloth", cloth);
+  }
   query.set("set", String(game.set));
   query.set("players", String(game.players.length));
   query.set("length", game.options.length);
@@ -332,11 +347,6 @@ $("copy-link").addEventListener("click", () => copy($("copy-link"), location.hre
 $("copy-saved").addEventListener("click", () => copy($("copy-saved"), $("saved-code").textContent, "usingCopySaved"));
 
 deal();
+// A tab link changes the hash. Keep the same deal in the address.
+document.addEventListener("family-tab", writeAddress);
 document.documentElement.dataset.ready = "true";
-
-function docsLink() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
-}
-docsLink();

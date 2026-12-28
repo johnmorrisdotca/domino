@@ -15,8 +15,11 @@ async function open(page, address) {
 
 test("the page says what it is, has a way home and credits its sounds", async ({ page }) => {
   const errors = await open(page, "/?lang=en");
-  await expect(page.locator("kazoku-page-header")).toContainText("Mexican Train against the computers");
-  await expect(page.locator("kazoku-page-credits")).toContainText("Kenney");
+  await expect(page.locator("header .slogan")).toHaveText("Dominoes and Mexican Train, at one table.");
+  await expect(page.locator('header [data-say="pitch"]')).toContainText("Mexican Train against one to seven computers");
+  await expect(page.locator("header .name a")).toHaveAttribute("href", /domino#the-name$/);
+  await expect(page.locator("footer .fam-notes")).toContainText("Kenney");
+  await expect(page.locator('footer .fam-end a[href$="CREDITS.md"]')).toHaveCount(1);
   expect(errors).toEqual([]);
 });
 
@@ -34,6 +37,7 @@ test("the embed page draws the deal its address names, in its language, with the
 
 test("Put it in your page: the choices reach the code, the picture and the embed page", async ({ page }) => {
   const errors = await open(page, "/?lang=en");
+  await page.locator("[data-family-tabs] #tab-use").click();
   const panel = page.getByTestId("embed-panel");
   await panel.scrollIntoViewIfNeeded();
   await expect(panel.locator('[part="code"]')).toContainText('startTrain(9, ["", "", ""], 2026');
@@ -42,6 +46,7 @@ test("Put it in your page: the choices reach the code, the picture and the embed
   await expect(panel.locator('[part="code"]')).toContainText('startTrain(12, ["", "", "", ""], 2026');
   await panel.getByRole("tab", { name: "iframe" }).click();
   await expect(panel.locator('[part="code"]')).toContainText("embed.html?set=12&amp;players=4");
+  await panel.locator("iframe").scrollIntoViewIfNeeded();
   await expect(panel.frameLocator("iframe").locator("#trains .train")).toHaveCount(5);
   expect(errors).toEqual([]);
 });

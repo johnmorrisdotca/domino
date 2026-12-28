@@ -13,6 +13,9 @@ export async function serveSite(page, baseURL) {
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
+  await page.route("https://johnmorrisdotca.github.io/kazoku-ui/cards/**", (route) =>
+    route.fulfill({ body: '<svg xmlns="http://www.w3.org/2000/svg" />', contentType: "image/svg+xml" }),
+  );
   await page.route(`${baseURL}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
     const relativePath = pathname.endsWith("/") ? `${pathname}index.html` : pathname;
@@ -21,4 +24,13 @@ export async function serveSite(page, baseURL) {
     return route.fulfill({ path: file });
   });
   return errors;
+}
+
+/** The page links move into the Menu on a phone. */
+export async function pageLink(page, name) {
+  const links = page.locator("header nav > a");
+  if (await links.first().isVisible()) return links.filter({ hasText: name });
+  const menu = page.locator("header kazoku-menu.fam-menu");
+  await menu.locator("button.opener").click();
+  return menu.locator(".fam-menu-pages").getByRole("link", { name, exact: true });
 }

@@ -1,21 +1,10 @@
-/* Domino's own: the set-up, the table of trains, the dominoes, and the API reference. Everything shared is in family.css, loaded before this. */
+/* The table and the dominoes use the family stylesheet for the page and controls. */
 :root {
-  --intro-room: 8rem;
-  --intro-room-wide: 5.25rem;
   --tile: #fbf8ee;
   --tile-ink: #1b1b1b;
   --tile-edge: #b9ad90;
   --tile-w: 52px;
   --tile-h: 30px;
-}
-header .intro {
-  flex: 1 1 0;
-}
-/* On a narrow window the links take a row of their own in both languages, whichever words are longer. */
-@media (max-width: 1099px) {
-  header .intro {
-    flex-basis: 100%;
-  }
 }
 @media (max-width: 600px) {
   :root {
@@ -24,18 +13,25 @@ header .intro {
   }
 }
 
-kazoku-page-header {
-  margin-bottom: 12px;
+.playing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+@media (max-width: 700px) {
+  .playing .table {
+    margin-inline: -15px;
+  }
 }
 .setup {
   display: grid;
   gap: 10px;
-  margin-bottom: 14px;
+  min-width: 0;
 }
 .setup .fam-row {
   gap: 8px 14px;
 }
-.setup fieldset,
 .hand {
   min-inline-size: 0;
   margin: 0;
@@ -45,6 +41,7 @@ kazoku-page-header {
 }
 
 .table {
+  color: var(--felt-ink);
   display: grid;
   gap: 12px;
   padding: 14px;
@@ -113,7 +110,8 @@ kazoku-page-header {
   margin-left: 6px;
 }
 
-.tile {
+button.tile,
+.tile.laid {
   display: inline-flex;
   align-items: center;
   flex: none;
@@ -176,7 +174,7 @@ kazoku-page-header {
     0 0 0 3px var(--gold),
     0 3px 6px rgba(0, 0, 0, 0.4);
 }
-.hand .tile[aria-pressed="true"] {
+button.tile[aria-pressed="true"] {
   transform: translateY(-8px);
   background: #fff3c4;
 }
@@ -190,6 +188,40 @@ kazoku-page-header {
   flex-wrap: wrap;
   gap: 8px;
   min-height: 44px;
+}
+
+@media (min-width: 1000px) {
+  .playing {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 32%);
+  }
+  .playing .table {
+    gap: 8px;
+    padding: 12px;
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+    max-height: max(410px, calc(100dvh - 300px));
+  }
+  .playing .status,
+  .playing .news {
+    min-height: 1.4em;
+  }
+  .playing .trains {
+    overflow-y: auto;
+    gap: 6px;
+  }
+  .playing .train {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    padding: 4px 8px;
+  }
+  .playing .train-head {
+    display: grid;
+    gap: 0;
+  }
+  .playing .train-line {
+    padding-top: 0;
+  }
 }
 
 td[data-out="true"] {
@@ -216,87 +248,7 @@ td[data-out="true"] {
   color: var(--muted);
 }
 
-/* The API reference: one page, a section for each entry point. */
-.api-contents ul {
-  list-style: none;
-  margin: 8px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
-  gap: 0 12px;
-  font-size: 0.9rem;
-}
-.api-contents li a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  overflow-wrap: anywhere;
-}
-.api-contents p {
-  margin: 0 0 4px;
-}
-.api-entry {
-  margin-top: 28px;
-  min-width: 0;
-}
-.api-entry h2 {
-  font-size: 1.15rem;
-  margin: 0 0 6px;
-  overflow-wrap: anywhere;
-}
-.api-names {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 12px;
-  margin: 0 0 12px;
-  font-size: 0.85rem;
-}
-.api-names a {
-  font-family: var(--mono);
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-}
-.api-entry article {
-  border-top: 1px solid var(--rule);
-  padding: 12px 0;
-  display: grid;
-  gap: 8px;
-  min-width: 0;
-}
-.api-entry article > * {
-  min-width: 0;
-  max-width: 100%;
-}
-.api-entry h3 {
-  margin: 0;
-  font-size: 1rem;
-  font-family: var(--mono);
-  overflow-wrap: anywhere;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-.api-entry h3 .fam-badge {
-  font-family: var(--font);
-  font-weight: 600;
-}
-.api-entry p {
-  margin: 0;
-  line-height: 1.5;
-  max-width: 72ch;
-  overflow-wrap: anywhere;
-}
-.api-entry p.api-names {
-  max-width: none;
-}
-.api-entry pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-/* Using it: the code that makes the table above. */
+/* The saved game, the examples and the embed panel. */
 .more {
   display: grid;
   gap: 10px;
@@ -343,6 +295,13 @@ td[data-out="true"] {
 }
 .embed-seed {
   width: 9rem;
+}
+
+/* Keep the footer links as tall as the other navigation targets. */
+.fam-foot .fam-kinds li a {
+  min-height: var(--control-height);
+  display: flex;
+  align-items: center;
 }
 
 /* The embed page: the table and the credit line, inside another site's frame. */

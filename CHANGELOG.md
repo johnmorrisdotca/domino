@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-28
+
 ### Added
 
 - The demo says what it is and credits its sounds, has an embed page for an iframe, and has a "Put it in your page" panel with the code for a script tag, a module, React, Vue, Angular, Svelte and an iframe. デモに、ページの説明と音のクレジットを加えました。iframe 用の埋め込みページと、「自分のページに入れる」パネルも用意しました。パネルでは、script タグ、モジュール、React、Vue、Angular、Svelte、iframe のコードを選べます。
@@ -19,6 +21,7 @@ All notable changes to this project are written here. The format follows
 ### Fixed
 
 - Improve text contrast in the table and docs. Give setup controls native groups, name hand tiles from both visible values and make the scrollable scores keyboard-accessible. テーブルとドキュメントの文字のコントラストを改善し、設定項目をグループ化しました。手牌の両端の数字を読み上げ、得点表をキーボードでスクロールできます。
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
 
 ## [1.2.1] - 2026-12-06
 

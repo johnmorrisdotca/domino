@@ -8,6 +8,11 @@
     "en": "Domino is the Japanese borrowed word ドミノ for dominoes.",
     "ja": "「ドミノ」は、英語の domino をそのまま日本語に取り入れた言葉です。"
   },
+  "credits": {
+    "en": "Tile sounds: Casino Audio by Kenney (CC0).",
+    "ja": "牌の音：Kenney の Casino Audio（CC0）。",
+    "href": "https://github.com/johnmorrisdotca/domino/blob/main/CREDITS.md"
+  },
   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='22' width='84' height='56' rx='10' fill='%23fffdf8' stroke='%232f5d4a' stroke-width='6'/%3E%3Cpath d='M50 22V78' stroke='%232f5d4a' stroke-width='5'/%3E%3Ccircle cx='28' cy='50' r='6' fill='%231f2320'/%3E%3Ccircle cx='66' cy='38' r='6' fill='%231f2320'/%3E%3Ccircle cx='78' cy='62' r='6' fill='%231f2320'/%3E%3C/svg%3E",
   "entries": {
     ".": {

@@ -28,7 +28,7 @@ function preview() {
   const hand = document.createElement("p");
   const next = document.createElement("button");
   next.type = "button";
-  next.style.cssText = "font: inherit; min-height: 48px";
+  next.className = "fam-button";
   next.textContent = NEXT_WORDS[at.lang];
   const draw = () => {
     status.textContent = trainStatus(game, at.lang, 0);

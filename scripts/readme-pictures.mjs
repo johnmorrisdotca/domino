@@ -86,15 +86,18 @@ await takePictures({
     { subject: "big-table", views: ["desk"], url: address("set=15&players=8"), ready: READY, target: TABLE },
     // The words and the tiles in Japanese, on a phone, at the first turn.
     { subject: "japanese", views: ["phone"], url: address("set=9&players=3", "ja"), ready: READY, target: TABLE },
-    // The code for the game on the table, the same deal on the command line, and the game kept as text.
+    // The code for the game on the table, and the same deal on the command line.
     {
       subject: "using-it",
       views: ["desk"],
       url: address("set=9&players=3"),
       init: noDelay,
       ready: READY,
-      target: "section.more",
-      prepare: (page) => play(page, 2),
+      target: '#use section[aria-labelledby="using-title"]',
+      async prepare(page) {
+        await play(page, 2);
+        await page.locator("[data-family-tabs] #tab-use").click();
+      },
     },
   ],
   // The family's thumbnail, dark thumbnail and icon (scripts/family-thumbnail.mjs): the trains of a game of Mexican Train

@@ -62,7 +62,10 @@ test("the three copy buttons and every choice in Put it in your page are still t
   await expect(options.getByTestId("embed-seed")).toHaveValue("2026");
   await expect(panel.locator('[part="preview"] button')).toHaveText("Next move");
   await expect(panel.locator('[part="copy"]')).toHaveText("Copy code");
-  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /^embed\.html\?set=9&players=3&/);
+  await expect(panel.locator('[part="open"]')).toHaveAttribute(
+    "href",
+    "embed.html?set=9&players=3&length=full&doubles=one&mexican=any&seed=2026&lang=en",
+  );
   await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/");
   await expect(panel.locator('[part="credits"]')).toContainText("Domino is open source under the MIT licence.");
   expect(errors).toEqual([]);

@@ -10,7 +10,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
-- The English and Japanese iframe guides now show how to try a table in the demo and copy its code. 英語と日本語の iframe ガイドに、デモで遊んでコードをコピーする手順を加えました。
+- The English and Japanese iframe guides now show how to try a table in the demo and copy its code. 英語と日本語の iframe ガイドに、デモで卓を試してコードをコピーする手順を加えました。
 
 ## [1.2.2] - 2026-12-28
 

@@ -57,7 +57,7 @@ test("the three copy buttons and every choice in Put it in your page are still t
   })) {
     const buttons = options.locator(`[data-choice="${name}"] button`);
     await expect(buttons).toHaveCount(values.length);
-    for (const value of values) await expect(buttons.locator(`[data-value="${value}"]`)).toBeVisible();
+    for (const value of values) await expect(options.locator(`[data-choice="${name}"] button[data-value="${value}"]`)).toBeVisible();
   }
   await expect(options.getByTestId("embed-seed")).toHaveValue("2026");
   await expect(panel.locator('[part="preview"] button')).toHaveText("Next move");

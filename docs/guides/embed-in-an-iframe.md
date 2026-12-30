@@ -7,6 +7,10 @@ description: Show a table to play on a page that cannot run your script, with on
 
 An iframe of the embed page needs no code of your own. It holds one table of Mexican Train to play against the computers, and keeps it apart from your page's styles.
 
+In the [demo](https://johnmorrisdotca.github.io/domino/?lang=en), open **Use it** and find **Put it in your page**. Choose the set, number of players, rules and seed. Pick a width and select **iframe** to try the table. Choose **Copy code** and paste it into your page.
+
+The other tabs show how to deal the same hands in your own code. Use **Next move** in the preview to see one move at a time.
+
 ```html
 <!doctype html>
 <html lang="en">

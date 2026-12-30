@@ -820,7 +820,7 @@ Each seat's total over every round played: the lowest wins.
 ### const `VERSION`
 
 ```ts
-VERSION: "1.2.2"
+VERSION: "1.2.3"
 ```
 
 The package's version.
